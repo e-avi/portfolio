@@ -13,6 +13,7 @@ import {
   Folder,
   Code,
   BookOpen,
+  Sparkles,
 } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 
@@ -89,6 +90,12 @@ export default function Portfolio() {
           >
             <Mail className="w-3.5 h-3.5" /> Email
           </a>
+          <Link
+            to="/design"
+            className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded bg-gradient-to-r from-nova-violet via-nova-pink to-nova-amber text-white font-medium hover:opacity-90 transition-opacity"
+          >
+            <Sparkles className="w-3.5 h-3.5" /> Design Mode
+          </Link>
           <a
             href="#contact"
             className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded bg-bronze text-white dark:text-blackolive font-medium hover:opacity-90 transition-opacity"
@@ -99,10 +106,15 @@ export default function Portfolio() {
       </section>
 
       {/* SKILLS SECTION */}
-      <section id="skills" className="border-t border-lightgray dark:border-aurometalsaurus/20 pt-12 space-y-6">
+      <section
+        id="skills"
+        className="border-t border-lightgray dark:border-aurometalsaurus/20 pt-12 space-y-6"
+      >
         <div className="flex items-center gap-2">
           <Code className="w-4 h-4 text-bronze" />
-          <h2 className="text-xl font-bold tracking-tight">Technical Toolkit</h2>
+          <h2 className="text-xl font-bold tracking-tight">
+            Technical Toolkit
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
@@ -127,11 +139,16 @@ export default function Portfolio() {
       </section>
 
       {/* EXPERIENCE / CAREER SECTION */}
-      <section id="experience" className="border-t border-lightgray dark:border-aurometalsaurus/20 pt-12 space-y-6">
+      <section
+        id="experience"
+        className="border-t border-lightgray dark:border-aurometalsaurus/20 pt-12 space-y-6"
+      >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Briefcase className="w-4 h-4 text-bronze" />
-            <h2 className="text-xl font-bold tracking-tight">Work Experience</h2>
+            <h2 className="text-xl font-bold tracking-tight">
+              Work Experience
+            </h2>
           </div>
           <Link
             to="/career"
@@ -191,7 +208,10 @@ export default function Portfolio() {
       </section>
 
       {/* PROJECTS SECTION */}
-      <section id="projects" className="border-t border-lightgray dark:border-aurometalsaurus/20 pt-12 space-y-6">
+      <section
+        id="projects"
+        className="border-t border-lightgray dark:border-aurometalsaurus/20 pt-12 space-y-6"
+      >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Folder className="w-4 h-4 text-bronze" />
@@ -298,7 +318,10 @@ export default function Portfolio() {
       </section>
 
       {/* WRITING / BLOGS SECTION */}
-      <section id="blogs" className="border-t border-lightgray dark:border-aurometalsaurus/20 pt-12 space-y-6">
+      <section
+        id="blogs"
+        className="border-t border-lightgray dark:border-aurometalsaurus/20 pt-12 space-y-6"
+      >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-bronze" />
@@ -336,14 +359,18 @@ export default function Portfolio() {
       </section>
 
       {/* CONTACT SECTION */}
-      <section id="contact" className="border-t border-lightgray dark:border-aurometalsaurus/20 pt-12 space-y-8">
+      <section
+        id="contact"
+        className="border-t border-lightgray dark:border-aurometalsaurus/20 pt-12 space-y-8"
+      >
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <Mail className="w-4 h-4 text-bronze" />
             <h2 className="text-xl font-bold tracking-tight">Get In Touch</h2>
           </div>
           <p className="text-sm text-blackolive/80 dark:text-quicksilver max-w-xl leading-relaxed">
-            Feel free to reach out for collaborations, engineering opportunities, or AI governance discussions.
+            Feel free to reach out for collaborations, engineering
+            opportunities, or AI governance discussions.
           </p>
         </div>
 
@@ -351,7 +378,9 @@ export default function Portfolio() {
           <div className="md:col-span-5 space-y-4 font-mono text-xs sm:text-sm">
             <div className="p-4 rounded border border-lightgray dark:border-aurometalsaurus/20 space-y-3">
               <div>
-                <span className="text-xs text-aurometalsaurus uppercase tracking-wider block mb-1">Direct Email</span>
+                <span className="text-xs text-aurometalsaurus uppercase tracking-wider block mb-1">
+                  Direct Email
+                </span>
                 <a
                   href={portfolioData.socials.email}
                   className="font-medium hover:text-bronze transition-colors break-all"
@@ -360,8 +389,12 @@ export default function Portfolio() {
                 </a>
               </div>
               <div>
-                <span className="text-xs text-aurometalsaurus uppercase tracking-wider block mb-1">Location</span>
-                <span className="text-blackolive/80 dark:text-quicksilver">Remote / Worldwide</span>
+                <span className="text-xs text-aurometalsaurus uppercase tracking-wider block mb-1">
+                  Location
+                </span>
+                <span className="text-blackolive/80 dark:text-quicksilver">
+                  Remote / Worldwide
+                </span>
               </div>
             </div>
           </div>

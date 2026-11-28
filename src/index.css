@@ -1,27 +1,45 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --color-accent: #2563EB;
+  --color-accent: #2563eb;
 }
 
 .dark {
-  --color-accent: #60A5FA;
+  --color-accent: #60a5fa;
 }
 
 @theme {
-  --color-isabelline: #FAFAFA;
-  --color-quicksilver: #A1A1AA;
-  --color-aurometalsaurus: #71717A;
-  --color-lightgray: #E4E4E7;
-  --color-blackolive: #09090B;
+  --color-isabelline: #fafafa;
+  --color-quicksilver: #a1a1aa;
+  --color-aurometalsaurus: #71717a;
+  --color-lightgray: #e4e4e7;
+  --color-blackolive: #09090b;
   --color-bronze: var(--color-accent);
   --color-bronze-dark: color-mix(in srgb, var(--color-accent) 80%, black);
 
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  /* Design Mode palette */
+  --color-nova-ink: #0b0414;
+  --color-nova-violet: #7c3aed;
+  --color-nova-pink: #ec4899;
+  --color-nova-cyan: #22d3ee;
+  --color-nova-amber: #f59e0b;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --animate-drift: drift 18s ease-in-out infinite;
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(30px, -40px) scale(1.15);
+    }
+  }
 }
 
 @utility font-display {
