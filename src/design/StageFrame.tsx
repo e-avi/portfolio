@@ -157,7 +157,7 @@ function StaticStage({
       {stage.beats.map((text, i) => (
         <div key={i} className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-14 items-center">
           <p className="font-display text-[18px] lg:text-[22px] leading-[1.45] max-w-[40ch]">{text}</p>
-          <div className={wide ? "aspect-[2/1]" : "aspect-[6/7] max-h-[70svh] mx-auto w-full"}>
+          <div className={`relative ${wide ? "aspect-[2/1]" : "aspect-[6/7] max-h-[70svh] mx-auto w-full"}`}>
             <Scene p={frames[i]} wide={wide} />
           </div>
         </div>

@@ -51,8 +51,8 @@ function Bar({ active, refs, jump }: Props) {
   return (
     <div
       ref={menu}
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        night ? "bg-night/85 text-snow" : "bg-paper/85 text-ink"
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${night ? "text-snow" : "text-ink"} ${
+        open ? (night ? "bg-night shadow-2xl" : "bg-paper shadow-2xl") : night ? "bg-night/85" : "bg-paper/85"
       } backdrop-blur-md`}
     >
       <nav aria-label="Design mode" className="h-11 flex items-center justify-between px-2">
@@ -68,7 +68,7 @@ function Bar({ active, refs, jump }: Props) {
             night ? "border-snow/20" : "border-ink/15"
           }`}
         >
-          <span className="mono text-[12px] opacity-70">{current ? current.n : active === 8 ? "09" : "00"}</span>
+          {(current || active === 8) && <span className="mono text-[12px] opacity-70">{current ? current.n : "09"}</span>}
           <span className="max-w-[40vw] truncate">{current ? current.title : active === 8 ? "Next" : "Stages"}</span>
           <ChevronDown className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
         </button>
