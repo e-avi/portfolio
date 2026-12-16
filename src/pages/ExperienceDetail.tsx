@@ -1,26 +1,9 @@
 import { useParams, Link } from "react-router-dom";
-import {
-  ArrowLeft,
-  Briefcase,
-  Calendar,
-  Cpu,
-  Trophy
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Briefcase, Calendar, Cpu, MapPin } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
+import Still from "../design/Still";
 
-const getExperienceHeroVisual = (company: string) => {
-  return (
-    <div className="h-48 w-full relative overflow-hidden bg-gradient-to-br from-[#2B2F2E] via-[#353833] to-bronze/10 border-b border-quicksilver/20 dark:border-aurometalsaurus/15 flex items-center justify-center">
-      <div className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(#F4F0EC_2px,transparent_2px)] [background-size:24px_24px]"></div>
-      <div className="w-20 h-20 border border-bronze/40 rotate-45 flex items-center justify-center bg-blackolive/30 shadow-[0_0_15px_rgba(197,160,89,0.1)] group">
-        <span className="font-display text-2xl font-bold tracking-tight text-bronze -rotate-45 group-hover:scale-110 transition-transform duration-500">
-          {company.slice(0, 2).toUpperCase()}
-        </span>
-      </div>
-      <div className="absolute w-36 h-36 border border-dashed border-quicksilver/10 rounded-full animate-spin-slow"></div>
-    </div>
-  );
-};
+const box = "rounded-lg border border-lightgray dark:border-aurometalsaurus/30 bg-white/60 dark:bg-white/[0.03]";
 
 export default function ExperienceDetail() {
   const { id } = useParams<{ id: string }>();
@@ -29,137 +12,102 @@ export default function ExperienceDetail() {
   if (!exp) {
     return (
       <div className="py-24 text-center space-y-6">
-        <h2 className="text-3xl font-display font-bold">Role Details Not Found</h2>
-        <p className="opacity-70 max-w-md mx-auto">
-          The professional experience details you are looking for does not exist.
-        </p>
-        <Link
-          to="/career"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-bronze text-blackolive font-bold hover:bg-bronze-dark transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" /> Back to Career
+        <h1 className="text-3xl font-bold">Role not found</h1>
+        <p className="opacity-70 max-w-md mx-auto">There is no role at this address.</p>
+        <Link to="/career" className="min-h-11 inline-flex items-center gap-2 px-5 rounded-md bg-bronze text-white dark:text-blackolive font-semibold">
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Back to career
         </Link>
       </div>
     );
   }
 
+  const projects = (exp.projectIds ?? []).map((pid) => portfolioData.projects.find((p) => p.id === pid)!);
+
   return (
     <div className="py-12 space-y-12">
-        {/* Navigation Link back */}
-        <Link
-          to="/career"
-          className="inline-flex items-center gap-2 text-sm font-mono font-bold text-bronze hover:underline group"
-        >
-          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-          Back to Career Timeline
-        </Link>
+      <Link to="/career" className="min-h-11 inline-flex items-center gap-2 text-sm font-medium text-bronze hover:underline group">
+        <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+        Back to career
+      </Link>
 
-        {/* Dynamic Header Block with Brand Badge */}
-        <div className="border border-quicksilver/30 dark:border-aurometalsaurus/20 overflow-hidden">
-          {getExperienceHeroVisual(exp.company)}
-          
-          <div className="p-6 md:p-10 space-y-4">
-            <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
-              <span className="flex items-center gap-1.5 text-bronze uppercase font-bold">
-                <Briefcase className="w-3.5 h-3.5" /> {exp.company}
-              </span>
-              <span className="flex items-center gap-1.5 text-quicksilver">
-                <Calendar className="w-3.5 h-3.5" /> {exp.duration}
-              </span>
-            </div>
-
-            <h1 className="text-4xl md:text-6xl font-display font-medium italic tracking-tight">
-              {exp.role}
-            </h1>
-
-            <div className="flex flex-wrap gap-1.5 pt-2">
-              {exp.skills.map((skill, idx) => (
-                <span
-                  key={idx}
-                  className="text-xs font-mono px-3 py-1 rounded-none border border-quicksilver/35 dark:border-aurometalsaurus/20 bg-lightgray/10 dark:bg-blackolive/40 text-bronze"
-                >
-                  #{skill}
-                </span>
-              ))}
-            </div>
+      <div className={`${box} overflow-hidden`}>
+        <Still stageId="ai-security" at={0.715} />
+        <div className="p-6 md:p-10 space-y-4">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <span className="flex items-center gap-1.5 text-bronze font-semibold">
+              <Briefcase className="w-4 h-4" aria-hidden="true" /> {exp.company}
+            </span>
+            <span className="flex items-center gap-1.5 text-aurometalsaurus dark:text-quicksilver">
+              <Calendar className="w-4 h-4" aria-hidden="true" /> {exp.duration}
+            </span>
+            <span className="flex items-center gap-1.5 text-aurometalsaurus dark:text-quicksilver">
+              <MapPin className="w-4 h-4" aria-hidden="true" /> {exp.location}
+            </span>
           </div>
-        </div>
-
-        {/* Detailed Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 border-t border-dashed border-aurometalsaurus/20 pt-10">
-          {/* Main Content */}
-          <div className="lg:col-span-8 space-y-12">
-            {/* Overview */}
-            {exp.longDescription && (
-              <div className="space-y-4">
-                <h2 className="text-2xl md:text-3xl font-display font-semibold italic">Role Overview & Focus</h2>
-                <p className="text-base md:text-lg leading-relaxed opacity-90 whitespace-pre-line">
-                  {exp.longDescription}
-                </p>
-              </div>
-            )}
-
-            {/* Key Contributions & Achievements */}
-            {exp.contributions && exp.contributions.length > 0 && (
-              <div className="space-y-6">
-                <h2 className="text-2xl md:text-3xl font-display font-semibold italic">Key Contributions & Outcomes</h2>
-                <ul className="space-y-4">
-                  {exp.contributions.map((achievement, idx) => (
-                    <li
-                      key={idx}
-                      className="p-5 border border-quicksilver/30 dark:border-aurometalsaurus/15 bg-white/5 flex items-start gap-4"
-                    >
-                      <Trophy className="w-5 h-5 text-bronze shrink-0 mt-0.5" />
-                      <p className="text-sm md:text-base leading-relaxed opacity-95">{achievement}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-
-          {/* Sidebar */}
-          <div className="lg:col-span-4 space-y-8">
-            {/* Tech Stack Breakdown */}
-            <div className="p-6 border border-quicksilver/30 dark:border-aurometalsaurus/15 bg-white/5 space-y-4">
-              <div className="flex items-center gap-2 pb-3 border-b border-dashed border-aurometalsaurus/20 text-bronze">
-                <Cpu className="w-5 h-5" />
-                <h3 className="font-mono text-sm uppercase font-bold tracking-wider">Skills & Technologies</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {exp.skills.map((skill, idx) => (
-                  <span
-                    key={idx}
-                    className="px-3 py-1.5 font-mono text-xs border border-quicksilver/20 dark:border-aurometalsaurus/20 bg-lightgray/5 dark:bg-blackolive/30 hover:border-bronze/40 hover:text-bronze transition-colors cursor-default"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Quick Stats */}
-            <div className="p-6 border border-quicksilver/30 dark:border-aurometalsaurus/15 bg-white/5 space-y-4">
-              <h3 className="font-mono text-sm uppercase font-bold tracking-wider text-bronze pb-3 border-b border-dashed border-aurometalsaurus/20">
-                Company Details
-              </h3>
-              <div className="space-y-3 font-mono text-xs">
-                <div>
-                  <span className="opacity-60 block">Organization:</span>
-                  <span className="text-sm font-bold opacity-95">{exp.company}</span>
-                </div>
-                <div>
-                  <span className="opacity-60 block">Tenure:</span>
-                  <span className="text-sm font-bold opacity-95">{exp.duration}</span>
-                </div>
-                <div>
-                  <span className="opacity-60 block">Location:</span>
-                  <span className="text-sm font-bold opacity-95">Remote / Hybrid</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tight">{exp.role}</h1>
         </div>
       </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="lg:col-span-8 space-y-12">
+          {exp.longDescription && (
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold tracking-tight">The role</h2>
+              <p className="text-base md:text-lg leading-relaxed text-blackolive/85 dark:text-isabelline/80">{exp.longDescription}</p>
+            </section>
+          )}
+
+          {exp.contributions && exp.contributions.length > 0 && (
+            <section className="space-y-5">
+              <h2 className="text-2xl font-bold tracking-tight">What I built</h2>
+              <ul className="space-y-3">
+                {exp.contributions.map((c) => (
+                  <li key={c} className="flex gap-3 text-[15px] md:text-base leading-relaxed text-blackolive/85 dark:text-isabelline/80">
+                    <span className="mt-[0.6em] w-1.5 h-1.5 rounded-full bg-bronze shrink-0" aria-hidden="true" />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {projects.length > 0 && (
+            <section className="space-y-5">
+              <h2 className="text-2xl font-bold tracking-tight">Projects</h2>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {projects.map((p) => (
+                  <li key={p.id}>
+                    <Link to={`/projects/${p.id}`} className={`group block h-full p-5 ${box} hover:border-bronze/60 transition-colors`}>
+                      <span className="block font-semibold tracking-tight group-hover:text-bronze transition-colors">{p.title}</span>
+                      <span className="block mt-1 mono text-xs text-aurometalsaurus dark:text-quicksilver">{p.role}</span>
+                      <span className="block mt-2 text-sm leading-relaxed text-blackolive/75 dark:text-quicksilver">{p.description}</span>
+                      <span className="mt-3 inline-flex items-center gap-1 text-sm text-bronze font-medium">
+                        Details <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+
+        <aside className="lg:col-span-4 space-y-6">
+          <div className={`p-6 ${box} space-y-4`}>
+            <div className="flex items-center gap-2 text-bronze">
+              <Cpu className="w-5 h-5" aria-hidden="true" />
+              <h2 className="text-sm font-semibold">Skills and technologies</h2>
+            </div>
+            <ul className="flex flex-wrap gap-2">
+              {exp.skills.map((skill) => (
+                <li key={skill} className="mono text-xs px-2.5 py-1.5 rounded-md border border-lightgray dark:border-aurometalsaurus/30">
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
   );
 }

@@ -1,47 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Folder, Github, ExternalLink, ArrowRight, ArrowLeft } from "lucide-react";
+import { ArrowRight, ArrowLeft } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
-
-const getProjectVisual = (index: number) => {
-  const gradients = [
-    "from-[#2B2F2E] via-[#353833] to-bronze/10",
-    "from-[#382E2B] via-[#40312D] to-bronze/10",
-    "from-[#2E353B] via-[#343C42] to-bronze/10",
-    "from-[#2E3B33] via-[#33423A] to-bronze/10",
-  ];
-  const gradient = gradients[index % gradients.length];
-  
-  return (
-    <div className={`h-40 w-full relative overflow-hidden bg-gradient-to-br ${gradient} border-b border-quicksilver/20 dark:border-aurometalsaurus/10 flex items-center justify-center transition-all duration-500`}>
-      <div className="absolute inset-0 opacity-[0.08] bg-[radial-gradient(#F4F0EC_1.5px,transparent_1.5px)] [background-size:20px_20px]"></div>
-      
-      {/* Visual wireframe accents */}
-      <div className="absolute w-28 h-28 border border-bronze/15 rounded-full group-hover:scale-110 group-hover:border-bronze/35 transition-all duration-700"></div>
-      <div className="absolute w-20 h-20 border border-dashed border-bronze/20 rotate-45 group-hover:rotate-12 group-hover:scale-105 transition-all duration-700"></div>
-      
-      {/* Floating glowing core */}
-      <div className="absolute w-6 h-6 rotate-45 bg-bronze/15 group-hover:bg-bronze/30 border border-bronze/60 group-hover:border-bronze group-hover:scale-125 transition-all duration-500 shadow-[0_0_15px_rgba(197,160,89,0.2)]"></div>
-      
-      {/* Category Monospace Signifier */}
-      <span className="absolute bottom-3 left-4 font-mono text-[9px] uppercase tracking-widest opacity-45">
-        SYS-NODE // {index + 1}
-      </span>
-    </div>
-  );
-};
+import { timeline } from "../data/timeline";
+import Still from "../design/Still";
 
 export default function Projects() {
   const [projectFilter, setProjectFilter] = useState<string>("All");
 
-  // Get unique tags for project filtering
-  const allTags = [
-    "All",
-    "Featured",
-    ...new Set(portfolioData.projects.flatMap((p) => p.tags)),
-  ];
-
-  // Filter projects based on selected filter
+  const allTags = ["All", "Featured", ...new Set(portfolioData.projects.flatMap((p) => p.tags))];
   const filteredProjects = portfolioData.projects.filter((project) => {
     if (projectFilter === "All") return true;
     if (projectFilter === "Featured") return !!project.featured;
@@ -50,136 +17,74 @@ export default function Projects() {
 
   return (
     <div className="py-12 space-y-12">
-        {/* Navigation Link back */}
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-sm font-mono font-bold text-bronze hover:underline group"
-        >
-          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-          Back to Home
-        </Link>
+      <Link to="/" className="min-h-11 inline-flex items-center gap-2 text-sm font-medium text-bronze hover:underline group">
+        <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+        Back to home
+      </Link>
 
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-dashed border-aurometalsaurus/20 pb-8">
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 text-bronze font-mono text-sm tracking-wider uppercase">
-              <Folder className="w-4 h-4" />
-              <span>My Creations</span>
-            </div>
-            <h1 className="text-4xl md:text-6xl font-display font-medium italic tracking-tight">
-              Featured Projects
-            </h1>
-            <p className="text-lg opacity-80 max-w-2xl leading-relaxed">
-              Explore case studies and live deployments of tools, systems, and platforms I have engineered.
-            </p>
-          </div>
-
-          {/* Filters list */}
-          <div className="flex flex-wrap gap-2 max-w-full">
-            {allTags.map((tag) => (
-              <button
-                key={tag}
-                onClick={() => setProjectFilter(tag)}
-                className={`px-3 py-1.5 rounded-none text-xs font-mono font-medium transition-all border cursor-pointer ${
-                  projectFilter === tag
-                    ? "bg-bronze text-blackolive border-bronze font-semibold"
-                    : "border-quicksilver/35 dark:border-aurometalsaurus/20 hover:border-bronze/45 hover:bg-bronze/5 text-current"
-                }`}
-              >
-                {tag}
-              </button>
-            ))}
-          </div>
+      <div className="flex flex-col gap-6 border-b border-lightgray dark:border-aurometalsaurus/25 pb-8">
+        <div className="space-y-4">
+          <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tight">Projects</h1>
+          <p className="text-lg text-blackolive/80 dark:text-quicksilver max-w-2xl leading-relaxed">
+            Seven projects from my first role: products I built alone, systems I built with a team, and features I added to products that already existed.
+          </p>
         </div>
 
-        {/* Grid display */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filteredProjects.map((project, idx) => (
-            <div
-              key={idx}
-              className="group rounded border flex flex-col justify-between overflow-hidden transition-colors bg-white/50 dark:bg-blackolive/60 border-lightgray dark:border-aurometalsaurus/20 hover:border-bronze/50"
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+          {allTags.map((tag) => (
+            <button
+              key={tag}
+              type="button"
+              aria-pressed={projectFilter === tag}
+              onClick={() => setProjectFilter(tag)}
+              className={`min-h-10 px-3 rounded-md text-xs font-medium transition-colors border cursor-pointer ${
+                projectFilter === tag
+                  ? "bg-bronze text-white dark:text-blackolive border-bronze"
+                  : "border-lightgray dark:border-aurometalsaurus/40 hover:border-bronze hover:text-bronze"
+              }`}
             >
-              <div>
-                {/* Abstract Visual Header */}
-                {getProjectVisual(idx)}
-
-                <div className="p-6 md:p-8 space-y-4">
-                  {/* Header */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <Folder className="w-5 h-5 text-bronze" />
-                      {project.featured && (
-                        <span className="text-[10px] font-mono font-bold tracking-wider px-2 py-0.5 rounded-none uppercase border bg-lightgray/20 dark:bg-bronze/15 border-quicksilver/45 dark:border-bronze/35 text-bronze">
-                          Featured
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Links */}
-                    <div className="flex items-center gap-3">
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="hover:text-bronze transition-colors duration-200"
-                          aria-label="GitHub Repository"
-                        >
-                          <Github className="w-5 h-5" />
-                        </a>
-                      )}
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="hover:text-bronze transition-colors duration-200"
-                          aria-label="Live Demo Link"
-                        >
-                          <ExternalLink className="w-5 h-5" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-
-                  <h3 className="text-xl font-bold tracking-tight group-hover:text-bronze transition-colors duration-200 font-display italic">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-sm leading-relaxed opacity-85 min-h-[48px]">
-                    {project.description}
-                  </p>
-
-                  <div className="pt-2">
-                    <Link
-                      to={`/projects/${project.id}`}
-                      className="text-xs font-mono font-bold text-bronze hover:underline inline-flex items-center gap-1.5 transition-all group-hover:translate-x-1"
-                    >
-                      Case Study & Deep Dive <ArrowRight className="w-3 h-3" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-
-              {/* Tags footer */}
-              <div className="px-6 py-4 flex flex-wrap gap-2 border-t bg-lightgray/5 dark:bg-blackolive/20 border-quicksilver/20 dark:border-aurometalsaurus/10">
-                {project.tags.map((tag, tIdx) => (
-                  <span
-                    key={tIdx}
-                    className="text-[10px] font-mono opacity-80 hover:opacity-100 cursor-default uppercase tracking-wider text-bronze"
-                  >
-                    #{tag.toLowerCase()}
-                  </span>
-                ))}
-              </div>
-            </div>
+              {tag}
+            </button>
           ))}
         </div>
-
-        {filteredProjects.length === 0 && (
-          <div className="text-center py-16 opacity-60">
-            <p>No projects found matching the selected tag filter.</p>
-          </div>
-        )}
       </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {filteredProjects.map((project) => {
+          const stage = timeline.find((s) => s.id === project.stage)!;
+          return (
+            <Link
+              key={project.id}
+              to={`/projects/${project.id}`}
+              className="group rounded-lg border overflow-hidden flex flex-col transition-colors bg-white/60 dark:bg-white/[0.03] border-lightgray dark:border-aurometalsaurus/30 hover:border-bronze/60"
+            >
+              <Still stageId={project.stage} at={project.freeze} className="!aspect-[2/1] border-b border-lightgray dark:border-aurometalsaurus/30" />
+              <div className="p-6 flex-1 flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-3 mono text-xs text-aurometalsaurus dark:text-quicksilver">
+                  <span>
+                    Stage {stage.n} · {stage.title}
+                  </span>
+                  {project.featured && <span className="px-1.5 py-0.5 rounded border border-bronze/50 text-bronze">Featured</span>}
+                </div>
+                <h2 className="text-xl font-bold tracking-tight group-hover:text-bronze transition-colors">{project.title}</h2>
+                <p className="text-sm leading-relaxed text-blackolive/80 dark:text-quicksilver">{project.description}</p>
+                <div className="mt-auto pt-3 flex items-center justify-between gap-3">
+                  <span className="mono text-[11px] text-aurometalsaurus dark:text-quicksilver truncate">{project.tags.join(" · ")}</span>
+                  <span className="text-sm text-bronze font-medium inline-flex items-center gap-1 shrink-0">
+                    Details <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                </div>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+
+      {filteredProjects.length === 0 && (
+        <div className="text-center py-16 opacity-60">
+          <p>No projects use this tag.</p>
+        </div>
+      )}
+    </div>
   );
 }

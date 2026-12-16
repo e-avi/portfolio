@@ -1,11 +1,18 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Sun, Moon, Menu, X, Mail } from "lucide-react";
+import { Sun, Moon, Menu, X, Mail, Sparkles } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 
 interface LayoutProps {
   children: React.ReactNode;
 }
+
+const NAV = [
+  { to: "/", label: "Home", match: (p: string) => p === "/" },
+  { to: "/career", label: "Career", match: (p: string) => p.startsWith("/career") },
+  { to: "/projects", label: "Projects", match: (p: string) => p.startsWith("/projects") },
+  { to: "/blogs", label: "Writing", match: (p: string) => p.startsWith("/blogs") },
+];
 
 export default function Layout({ children }: LayoutProps) {
   const [darkMode, setDarkMode] = useState<boolean>(true);
@@ -18,31 +25,22 @@ export default function Layout({ children }: LayoutProps) {
     if (savedTheme) {
       setDarkMode(savedTheme === "dark");
     } else {
-      const prefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)",
-      ).matches;
-      setDarkMode(prefersDark);
+      setDarkMode(window.matchMedia("(prefers-color-scheme: dark)").matches);
     }
   }, []);
 
   // Synchronize darkMode state with html class
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    document.documentElement.classList.toggle("dark", darkMode);
   }, [darkMode]);
 
-  // Handle scrolling to hash anchor or top of the page on route change
+  // Close the menu on navigation; scroll to the hash anchor or the top of the page
   useEffect(() => {
+    setMobileMenuOpen(false);
     if (location.hash) {
-      const id = location.hash.replace("#", "");
-      const element = document.getElementById(id);
+      const element = document.getElementById(location.hash.slice(1));
       if (element) {
-        const timer = setTimeout(() => {
-          element.scrollIntoView({ behavior: "smooth" });
-        }, 100);
+        const timer = setTimeout(() => element.scrollIntoView({ behavior: "smooth" }), 100);
         return () => clearTimeout(timer);
       }
     } else {
@@ -50,117 +48,83 @@ export default function Layout({ children }: LayoutProps) {
     }
   }, [location.pathname, location.hash]);
 
-  // Update theme state and save to local storage
   const toggleTheme = () => {
     const newMode = !darkMode;
     setDarkMode(newMode);
     localStorage.setItem("theme", newMode ? "dark" : "light");
   };
 
+  const themeButton = (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-md text-aurometalsaurus dark:text-quicksilver hover:text-blackolive dark:hover:text-isabelline transition-colors"
+      aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"}
+    >
+      {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+    </button>
+  );
+
+  const designLink = (
+    <Link
+      to="/design"
+      className="min-h-11 inline-flex items-center gap-1.5 px-1 text-sm font-medium text-blackolive dark:text-isabelline hover:text-bronze transition-colors"
+    >
+      <Sparkles className="w-4 h-4 text-[#C98A1B] dark:text-amber" aria-hidden="true" /> Design mode
+    </Link>
+  );
+
   return (
     <div
-      className={`min-h-screen transition-colors duration-200 ${
-        darkMode
-          ? "bg-blackolive text-isabelline"
-          : "bg-isabelline text-blackolive"
+      className={`min-h-screen overflow-x-clip transition-colors duration-200 ${
+        darkMode ? "bg-blackolive text-isabelline" : "bg-isabelline text-blackolive"
       } font-sans flex flex-col justify-between`}
     >
-      {/* Minimal Header */}
       <header
         className={`sticky top-0 z-50 backdrop-blur-md border-b transition-colors duration-200 ${
-          darkMode
-            ? "bg-blackolive/80 border-aurometalsaurus/20 text-isabelline"
-            : "bg-isabelline/80 border-lightgray text-blackolive"
+          darkMode ? "bg-blackolive/80 border-aurometalsaurus/25" : "bg-isabelline/85 border-lightgray"
         }`}
       >
-        <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link
-            to="/"
-            className="font-semibold text-lg tracking-tight hover:text-bronze transition-colors"
-          >
+        <div className="max-w-4xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+          <Link to="/" className="min-h-11 inline-flex items-center font-semibold text-lg tracking-tight hover:text-bronze transition-colors">
             {portfolioData.name}
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-6">
-            <Link
-              to="/"
-              className={`text-sm hover:text-bronze transition-colors ${
-                location.pathname === "/" && !location.hash
-                  ? "text-bronze font-medium"
-                  : "text-aurometalsaurus dark:text-quicksilver"
-              }`}
-            >
-              Home
-            </Link>
-            <Link
-              to="/career"
-              className={`text-sm hover:text-bronze transition-colors ${
-                location.pathname === "/career" ||
-                location.pathname.startsWith("/career/")
-                  ? "text-bronze font-medium"
-                  : "text-aurometalsaurus dark:text-quicksilver"
-              }`}
-            >
-              Career
-            </Link>
-            <Link
-              to="/projects"
-              className={`text-sm hover:text-bronze transition-colors ${
-                location.pathname === "/projects" ||
-                location.pathname.startsWith("/projects/")
-                  ? "text-bronze font-medium"
-                  : "text-aurometalsaurus dark:text-quicksilver"
-              }`}
-            >
-              Projects
-            </Link>
-            <Link
-              to="/blogs"
-              className={`text-sm hover:text-bronze transition-colors ${
-                location.pathname.startsWith("/blogs")
-                  ? "text-bronze font-medium"
-                  : "text-aurometalsaurus dark:text-quicksilver"
-              }`}
-            >
-              Writing
-            </Link>
-
-            <span
-              className={`h-4 w-px ${darkMode ? "bg-aurometalsaurus/30" : "bg-lightgray"}`}
-            />
-
-            {/* Dark Mode Toggle */}
-            <button
-              onClick={toggleTheme}
-              className="p-1.5 rounded hover:bg-lightgray/40 dark:hover:bg-aurometalsaurus/20 transition-colors text-aurometalsaurus dark:text-quicksilver hover:text-blackolive dark:hover:text-isabelline"
-              aria-label="Toggle theme"
-            >
-              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-
-            {/* Direct Email CTA */}
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-5">
+            {NAV.map((n) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                aria-current={n.match(location.pathname) ? "page" : undefined}
+                className={`min-h-11 inline-flex items-center text-sm transition-colors hover:text-bronze ${
+                  n.match(location.pathname) ? "text-bronze font-medium" : "text-aurometalsaurus dark:text-quicksilver"
+                }`}
+              >
+                {n.label}
+              </Link>
+            ))}
+            <span className={`h-4 w-px ${darkMode ? "bg-aurometalsaurus/40" : "bg-lightgray"}`} aria-hidden="true" />
+            {designLink}
+            {themeButton}
             <a
-              href={portfolioData.socials.email}
-              className="text-xs font-mono px-3 py-1.5 rounded border border-aurometalsaurus/30 dark:border-aurometalsaurus/40 hover:border-bronze hover:text-bronze transition-colors flex items-center gap-1.5"
+              href="/#contact"
+              className="min-h-10 text-sm font-medium px-3.5 rounded-md border border-aurometalsaurus/30 dark:border-aurometalsaurus/50 hover:border-bronze hover:text-bronze transition-colors inline-flex items-center gap-1.5"
             >
-              <Mail className="w-3.5 h-3.5" /> Contact
+              <Mail className="w-4 h-4" aria-hidden="true" /> Contact
             </a>
           </nav>
 
           {/* Mobile Nav Toggle */}
-          <div className="flex items-center gap-3 md:hidden">
+          <div className="flex items-center gap-1 lg:hidden">
+            {themeButton}
             <button
-              onClick={toggleTheme}
-              className="p-1.5 rounded text-aurometalsaurus dark:text-quicksilver"
-              aria-label="Toggle theme"
-            >
-              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-            <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 rounded text-aurometalsaurus dark:text-quicksilver"
-              aria-label="Toggle menu"
+              className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-md text-aurometalsaurus dark:text-quicksilver"
+              aria-label="Menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -169,92 +133,55 @@ export default function Layout({ children }: LayoutProps) {
 
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
-          <div
-            className={`md:hidden border-b px-6 py-4 flex flex-col gap-3 text-sm ${
-              darkMode
-                ? "bg-blackolive border-aurometalsaurus/20"
-                : "bg-isabelline border-lightgray"
+          <nav
+            id="mobile-menu"
+            aria-label="Main"
+            className={`lg:hidden border-t px-5 py-2 flex flex-col text-[15px] ${
+              darkMode ? "bg-blackolive border-aurometalsaurus/25" : "bg-isabelline border-lightgray"
             }`}
           >
-            <Link
-              to="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-bronze"
-            >
-              Home
-            </Link>
-            <Link
-              to="/career"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-bronze"
-            >
-              Career
-            </Link>
-            <Link
-              to="/projects"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-bronze"
-            >
-              Projects
-            </Link>
-            <Link
-              to="/blogs"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-bronze"
-            >
-              Writing
-            </Link>
-            <a
-              href={portfolioData.socials.email}
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1 text-bronze font-mono flex items-center gap-2"
-            >
-              <Mail className="w-4 h-4" /> Email Me
+            {NAV.map((n) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                aria-current={n.match(location.pathname) ? "page" : undefined}
+                className={`min-h-11 flex items-center ${n.match(location.pathname) ? "text-bronze font-medium" : ""}`}
+              >
+                {n.label}
+              </Link>
+            ))}
+            {designLink}
+            <a href="/#contact" onClick={() => setMobileMenuOpen(false)} className="min-h-11 flex items-center gap-2 text-bronze font-medium">
+              <Mail className="w-4 h-4" aria-hidden="true" /> Contact
             </a>
-          </div>
+          </nav>
         )}
       </header>
 
-      {/* Main Content */}
-      <main className="max-w-4xl mx-auto px-6 w-full flex-grow flex flex-col">
-        {children}
-      </main>
+      <main className="max-w-4xl mx-auto px-5 sm:px-6 w-full flex-grow flex flex-col">{children}</main>
 
-      {/* Minimal Footer */}
       <footer
         className={`border-t py-8 transition-colors duration-200 w-full ${
-          darkMode
-            ? "border-aurometalsaurus/20 text-aurometalsaurus"
-            : "border-lightgray text-quicksilver"
+          darkMode ? "border-aurometalsaurus/25 text-quicksilver" : "border-lightgray text-aurometalsaurus"
         }`}
       >
-        <div className="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
-          <p>
-            © {new Date().getFullYear()} {portfolioData.name}
+        <div className="max-w-4xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+          <p className="mono text-xs">
+            © {new Date().getFullYear()} {portfolioData.name} · {portfolioData.location}
           </p>
-          <div className="flex items-center gap-6">
-            <a
-              href={portfolioData.socials.github}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-bronze transition-colors"
-            >
+          <div className="flex items-center gap-5">
+            <a href={portfolioData.socials.github} target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center hover:text-bronze transition-colors">
               GitHub
             </a>
-            <a
-              href={portfolioData.socials.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-bronze transition-colors"
-            >
+            <a href={portfolioData.socials.linkedin} target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center hover:text-bronze transition-colors">
               LinkedIn
             </a>
-            <a
-              href={portfolioData.socials.email}
-              className="hover:text-bronze transition-colors"
-            >
+            <a href={portfolioData.socials.email} className="min-h-11 inline-flex items-center hover:text-bronze transition-colors">
               Email
             </a>
+            <Link to="/design" className="min-h-11 inline-flex items-center hover:text-bronze transition-colors">
+              Design mode
+            </Link>
           </div>
         </div>
       </footer>

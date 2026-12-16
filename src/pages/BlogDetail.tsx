@@ -1,20 +1,6 @@
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Calendar, Clock, BookOpen, Tag } from "lucide-react";
+import { ArrowLeft, Clock, BookOpen, Tag } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
-
-const getBlogDetailHeroVisual = (category: string) => {
-  return (
-    <div className="h-40 w-full relative overflow-hidden bg-gradient-to-br from-[#2B2F2E] via-[#353833] to-bronze/10 border-b border-quicksilver/20 dark:border-aurometalsaurus/15 flex items-center justify-center">
-      <div className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(#F4F0EC_2px,transparent_2px)] [background-size:24px_24px]"></div>
-      <span className="font-display italic text-5xl md:text-6xl opacity-[0.05] select-none uppercase font-bold tracking-widest text-bronze">
-        {category}
-      </span>
-      <div className="absolute bottom-3 left-4 font-mono text-[9px] uppercase tracking-widest opacity-40">
-        EDITORIAL READ // V.S. WRITING
-      </div>
-    </div>
-  );
-};
 
 export default function BlogDetail() {
   const { id } = useParams<{ id: string }>();
@@ -23,15 +9,13 @@ export default function BlogDetail() {
   if (!blog) {
     return (
       <div className="py-24 text-center space-y-6">
-        <h2 className="text-3xl font-display font-bold">Article Not Found</h2>
-        <p className="opacity-70 max-w-md mx-auto">
-          The blog post or write-up you are looking for does not exist or has been deleted.
-        </p>
+        <h1 className="text-3xl font-bold">Post not found</h1>
+        <p className="opacity-70 max-w-md mx-auto">There is no post at this address.</p>
         <Link
           to="/blogs"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-bronze text-blackolive font-bold hover:bg-bronze-dark transition-colors"
+          className="min-h-11 inline-flex items-center gap-2 px-5 rounded-md bg-bronze text-white dark:text-blackolive font-semibold"
         >
-          <ArrowLeft className="w-4 h-4" /> Back to Blogs
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Back to writing
         </Link>
       </div>
     );
@@ -77,7 +61,7 @@ export default function BlogDetail() {
         // Check for Headers
         if (trimmed.startsWith("###")) {
           return (
-            <h3 key={`${index}-${pIdx}`} className="text-2xl md:text-3xl font-display font-semibold italic mt-8 mb-4 text-left">
+            <h3 key={`${index}-${pIdx}`} className="text-xl md:text-2xl font-bold tracking-tight mt-8 mb-4 text-left">
               {trimmed.replace(/^###\s+/, "")}
             </h3>
           );
@@ -85,7 +69,7 @@ export default function BlogDetail() {
 
         if (trimmed.startsWith("##")) {
           return (
-            <h2 key={`${index}-${pIdx}`} className="text-3xl md:text-4xl font-display font-semibold italic mt-10 mb-4 text-left">
+            <h2 key={`${index}-${pIdx}`} className="text-3xl md:text-4xl font-bold tracking-tight mt-10 mb-4 text-left">
               {trimmed.replace(/^##\s+/, "")}
             </h2>
           );
@@ -144,24 +128,22 @@ export default function BlogDetail() {
         {/* Navigation Link back */}
         <Link
           to="/blogs"
-          className="inline-flex items-center gap-2 text-sm font-mono font-bold text-bronze hover:underline group animate-fade-in"
+          className="min-h-11 inline-flex items-center gap-2 text-sm font-medium text-bronze hover:underline group"
         >
-          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-          Back to Blogs
+          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+          Back to writing
         </Link>
 
         {/* Dynamic Header Block with Visual Panel */}
-        <div className="border border-quicksilver/30 dark:border-aurometalsaurus/20 overflow-hidden">
-          {getBlogDetailHeroVisual(blog.category)}
-          
+        <div className="rounded-lg border border-lightgray dark:border-aurometalsaurus/30 overflow-hidden">
           <div className="p-6 md:p-10 space-y-4">
             <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
-              <span className="text-bronze font-bold uppercase tracking-wider">{blog.category}</span>
-              <span className="flex items-center gap-1.5 opacity-70"><Calendar className="w-3.5 h-3.5" /> {blog.status}</span>
+              <span className="text-bronze font-semibold">{blog.category}</span>
+              <span className="px-1.5 py-0.5 rounded border border-current/40 opacity-80">{blog.status}, not yet published</span>
               <span className="flex items-center gap-1.5 opacity-70"><Clock className="w-3.5 h-3.5" /> {blog.readTime}</span>
             </div>
 
-            <h1 className="text-4xl md:text-6xl font-display font-medium italic tracking-tight leading-tight">
+            <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tight leading-tight">
               {blog.title}
             </h1>
 
@@ -191,21 +173,21 @@ export default function BlogDetail() {
               <div className="p-6 border border-quicksilver/30 dark:border-aurometalsaurus/15 bg-white/5 space-y-6">
                 <div className="flex items-center gap-2 pb-3 border-b border-dashed border-aurometalsaurus/20 text-bronze">
                   <BookOpen className="w-5 h-5" />
-                  <h3 className="font-mono text-sm uppercase font-bold tracking-wider">Suggested Reading</h3>
+                  <h3 className="text-sm font-semibold">More drafts</h3>
                 </div>
                 <div className="space-y-6">
                   {relatedBlogs.map((post) => (
                     <div key={post.id} className="space-y-2 group">
-                      <span className="text-[10px] font-mono text-bronze uppercase font-bold">{post.category}</span>
-                      <h4 className="text-base font-bold font-display italic leading-snug group-hover:text-bronze transition-colors">
+                      <span className="text-xs text-bronze font-semibold">{post.category}</span>
+                      <h4 className="text-base font-bold leading-snug group-hover:text-bronze transition-colors">
                         <Link to={`/blogs/${post.id}`}>{post.title}</Link>
                       </h4>
                       <p className="text-xs opacity-75 line-clamp-2 leading-relaxed">{post.summary}</p>
                       <Link
                         to={`/blogs/${post.id}`}
-                        className="text-xs font-mono font-bold text-bronze hover:underline inline-block pt-1"
+                        className="min-h-11 text-sm font-medium text-bronze hover:underline inline-flex items-center"
                       >
-                        Read Post &rarr;
+                        Read the draft
                       </Link>
                     </div>
                   ))}

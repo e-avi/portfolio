@@ -160,7 +160,7 @@ export const portfolioData: PortfolioData = {
         "A product suite that lets organizations use AI without exposing sensitive data. I am its primary developer.",
       tags: ["Node.js", "React", "Go", "MongoDB", "Redis"],
       stage: "ai-security",
-      freeze: 0.66,
+      freeze: 0.715,
       role: "Primary developer",
       featured: true,
       longDescription:
@@ -236,7 +236,7 @@ export const portfolioData: PortfolioData = {
         "Built alone for a Google Cloud partner: customer onboarding and per-project billing. Serves the partner's 1,000+ customers.",
       tags: ["Node.js", "React", "BigQuery", "Cloud SQL"],
       stage: "cloud",
-      freeze: 0.66,
+      freeze: 0.63,
       role: "Sole developer",
       longDescription:
         "Google Cloud partners need to onboard customers and bill them per project, which the Google Cloud console does not do for them. I built this platform from scratch as its only developer. It onboards customers, pulls their usage costs, applies the partner's margins and discounts, and creates invoices.",
@@ -305,7 +305,7 @@ export const portfolioData: PortfolioData = {
         "A multi-tenant platform used daily by 200+ people across 4 companies. I added features, including geo-fenced photo capture, and fixed bugs.",
       tags: ["React", "Node.js", "PostgreSQL", "Kafka"],
       stage: "real-world",
-      freeze: 0.66,
+      freeze: 0.63,
       role: "Developer, frontend and backend",
       longDescription:
         "My first project. A multi-tenant product used by out-of-home advertising companies, with four roles: operators manage their sites, support staff photograph sites and update them with geo-tags, sales manage their sites, and executives follow status on a dashboard. The product already existed; I added features and fixed bugs.",
