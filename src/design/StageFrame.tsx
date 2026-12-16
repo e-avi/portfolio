@@ -59,64 +59,73 @@ export default function StageFrame({
       style={{ height: `${stage.screens * 100}svh` }}
     >
       <div className="sticky top-0 h-svh overflow-hidden">
-        <TitleCard p={p} stage={stage} wide={wide} sectionRef={sectionRef} />
         <Frame p={p} stage={stage} Scene={Scene} wide={wide} />
+        {INTRO !== "slide" && (
+          <TitleCard p={p} stage={stage} sectionRef={sectionRef} />
+        )}
       </div>
     </section>
   );
 }
 
-/** Huge number and title while the section slides in; shrinks toward the corner as the scene starts. */
+// Trial: /design?intro=type or ?intro=slide. Delete the unchosen options once one is picked.
+const INTRO =
+  new URLSearchParams(window.location.search).get("intro") ?? "reveal";
+
+/** Between stages: the title rises out of a mask ("reveal") or types itself ("type"). */
 function TitleCard({
   p,
   stage,
-  wide,
   sectionRef,
 }: {
   p: MotionValue<number>;
   stage: Stage;
-  wide: boolean;
   sectionRef: RefObject<HTMLElement | null>;
 }) {
-  // While the section rises into view the number widens (Archivo's width axis) and lags behind it a little.
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "start start"],
   });
   const enter = useSpring(scrollYProgress, GLIDE);
-  const stretch = useTransform(enter, [0.25, 1], ["64%", "120%"]);
-  const scale = useTransform(p, [0, 0.1], [1, 0.12]);
-  const x = useTransform(p, [0, 0.1], ["0vw", wide ? "-36vw" : "-40vw"]);
-  const y = useTransform(
-    [enter, p],
-    ([e, q]: number[]) => `${(1 - e) * -22 - Math.min(q / 0.1, 1) * 45}vh`,
-  );
-  const o = useTransform(p, [0.06, 0.1], [1, 0]);
-  const subO = useTransform(p, [0, 0.04], [1, 0]);
-  const subY = useTransform(p, [0, 0.04], [0, 24]);
+  const rise = useTransform(enter, [0.35, 0.95], ["110%", "0%"]);
+  const line = useTransform(enter, [0.6, 1], [0, 1]);
+  const count = useTransform(enter, [0.4, 1], [0, stage.title.length]);
+  const typed = useTransform(count, (v) => stage.title.slice(0, Math.round(v)));
+  const o = useTransform(p, [0.04, 0.08], [1, 0]);
+  const y = useTransform(p, [0.04, 0.08], [0, -40]);
+  const title =
+    "font-display font-bold tracking-[-0.03em] leading-[1.04] text-[clamp(40px,8vw,112px)]";
   return (
-    <div
-      className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none lg:pl-[120px]"
+    <motion.div
+      style={{ opacity: o, y }}
+      className="absolute inset-0 flex flex-col items-start justify-center gap-5 px-6 sm:px-10 lg:pl-[164px] pointer-events-none"
       aria-hidden="true"
     >
-      <motion.div
-        style={{ scale, x, y, opacity: o, fontStretch: stretch }}
-        className="font-display font-extrabold leading-[0.8] tracking-[-0.04em] text-[44vw] sm:text-[38vw] lg:text-[min(30vw,58vh)]"
-      >
-        {stage.n}
-      </motion.div>
-      <motion.div
-        style={{ opacity: subO, y: subY }}
-        className="mt-6 lg:mt-8 flex flex-col items-center gap-3 px-6 text-center"
-      >
-        <span className="font-display text-[clamp(28px,7vw,64px)] font-semibold tracking-[-0.02em] leading-none">
-          {stage.title}
+      <span className="flex items-center gap-3 mono text-[13px] lg:text-[15px]">
+        <span className="bg-amber text-ink font-semibold px-2.5 py-1 rounded-md">
+          {stage.n}
         </span>
-        <span className="mono text-[13px] lg:text-[14px] text-muted">
-          {eraLine(stage)}
+        <span className="text-muted">{eraLine(stage)}</span>
+      </span>
+      {INTRO === "type" ? (
+        <span className={title}>
+          <motion.span>{typed}</motion.span>
+          <span className="caret-blink inline-block w-[0.09em] h-[0.85em] ml-2 bg-amber rounded-[2px]" />
         </span>
-      </motion.div>
-    </div>
+      ) : (
+        <>
+          <span className="block overflow-hidden pb-2">
+            <motion.span style={{ y: rise }} className={`block ${title}`}>
+              {stage.title}
+            </motion.span>
+          </span>
+          <motion.span
+            style={{ scaleX: line, originX: 0 }}
+            className="block h-[3px] w-[min(520px,70%)] bg-amber"
+          />
+        </>
+      )}
+    </motion.div>
   );
 }
 
@@ -140,11 +149,11 @@ function Frame({
   const sp = useTransform(p, [0.06, 1], [0.17, 1]);
   return (
     <motion.div
-      style={{ opacity: o, scale: s }}
+      style={{ opacity: INTRO === "slide" ? 1 : o, scale: s }}
       className="absolute inset-0 flex flex-col pt-[60px] pb-4 px-5 sm:px-8 lg:pt-9 lg:pb-9 lg:pl-[164px] lg:pr-14"
     >
       <motion.header
-        style={{ opacity: headO, x: headX }}
+        style={INTRO === "slide" ? undefined : { opacity: headO, x: headX }}
         className="flex items-baseline gap-3 lg:gap-5 shrink-0"
       >
         <span className="font-display wide-cut font-extrabold text-[30px] lg:text-[44px] leading-none tracking-[-0.03em]">
