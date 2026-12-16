@@ -1,10 +1,57 @@
+import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Clock, BookOpen, Tag } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 
+// **bold**, `code` and [text](url) inside a line of prose
+const inline = (text: string) =>
+  text
+    .split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g)
+    .map((chunk, i) => {
+      if (chunk.startsWith("**"))
+        return <strong key={i}>{chunk.slice(2, -2)}</strong>;
+      if (chunk.startsWith("`"))
+        return (
+          <code
+            key={i}
+            className="font-mono text-[0.9em] px-1 rounded bg-lightgray/50 dark:bg-aurometalsaurus/25"
+          >
+            {chunk.slice(1, -1)}
+          </code>
+        );
+      const link = chunk.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (link)
+        return (
+          <a
+            key={i}
+            href={link[2]}
+            target="_blank"
+            rel="noreferrer"
+            className="text-bronze underline underline-offset-2"
+          >
+            {link[1]}
+          </a>
+        );
+      return chunk;
+    });
+
 export default function BlogDetail() {
   const { id } = useParams<{ id: string }>();
   const blog = portfolioData.blogs.find((b) => b.id === id);
+
+  // Search engines and link previews read the title and description of the open post.
+  useEffect(() => {
+    if (!blog) return;
+    const meta = document.querySelector('meta[name="description"]');
+    const title = document.title;
+    const description = meta?.getAttribute("content") ?? "";
+    document.title = `${blog.title} | ${portfolioData.name}`;
+    meta?.setAttribute("content", blog.summary);
+    return () => {
+      document.title = title;
+      meta?.setAttribute("content", description);
+    };
+  }, [blog]);
 
   if (!blog) {
     return (
@@ -72,7 +119,7 @@ export default function BlogDetail() {
               key={`${index}-${pIdx}`}
               className="text-xl md:text-2xl font-bold tracking-tight mt-8 mb-4 text-left"
             >
-              {trimmed.replace(/^###\s+/, "")}
+              {inline(trimmed.replace(/^###\s+/, ""))}
             </h3>
           );
         }
@@ -81,9 +128,9 @@ export default function BlogDetail() {
           return (
             <h2
               key={`${index}-${pIdx}`}
-              className="text-3xl md:text-4xl font-bold tracking-tight mt-10 mb-4 text-left"
+              className="text-2xl md:text-3xl font-bold tracking-tight mt-10 mb-4 text-left"
             >
-              {trimmed.replace(/^##\s+/, "")}
+              {inline(trimmed.replace(/^##\s+/, ""))}
             </h2>
           );
         }
@@ -95,11 +142,11 @@ export default function BlogDetail() {
           return (
             <ul
               key={`${index}-${pIdx}`}
-              className="list-disc list-inside pl-4 space-y-2 my-6 text-left leading-relaxed"
+              className="list-disc pl-6 space-y-2 my-6 text-left leading-relaxed"
             >
               {items.map((item, iIdx) => (
                 <li key={iIdx} className="text-sm md:text-base opacity-90">
-                  {item.replace(/^[\*\-]\s+/, "")}
+                  {inline(item.replace(/^[\*\-]\s+/, ""))}
                 </li>
               ))}
             </ul>
@@ -112,11 +159,11 @@ export default function BlogDetail() {
           return (
             <ol
               key={`${index}-${pIdx}`}
-              className="list-decimal list-inside pl-4 space-y-2 my-6 text-left leading-relaxed"
+              className="list-decimal pl-6 space-y-2 my-6 text-left leading-relaxed"
             >
               {items.map((item, iIdx) => (
                 <li key={iIdx} className="text-sm md:text-base opacity-90">
-                  {item.replace(/^\d+\.\s+/, "")}
+                  {inline(item.replace(/^\d+\.\s+/, ""))}
                 </li>
               ))}
             </ol>
@@ -129,16 +176,7 @@ export default function BlogDetail() {
             key={`${index}-${pIdx}`}
             className="text-sm md:text-base leading-relaxed opacity-90 my-4 text-left whitespace-pre-wrap"
           >
-            {trimmed.split(/(\*\*.*?\*\*)/g).map((chunk, cIndex) => {
-              if (chunk.startsWith("**") && chunk.endsWith("**")) {
-                return (
-                  <strong key={cIndex} className="font-bold text-bronze">
-                    {chunk.slice(2, -2)}
-                  </strong>
-                );
-              }
-              return chunk;
-            })}
+            {inline(trimmed)}
           </p>
         );
       });

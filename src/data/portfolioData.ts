@@ -1,3 +1,7 @@
+import owaspLlm from "../content/blog/owasp-llm-top-10-attacks.md?raw";
+import agentic from "../content/blog/agentic-ai-attacks.md?raw";
+import mcp from "../content/blog/mcp-attacks.md?raw";
+
 export interface Project {
   id: string;
   title: string;
@@ -75,6 +79,13 @@ export interface PortfolioData {
   projects: Project[];
   blogs: BlogPost[];
 }
+
+// Long articles live as Markdown so they can be pasted onto other platforms unchanged.
+const article = (raw: string) => ({
+  content: raw.replace(/^# .*\n+/, "").trim(),
+  readTime: `${Math.round(raw.split(/\s+/).length / 220)} min read`,
+  status: "Draft" as const,
+});
 
 export const portfolioData: PortfolioData = {
   name: "Vidit Saxena",
@@ -409,6 +420,36 @@ export const portfolioData: PortfolioData = {
     },
   ],
   blogs: [
+    {
+      id: "owasp-top-10-llm-attacks",
+      title:
+        "OWASP Top 10 for LLM Applications 2026: Attacks, Examples and Defenses",
+      summary:
+        "All ten LLM security risks in the 2026 OWASP list, from prompt injection to improper output handling, with attack examples, defenses and hands-on labs in AI Goat.",
+      tags: ["LLM Security", "OWASP", "Prompt Injection", "AI Goat"],
+      category: "AI Security",
+      ...article(owaspLlm),
+    },
+    {
+      id: "agentic-ai-attacks",
+      title:
+        "Agentic AI Attacks: The OWASP Top 10 for Agentic Applications (2026) Explained",
+      summary:
+        "How AI agents get attacked: goal hijack, tool misuse, memory poisoning, rogue agents and more, with scenarios, real incidents and practical defenses.",
+      tags: ["Agentic AI", "OWASP", "AI Agents", "AI Goat"],
+      category: "AI Security",
+      ...article(agentic),
+    },
+    {
+      id: "mcp-attacks",
+      title:
+        "MCP Security: Model Context Protocol Attacks and How to Stop Them",
+      summary:
+        "Tool poisoning, rug pulls, lookalike servers, remote code execution and malicious packages: the main MCP attacks, the OWASP MCP Top 10 and how to defend.",
+      tags: ["MCP", "Tool Poisoning", "AI Security", "OWASP"],
+      category: "AI Security",
+      ...article(mcp),
+    },
     {
       id: "ai-governance-enterprise",
       title: "The Future of AI Governance in Enterprise Software",
