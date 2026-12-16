@@ -17,6 +17,9 @@ type Props = {
   reduced: boolean;
 };
 
+/** A scene may name the moments its reduced-motion storyboard should freeze at. */
+type StoryboardScene = ComponentType<SceneProps> & { frames?: number[] };
+
 const eraLine = (s: Stage) => (s.years ? `${s.era}, ${s.years}` : s.era);
 
 export default function StageFrame({
@@ -123,10 +126,13 @@ function Frame({
   Scene: ComponentType<SceneProps>;
   wide: boolean;
 }) {
-  const o = useTransform(p, [0.06, 0.11, 0.95, 1], [0, 1, 1, 0.35]);
+  const o = useTransform(p, [0.05, 0.1, 0.95, 1], [0, 1, 1, 0.35]);
   const s = useTransform(p, [0.95, 1], [1, 0.965]);
-  const headO = useTransform(p, [0.08, 0.11], [0, 1]);
-  const headX = useTransform(p, [0.08, 0.11], [-12, 0]);
+  const headO = useTransform(p, [0.07, 0.1], [0, 1]);
+  const headX = useTransform(p, [0.07, 0.1], [-12, 0]);
+  // Scenes and beats are timed from 0.13; start them at 0.17 (first beat and first shapes already showing)
+  // the moment the frame fades in, so the title-card hand-off never leaves an empty screen.
+  const sp = useTransform(p, [0.06, 1], [0.17, 1]);
   return (
     <motion.div
       style={{ opacity: o, scale: s }}
@@ -151,13 +157,13 @@ function Frame({
       </motion.header>
 
       <div className="relative flex-1 min-h-0 mt-3 lg:mt-6">
-        <Scene p={p} wide={wide} />
+        <Scene p={sp} wide={wide} />
       </div>
 
       <div className="relative shrink-0 h-[30svh] max-h-[220px] min-h-[160px] lg:h-[24svh] lg:max-h-[230px] lg:min-h-[150px] mt-3 lg:mt-6 lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:items-start">
         <div className="relative h-full">
           {stage.beats.map((text, i) => (
-            <Beat key={i} p={p} i={i} n={stage.beats.length} text={text} />
+            <Beat key={i} p={sp} i={i} n={stage.beats.length} text={text} />
           ))}
         </div>
         {wide && (
@@ -234,12 +240,13 @@ function StaticStage({
     () =>
       stage.beats.map((_, i) =>
         motionValue(
-          i === stage.beats.length - 1
-            ? 1
-            : beatWindow(stage.beats.length, i)[1] - 0.01,
+          (Scene as StoryboardScene).frames?.[i] ??
+            (i === stage.beats.length - 1
+              ? 1
+              : beatWindow(stage.beats.length, i)[1] - 0.01),
         ),
       ),
-    [stage],
+    [stage, Scene],
   );
   return (
     <section

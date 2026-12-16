@@ -697,7 +697,7 @@ function DevRow({
     [a, a + 0.06, a + 0.1, a + 0.16],
     [cols[0], cols[1], cols[1], cols[2]],
   );
-  const o = useTransform(p, [a - 0.03, a], [0, 1]);
+  const o = useTransform(p, [0.13 + i * 0.008, 0.16 + i * 0.008], [0, 1]); // rows wait at "build"
   const live = useTransform(p, [a + 0.15, a + 0.17], [0, 1]);
   const chipO = useTransform(p, wide ? [2, 3] : [0.6, 0.66], [1, 0]);
   const trail = useTransform(x, [cols[0], cols[2]], [0, 1]);

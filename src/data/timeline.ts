@@ -26,7 +26,7 @@ export const timeline: Stage[] = [
     era: "College",
     years: "2021–25",
     theme: "paper",
-    screens: 2.8,
+    screens: 2.5,
     beats: [
       "College was where I learned the fundamentals in depth, by building them with my own hands.",
       "I wrote a compiler. A line like this one becomes tokens, the tokens become a syntax tree, and the tree becomes something a machine can run.",
@@ -50,7 +50,7 @@ export const timeline: Stage[] = [
     era: "College",
     years: "Final year",
     theme: "paper",
-    screens: 2.4,
+    screens: 2.2,
     beats: [
       "In my final year I got deeply interested in machine learning and deep learning.",
       "For our group project we built a model that detects a dog's age.",
@@ -66,7 +66,7 @@ export const timeline: Stage[] = [
     era: "Work",
     years: "2025",
     theme: "night",
-    screens: 3.2,
+    screens: 2.8,
     beats: [
       "Then I started working. My first project was a multi-tenant out-of-home advertising platform, used daily by 200+ people across 4 companies.",
       "I built geo-fenced photo capture: a site photo can only be taken and uploaded from inside the site's location. I also added lazy loading, and we brought in Kafka for the huge data volume.",
@@ -82,7 +82,7 @@ export const timeline: Stage[] = [
     era: "Work",
     years: "",
     theme: "night",
-    screens: 3.8,
+    screens: 3.4,
     beats: [
       "Then a system built from scratch: queue management for India's largest bank, in a team of 6–7 developers including the software architect.",
       "I worked on all five applications, across every layer: appointment booking, token activation, the TV display that announces each turn, counter calling, and dashboards.",
@@ -105,7 +105,7 @@ export const timeline: Stage[] = [
     era: "Work",
     years: "",
     theme: "night",
-    screens: 2.4,
+    screens: 2.0,
     beats: [
       "I also deployed the queue system and supported it in production.",
       "That is where I learned what happens after the code is written: five applications to build, release and keep running for the people who rely on them every day.",
@@ -120,7 +120,7 @@ export const timeline: Stage[] = [
     era: "Work",
     years: "",
     theme: "night",
-    screens: 3.2,
+    screens: 2.8,
     beats: [
       "My first cloud work was on AWS, for the artist platform: EC2, RDS and storage.",
       "Then I built a Google Cloud billing platform alone. It pulls usage costs, adds the partner's margins and discounts, and creates invoices. It serves a partner with 1,000+ customers.",
@@ -148,7 +148,7 @@ export const timeline: Stage[] = [
     era: "Work",
     years: "",
     theme: "night",
-    screens: 2.6,
+    screens: 2.3,
     beats: [
       "At my company I build AI agents for our own operations.",
       "n8n workflows take care of routine work such as invoice generation and document updates.",
@@ -164,7 +164,7 @@ export const timeline: Stage[] = [
     era: "Work",
     years: "Now",
     theme: "night",
-    screens: 3.8,
+    screens: 3.4,
     beats: [
       "Now I build SecurePledge, my company's product, almost alone. It lets organizations use AI without handing over their sensitive data.",
       "Before a prompt leaves, the detection engine finds names, ID numbers and other sensitive values, and swaps them for placeholders.",

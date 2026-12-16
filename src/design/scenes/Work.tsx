@@ -43,20 +43,12 @@ function Panel({
   const [a, b] = beatWindow(n, i);
   const last = i === n - 1;
   const wideO = useTransform(p, [a - 0.03, a + 0.01], [0.3, 1]);
-  const tallO = useTransform(
-    p,
-    last
-      ? [a - 0.015, a + 0.015]
-      : [a - 0.015, a + 0.015, b - 0.015, b + 0.005],
-    last ? [0, 1] : [0, 1, 1, 0],
-  );
-  const tallX = useTransform(
-    p,
-    last
-      ? [a - 0.015, a + 0.015]
-      : [a - 0.015, a + 0.015, b - 0.015, b + 0.005],
-    last ? [40, 0] : [40, 0, 0, -40],
-  );
+  // Tall: panels swap just before the beat text does, so one of the two is always fully on screen.
+  const t = last
+    ? [a - 0.03, a - 0.01]
+    : [a - 0.03, a - 0.01, b - 0.05, b - 0.03];
+  const tallO = useTransform(p, t, last ? [0, 1] : [0, 1, 1, 0]);
+  const tallX = useTransform(p, t, last ? [40, 0] : [40, 0, 0, -40]);
   const frame = (
     <>
       <rect width={360} height={400} rx={16} fill={PANEL_N} stroke={LINE_N} />
@@ -105,8 +97,8 @@ export function RealWorld({ p, wide }: SceneProps) {
 
 const ROLES = ["Operators", "Support", "Sales", "Executives"];
 function Matrix({ p }: { p: MotionValue<number> }) {
-  const users = useCount(p, 0.28, 0.36, 200);
-  const usersO = fadeIn(p, 0.27);
+  const users = useCount(p, 0.26, 0.33, 200);
+  const usersO = fadeIn(p, 0.25);
   const headO = fadeIn(p, 0.15);
   return (
     <>
@@ -364,6 +356,9 @@ function Artist({ p }: { p: MotionValue<number> }) {
   );
 }
 
+// Phone panels leave just before their beat ends, so freeze each storyboard frame while its panel is up.
+RealWorld.frames = [0.34, 0.6, 1];
+
 /** Stage 06 */
 export function Cloud({ p, wide }: SceneProps) {
   return (
@@ -392,6 +387,7 @@ export function Cloud({ p, wide }: SceneProps) {
     </Svg>
   );
 }
+Cloud.frames = [0.34, 0.6, 1];
 
 function Aws({ p }: { p: MotionValue<number> }) {
   const topO = fadeIn(p, 0.15);
@@ -449,8 +445,8 @@ function Block({
 
 function Billing({ p }: { p: MotionValue<number> }) {
   const docO = fadeIn(p, 0.41);
-  const custO = fadeIn(p, 0.55);
-  const cust = useCount(p, 0.55, 0.62, 1000);
+  const custO = fadeIn(p, 0.53);
+  const cust = useCount(p, 0.53, 0.6, 1000);
   return (
     <>
       {[
@@ -554,8 +550,8 @@ const FILES = [
   { y: 182, label: "medium", row: "pdf-3   medium  DLP" },
 ];
 function Drive({ p }: { p: MotionValue<number> }) {
-  const gateO = fadeIn(p, 0.67);
-  const auditO = fadeIn(p, 0.7);
+  const gateO = fadeIn(p, 0.63);
+  const auditO = fadeIn(p, 0.64);
   return (
     <>
       {FILES.map((f, i) => (
@@ -619,7 +615,7 @@ function File({
 }) {
   const a = 0.7 + i * 0.04;
   const x = useTransform(p, [a, a + 0.04], [52, 290]);
-  const o = useTransform(p, [0.67, 0.69], [0, 1]);
+  const o = useTransform(p, [0.63, 0.65], [0, 1]);
   const tagO = useTransform(p, [a + 0.035, a + 0.045], [0, 1]);
   return (
     <motion.g style={{ x, opacity: o }}>
@@ -664,8 +660,8 @@ function AuditRow({
 /** Stage 07: two separate lanes, n8n and Claude agents on Paperclip. */
 export function Agentic({ p, wide }: SceneProps) {
   // Beats (3): .13 .393 .657 .92
-  const l1 = fadeIn(p, 0.15);
-  const l2 = fadeIn(p, 0.2);
+  const l1 = fadeIn(p, 0.13);
+  const l2 = fadeIn(p, 0.14);
   const act1 = useTransform(p, [0.38, 0.42], [0.35, 1]);
   const act2 = useTransform(p, [0.64, 0.68], [0.35, 1]);
   const fs = wide ? 15 : 11;

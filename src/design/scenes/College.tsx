@@ -58,6 +58,9 @@ export function Foundation({ p, wide }: SceneProps) {
       };
   const s = L.src;
   const srcO = useTransform(p, [0.4, 0.44], [1, 0.22]);
+  // The line starts large in the middle, then rises to its place just before it splits into tokens.
+  const liftY = useTransform(p, [0.35, 0.4], [wide ? 140 : 120, 0]);
+  const liftS = useTransform(p, [0.35, 0.4], [wide ? 1.35 : 1.2, 1]);
   const labelO = useTransform(p, [0.45, 0.48, 0.52, 0.55], [0, 1, 1, 0]);
   const termO = useTransform(p, [0.66, 0.69], [0, 1]);
   const t = L.term;
@@ -69,22 +72,24 @@ export function Foundation({ p, wide }: SceneProps) {
   ];
   return (
     <Svg wide={wide}>
-      <Label x={s.x} y={s.y - s.fs - (wide ? 14 : 8)} fs={wide ? 13 : 11}>
-        source
-      </Label>
-      <motion.g style={{ opacity: srcO }}>
-        <Typed
-          p={p}
-          a={0.15}
-          b={0.3}
-          text={SRC}
-          x={s.x}
-          y={s.y}
-          fs={s.fs}
-          fill={INK}
-          caret
-          weight={600}
-        />
+      <motion.g style={{ y: liftY, scale: liftS, originX: 0 }}>
+        <Label x={s.x} y={s.y - s.fs - (wide ? 14 : 8)} fs={wide ? 13 : 11}>
+          source
+        </Label>
+        <motion.g style={{ opacity: srcO }}>
+          <Typed
+            p={p}
+            a={0.13}
+            b={0.3}
+            text={SRC}
+            x={s.x}
+            y={s.y}
+            fs={s.fs}
+            fill={INK}
+            caret
+            weight={600}
+          />
+        </motion.g>
       </motion.g>
       {wide && (
         <motion.g style={{ opacity: labelO }}>
