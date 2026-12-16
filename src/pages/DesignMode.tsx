@@ -219,18 +219,6 @@ function Ending({ sectionRef }: { sectionRef: RefObject<HTMLElement | null> }) {
             {timeline.map((s, i) => (
               <StackRow key={s.id} i={i} />
             ))}
-            <li className="rounded-xl border border-dashed border-snow/30 px-4 py-4 lg:px-5 flex items-center gap-4">
-              <span className="mono text-[13px] w-9 text-center py-1 rounded-md border border-dashed border-snow/40">
-                09
-              </span>
-              <span className="font-display text-[18px] lg:text-[20px] font-semibold">
-                Next
-              </span>
-              <span
-                aria-hidden="true"
-                className="caret-blink inline-block w-[9px] h-[18px] rounded-[2px] bg-amber"
-              />
-            </li>
           </ol>
         </div>
 

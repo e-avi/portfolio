@@ -94,13 +94,11 @@ function Bar({ active, refs, jump }: Props) {
             night ? "border-snow/20" : "border-ink/15"
           }`}
         >
-          {(current || active === 8) && (
-            <span className="mono text-[12px] opacity-70">
-              {current ? current.n : "09"}
-            </span>
+          {current && (
+            <span className="mono text-[12px] opacity-70">{current.n}</span>
           )}
           <span className="max-w-[40vw] truncate">
-            {current ? current.title : active === 8 ? "Next" : "Stages"}
+            {current ? current.title : active === 8 ? "Contact" : "Stages"}
           </span>
           <ChevronDown
             className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`}
@@ -157,8 +155,8 @@ function Bar({ active, refs, jump }: Props) {
               }}
               className="w-full min-h-11 flex items-center gap-3 px-3 rounded-lg text-left text-[15px]"
             >
-              <span className="mono text-[12px] w-6 text-muted">09</span>
-              <span>Next, projects and contact</span>
+              <span className="w-6" />
+              <span>Projects and contact</span>
             </button>
           </li>
         </ol>
@@ -224,7 +222,7 @@ function Rail({ active, refs, jump }: Props) {
         onClick={() => jump(8)}
         className="mono text-[12px] text-muted hover:text-current min-h-11 -my-3"
       >
-        09 Next
+        Contact
       </button>
     </nav>
   );
