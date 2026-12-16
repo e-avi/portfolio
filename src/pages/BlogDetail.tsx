@@ -157,7 +157,7 @@ export default function BlogDetail() {
           <div className="p-6 md:p-10 space-y-4">
             <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
               <span className="text-bronze font-bold uppercase tracking-wider">{blog.category}</span>
-              <span className="flex items-center gap-1.5 opacity-70"><Calendar className="w-3.5 h-3.5" /> {blog.publishDate}</span>
+              <span className="flex items-center gap-1.5 opacity-70"><Calendar className="w-3.5 h-3.5" /> {blog.status}</span>
               <span className="flex items-center gap-1.5 opacity-70"><Clock className="w-3.5 h-3.5" /> {blog.readTime}</span>
             </div>
 

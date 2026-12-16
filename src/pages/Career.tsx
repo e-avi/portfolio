@@ -53,33 +53,6 @@ export default function Career() {
                   {exp.longDescription || exp.description[0]}
                 </p>
 
-                {/* Sub-Timeline for projects delivered in this role */}
-                {exp.keyProjects && exp.keyProjects.length > 0 && (
-                  <div className="mb-6 pl-4 border-l border-dashed border-bronze/35 space-y-2">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-bronze block">
-                      Key Deliverables / Projects:
-                    </span>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {exp.keyProjects.map((proj, pIdx) => (
-                        <div
-                          key={pIdx}
-                          className="p-3 border border-quicksilver/20 dark:border-aurometalsaurus/15 bg-lightgray/5 dark:bg-blackolive/30 flex items-center justify-between gap-4 transition-all duration-200 hover:border-bronze/30"
-                        >
-                          <div className="space-y-0.5">
-                            <span className="font-semibold text-sm font-display italic block">
-                              {proj.name}
-                            </span>
-                            <span className="text-[10px] opacity-60 block font-mono">
-                              Role: {proj.role}
-                            </span>
-                          </div>
-                          <span className="w-1.5 h-1.5 bg-bronze rotate-45 shrink-0 shadow-[0_0_8px_#C5A059]"></span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-dashed border-aurometalsaurus/10">
                   <div className="flex flex-wrap gap-1.5">
                     {exp.skills.map((skill, sIdx) => (

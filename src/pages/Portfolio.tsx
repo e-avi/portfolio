@@ -347,7 +347,7 @@ export default function Portfolio() {
                   {post.title}
                 </h3>
                 <span className="text-xs font-mono text-aurometalsaurus dark:text-quicksilver shrink-0">
-                  {post.publishDate} · {post.readTime}
+                  {post.status} · {post.readTime}
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-blackolive/75 dark:text-quicksilver line-clamp-2 leading-relaxed">

@@ -116,40 +116,6 @@ export default function ExperienceDetail() {
                 </ul>
               </div>
             )}
-
-            {/* Key Projects Built */}
-            {exp.keyProjects && exp.keyProjects.length > 0 && (
-              <div className="space-y-6">
-                <h2 className="text-2xl md:text-3xl font-display font-semibold italic">Key Deliverables</h2>
-                <div className="space-y-6">
-                  {exp.keyProjects.map((proj, idx) => (
-                    <div
-                      key={idx}
-                      className="p-6 border border-quicksilver/30 dark:border-aurometalsaurus/15 bg-white/5 space-y-4"
-                    >
-                      <div className="space-y-1">
-                        <h4 className="text-lg font-bold font-display italic">{proj.name}</h4>
-                        <p className="text-xs font-mono text-bronze uppercase tracking-wider font-bold">Role: {proj.role}</p>
-                      </div>
-
-                      <p className="text-sm opacity-90 leading-relaxed">{proj.description}</p>
-
-                      <div className="space-y-2 pt-2 border-t border-dashed border-aurometalsaurus/15">
-                        <h5 className="text-xs font-mono font-bold uppercase tracking-wider text-bronze">Project Outcomes</h5>
-                        <ul className="space-y-1.5">
-                          {proj.outcomes.map((outcome, oIdx) => (
-                            <li key={oIdx} className="text-sm flex items-start gap-2 opacity-90 leading-relaxed">
-                              <span className="w-1.5 h-1.5 bg-bronze rotate-45 mt-2 shrink-0"></span>
-                              <span>{outcome}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
           {/* Sidebar */}

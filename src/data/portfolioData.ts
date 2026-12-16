@@ -3,6 +3,9 @@ export interface Project {
   title: string;
   description: string;
   tags: string[];
+  stage: string; // timeline stage whose scene illustrates it
+  freeze: number; // scene progress shown as the still on simple-mode pages
+  role: string;
   githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
@@ -20,17 +23,20 @@ export interface Experience {
   company: string;
   companyUrl?: string;
   duration: string;
+  location: string;
   description: string[];
   skills: string[];
   // Detailed fields for subpages
   longDescription?: string;
-  keyProjects?: {
-    name: string;
-    role: string;
-    description: string;
-    outcomes: string[];
-  }[];
+  projectIds?: string[];
   contributions?: string[];
+}
+
+export interface Education {
+  school: string;
+  place: string;
+  degree: string;
+  years: string;
 }
 
 export interface SkillCategory {
@@ -42,7 +48,7 @@ export interface BlogPost {
   id: string;
   title: string;
   summary: string;
-  publishDate: string;
+  status: "Draft";
   readTime: string;
   tags: string[];
   category: string;
@@ -55,6 +61,7 @@ export interface PortfolioData {
   title: string;
   subtitle: string;
   bio: string;
+  location: string;
   avatarUrl?: string;
   socials: {
     github: string;
@@ -64,6 +71,7 @@ export interface PortfolioData {
   };
   skills: SkillCategory[];
   experience: Experience[];
+  education: Education[];
   projects: Project[];
   blogs: BlogPost[];
 }
@@ -71,8 +79,9 @@ export interface PortfolioData {
 export const portfolioData: PortfolioData = {
   name: "Vidit Saxena",
   title: "Vidit Saxena",
-  subtitle: "Software Engineer | AI Governance Engineer",
-  bio: "Building intelligent software for the AI era. I design and engineer enterprise applications, AI governance platforms, and privacy-first solutions that help organizations harness AI safely, securely, and at scale.",
+  subtitle: "Software Engineer · AI Security",
+  bio: "I build software that lets organizations use AI without exposing their sensitive data: detection, masking, and the governance controls around them. Before that, I built enterprise systems, from a queue platform for India's largest bank to cloud billing and data-classification pipelines.",
+  location: "India",
   socials: {
     github: "https://github.com/e-avi",
     linkedin: "https://www.linkedin.com/in/vidit-saxena-54a489251",
@@ -81,277 +90,268 @@ export const portfolioData: PortfolioData = {
   skills: [
     {
       category: "Languages",
-      skills: ["TypeScript", "JavaScript", "Python", "HTML5", "CSS3", "SQL"],
+      skills: ["JavaScript", "Java", "Python", "Go", "SQL"],
     },
     {
-      category: "Frontend",
-      skills: [
-        "React",
-        "Next.js",
-        "Vite",
-        "Tailwind CSS",
-        "Redux Toolkit",
-        "Framer Motion",
-      ],
+      category: "Frameworks",
+      skills: ["React", "Node.js", "Spring Boot", "Flask", "FastAPI"],
     },
     {
-      category: "Backend & Databases",
-      skills: [
-        "Node.js",
-        "Express",
-        "PostgreSQL",
-        "MongoDB",
-        "Redis",
-        "GraphQL",
-      ],
+      category: "Data & messaging",
+      skills: ["PostgreSQL", "Oracle", "MongoDB", "Redis", "BullMQ", "Kafka", "WebSockets", "MinIO"],
     },
     {
-      category: "Tools & DevOps",
-      skills: ["Git", "Docker", "AWS (S3/EC2)", "Vercel", "Linux", "CI/CD"],
+      category: "Cloud",
+      skills: ["BigQuery", "Cloud Run", "Cloud DLP", "Cloud SQL", "Cloud Billing", "IAM", "Secret Manager", "AWS EC2", "AWS RDS"],
+    },
+    {
+      category: "AI & security",
+      skills: ["Microsoft Presidio", "spaCy", "PII detection", "Claude agents", "Paperclip", "n8n"],
     },
   ],
   experience: [
     {
-      id: "innovatetech-labs",
-      role: "Senior Software Engineer",
-      company: "InnovateTech Labs",
-      duration: "2024 - Present",
+      id: "naks-digital",
+      role: "Software Engineer & AI Consultant",
+      company: "Naks Digital Consulting Pvt. Ltd.",
+      duration: "Jan 2025 – Present",
+      location: "India",
       description: [
-        "Architected and deployed a multi-tenant SaaS platform utilizing React, Node.js, and PostgreSQL, increasing monthly active users by 40%.",
-        "Configured automated CI/CD deployment pipelines on AWS using GitHub Actions and Docker, reducing deployment cycle times by 35%.",
-        "Mentored junior developers, introduced comprehensive testing practices, and established frontend coding standards.",
+        "Building SecurePledge, the company's AI data-security suite, as its primary developer.",
+        "Built a queue management system from scratch in a team of 6–7 for India's largest bank, now live in 20,000+ branches.",
+        "Built, as sole developer, a Google Cloud billing platform and an organization-wide Drive classification pipeline.",
       ],
-      skills: ["React", "TypeScript", "Node.js", "AWS", "Docker", "CI/CD"],
+      skills: ["Node.js", "React", "Go", "Spring Boot", "Kafka", "Python", "GCP"],
       longDescription:
-        "At InnovateTech Labs, I lead the core engineering efforts for our flagship multi-tenant SaaS platform. My focus is on scalability, developer experience, and modern DevOps practices. Over my tenure, I have transformed our monolithic architecture into a microservices-aligned stack, allowing teams to deliver updates independently and with higher confidence.",
-      contributions: [
-        "Spearheaded transition from a legacy hosting provider to AWS using ECS and Fargate, cutting hosting costs by 22% while ensuring 99.95% uptime.",
-        "Refactored state-management systems to use modern Redux Toolkit queries, resulting in clean data synchronizations and standardizing API structures.",
-        "Implemented secure JWT-based authorization and session-tracking strategies to protect multi-tenant workspaces.",
-        "Introduced Jest, React Testing Library, and Cypress integration tests, boosting total test coverage from 15% to 75%.",
+        "My first and current role. I started on existing products, adding features to an advertising platform and an artist platform, then helped build a bank-wide queue system from scratch and supported it in production. Since then I have built cloud products alone, set up AI agents for our own operations, and now build SecurePledge, the company's own product.",
+      projectIds: [
+        "securepledge",
+        "queue-management",
+        "gcp-billing",
+        "drive-classification",
+        "ooh-platform",
+        "artist-platform",
+        "ai-agents",
       ],
-      keyProjects: [
-        {
-          name: "Enterprise Multi-Tenant SaaS Platform",
-          role: "Lead Architect & Developer",
-          description:
-            "A subscription-based hub providing data ingestion pipelines, dynamic dashboards, and report automation for over 100 enterprise clients.",
-          outcomes: [
-            "Increased Monthly Active Users (MAU) by 40% through enhanced interface performance.",
-            "Reduced load times by 55% using paginated data tables and selective server caching.",
-            "Implemented custom access controls (RBAC) enabling enterprise clients to define custom user permissions.",
-          ],
-        },
-        {
-          name: "DevOps & CI/CD Revamp",
-          role: "DevOps Engineer",
-          description:
-            "Designed a secure and fast pipeline automating linting, testing, Docker image building, and ECS deployments on merges.",
-          outcomes: [
-            "Reduced average cycle deployment time from 40 minutes to under 8 minutes.",
-            "Eliminated manual staging deployments, minimizing human errors during weekly releases.",
-          ],
-        },
+      contributions: [
+        "Built SecurePledge, a product suite that lets organizations use AI without exposing sensitive data, as its primary developer (Node.js, React, Go, MongoDB, Redis, BullMQ, MinIO).",
+        "Built its PII detection engine on Microsoft Presidio and spaCy, adding 59 ID recognizers covering 18 countries, custom patterns and risk scoring.",
+        "Built a queue management system from scratch in a team of 6–7 for India's largest bank, now live in 20,000+ branches handling 500,000+ daily footfall.",
+        "Built real-time token updates to counters and branch displays using Kafka and WebSockets, and deployed and supported the system in production.",
+        "Built a Google Cloud billing platform from scratch as its sole developer, now used to serve a partner's 1,000+ customers.",
+        "Built, as sole developer, a GCP pipeline that classifies and labels Google Drive files by sensitivity, rolled out across the whole organization.",
+        "Automated routine operations with n8n, and built end-to-end sales and social media pipelines with Claude agents orchestrated by Paperclip.",
       ],
     },
+  ],
+  education: [
     {
-      id: "pixelperfect-solutions",
-      role: "Full Stack Developer",
-      company: "PixelPerfect Solutions",
-      duration: "2022 - 2024",
-      description: [
-        "Developed and optimized complex dashboard views with interactive chart visualizers and real-time state management.",
-        "Refactored legacy REST APIs into highly performant GraphQL queries, decreasing average response latency from 450ms to under 120ms.",
-        "Designed and implemented custom responsive component libraries leveraging Tailwind CSS for premium look-and-feel.",
-      ],
-      skills: ["Next.js", "GraphQL", "Tailwind CSS", "MongoDB", "Redux"],
-      longDescription:
-        "At PixelPerfect Solutions, I worked in a fast-paced agency environment, delivering top-tier web applications for clients ranging from Series A startups to mid-sized businesses. I specialized in bridging the gap between advanced UI/UX designs and high-performance server structures, focusing heavily on Tailwind CSS styling systems and GraphQL API optimizations.",
-      contributions: [
-        "Built a custom responsive component library matching custom client design guides, saving other project teams over 100 developer-hours per client project.",
-        "Transformed a slow dashboard loaded with multiple REST endpoints into a single, unified GraphQL entry point using Apollo Client.",
-        "Engineered real-time data syncs for financial clients using WebSocket subscriptions.",
-      ],
-      keyProjects: [
-        {
-          name: "WealthTracker Dashboard",
-          role: "Lead Full Stack Developer",
-          description:
-            "An investment analytics dashboard containing complex widgets, charts, and interactive projections for private wealth clients.",
-          outcomes: [
-            "Reduced data-fetching latency from 450ms to 120ms through GraphQL caching schemes.",
-            "Successfully delivered the product 3 weeks ahead of schedule, resulting in an extended contract with the client.",
-          ],
-        },
-      ],
-    },
-    {
-      id: "webcraft-studio",
-      role: "Junior Web Developer",
-      company: "WebCraft Studio",
-      duration: "2020 - 2022",
-      description: [
-        "Crafted mobile-first promotional websites and e-commerce frontends, ensuring semantic SEO structures and fast load times.",
-        "Collaborated closely with UI/UX designers to translate Figma design tokens into clean, reusable CSS classes.",
-        "Maintained client websites and integrated third-party payment gateways like Stripe and PayPal.",
-      ],
-      skills: ["JavaScript", "HTML5", "CSS3", "REST APIs", "Git"],
-      longDescription:
-        "WebCraft Studio gave me my start in professional web development. Here, I mastered semantic HTML, CSS responsive techniques, and Vanilla JavaScript. I collaborated closely with creative designers to turn high-fidelity mockups into fluid, pixel-perfect web experiences while maintaining search optimization (SEO) standards.",
-      contributions: [
-        "Integrated checkout systems for multiple retail clients using Stripe Elements and PayPal SDKs.",
-        "Performed routine site audits and resolved performance bottle-necks (images, unoptimized scripts), improving average Lighthouse SEO scores by 20 points.",
-        "Collaborated on internally developed tools using Node.js to automate batch image optimizations.",
-      ],
+      school: "Raja Balwant Singh Engineering Technical Campus",
+      place: "Agra, Uttar Pradesh",
+      degree: "Bachelor of Technology in Computer Science and Engineering",
+      years: "2021 – 2025",
     },
   ],
   projects: [
     {
-      id: "sudo-resume",
-      title: "SudoResume",
+      id: "securepledge",
+      title: "SecurePledge",
       description:
-        "An AI-powered platform for building ATS-friendly, highly optimized resumes. Parses resume drafts and provides real-time score analytics and optimization tips.",
-      tags: ["React", "TypeScript", "Tailwind CSS", "Node.js", "OpenAI API"],
-      githubUrl: "https://github.com/avi/sudo-resume",
-      liveUrl: "https://sudo-resume.example.com",
+        "A product suite that lets organizations use AI without exposing sensitive data. I am its primary developer.",
+      tags: ["Node.js", "React", "Go", "MongoDB", "Redis"],
+      stage: "ai-security",
+      freeze: 0.66,
+      role: "Primary developer",
       featured: true,
       longDescription:
-        "SudoResume is an AI-driven resume builder tailored for technical professionals. Navigating modern ATS (Applicant Tracking Systems) is a major barrier for applicants. SudoResume aims to democratize access to resume intelligence by analyzing resume content against industry-standard keywords, structure expectations, and role requirements in real time, and suggesting key revisions using GPT-4.",
+        "SecurePledge is my company's product, and I built it almost alone. It sits between people and AI tools: it finds sensitive values in prompts and files, masks or blocks them before they reach a model, and gives administrators the policy controls, inventory and evidence they need to govern how AI is used.",
       techStackDetails: [
-        "React (Frontend UI & Editor)",
-        "TypeScript (Type-safety & interfaces)",
-        "Tailwind CSS (Modern design systems & transitions)",
-        "Node.js & Express (Backend API processing)",
-        "OpenAI API (GPT-4 prompting & analysis)",
-        "PDF-Kit (Dynamic PDF resume compilation)",
+        "Node.js and React (services and consoles)",
+        "Go (macOS and Windows desktop agent)",
+        "MongoDB, Redis and BullMQ (data and job queues)",
+        "MinIO (file storage)",
+        "Microsoft Presidio and spaCy (detection engine)",
       ],
       keyFeatures: [
-        "Interactive Markdown-supported Resume Editor.",
-        "Real-Time ATS Compatibility Scoring (quantifying keywords, metrics, and styling issues).",
-        "One-Click AI Recommendations (rewriting sentences to make them action-oriented and metric-focused).",
-        "PDF Generation Engine preserving ATS-friendly metadata and font embeddings.",
+        "Detection engine: Microsoft Presidio and spaCy, 59 added ID recognizers for 18 countries, custom patterns, an optional second model and risk scoring.",
+        "Masker: an AI chat for OpenAI, Anthropic and Gemini with the customer's own key. Sensitive values become placeholders and are restored in replies, including PDF and image attachments.",
+        "Protector: a Chrome extension that monitors, anonymizes or restricts prompts, and a macOS and Windows desktop agent built on accessibility features.",
+        "AI Discovery: an inventory of the AI tools in use, from a catalog of 26, with PDF and CSV reports.",
+        "Redactor: permanent removal of sensitive data from PDFs and images, with OCR.",
+        "Encryptor: AES-256-GCM encrypted sharing with one-time download, for PDFs up to 2 GB.",
+        "Governor: policy, users and seats, a risk dashboard, Google and Microsoft sign-in, and SOC 2 / ISO 27001 evidence reports.",
+        "Central server and licensing service: clients buy licenses and manage them per seat.",
       ],
       challengesAndSolutions: [
         {
-          challenge:
-            "AI hallucinations rewriting resume lines with false accomplishments.",
-          solution:
-            "Constrained GPT-4 inputs via strict system prompting. SudoResume's API forces the model to focus strictly on structural editing, active verbs, and grammar, while explicitly blocking it from inventing new dates, companies, or metric numbers.",
+          challenge: "A prompt must never slip through unchecked when detection is unavailable.",
+          solution: "The gateway refuses prompts while the detection engine is down instead of passing them through.",
         },
         {
-          challenge:
-            "Ensuring output PDFs are readable by ATS screen parsers without text clipping.",
-          solution:
-            "Avoided canvas-based rendering and instead utilized standard PostScript PDF-Kit primitives. Programmatically structured the text layers to read in a natural logical order (left-to-right, top-to-bottom).",
+          challenge: "A reply full of placeholders is useless to the person who asked.",
+          solution: "Values are swapped for placeholders such as <PERSON_1> before the prompt leaves, and put back into the model's reply on the way in.",
         },
       ],
       impactOrMetrics: [
-        "Over 5,000 resumes generated to date.",
-        "User reports show an average 25% increase in recruiter call-backs after optimization.",
-        "Average PDF compilation latency kept under 600ms.",
+        "59 added ID recognizers covering 18 countries",
+        "A catalog of 26 AI tools, 7 confirmed on real devices",
+        "Works with OpenAI, Anthropic and Gemini",
       ],
     },
     {
-      id: "prompt-forge",
-      title: "PromptForge",
+      id: "queue-management",
+      title: "Bank queue management system",
       description:
-        "A collaborative prompt engineering studio. Design, version control, and debug LLM prompts with variables, testing suites, and playground UI.",
-      tags: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS", "Prisma"],
-      githubUrl: "https://github.com/avi/prompt-forge",
-      liveUrl: "https://prompt-forge.example.com",
+        "Built from scratch in a team of 6–7 for India's largest bank. Now live in 20,000+ branches, handling 500,000+ daily footfall.",
+      tags: ["Spring Boot", "React", "Oracle", "Kafka", "WebSockets"],
+      stage: "architecture",
+      freeze: 0.7,
+      role: "Developer across all five applications",
       featured: true,
       longDescription:
-        "PromptForge is a dedicated collaborative tool designed to treat LLM prompts as production-grade software. In typical teams, prompts are stored in spreadsheets or hardcoded inside repositories, making versioning, testing, and debugging hard. PromptForge brings version control, multi-variable template compiling, and run testing directly into an accessible, beautiful workspace.",
+        "A queue system for India's largest bank, built from scratch by a team of 6–7 developers including the software architect. A customer books an appointment, activates a token at the branch, watches for their turn on the TV display and is called to a counter, while managers follow it all on dashboards. I worked on all five applications and every layer, worked on the Kafka and socket parts, and handled deployment and production support.",
       techStackDetails: [
-        "Next.js App Router (Full-stack framework)",
-        "TypeScript (Secure data typing)",
-        "PostgreSQL (Transactional database)",
-        "Prisma (Object-relational mapping layer)",
-        "Tailwind CSS (Vibrant UI and layouts)",
-        "LangChain (Integration helpers)",
+        "Spring Boot (services)",
+        "Oracle with stored procedures (data)",
+        "React (all five front ends)",
+        "Kafka and WebSockets (real-time token updates)",
       ],
       keyFeatures: [
-        "Visual Template Editor defining parameters (e.g. {{user_name}}, {{document}}).",
-        "Version History capturing prompt adjustments alongside diff-views.",
-        "Parallel Testing Suites comparing results of different prompts or models on CSV datasets.",
-        "REST API endpoints letting client systems request the latest approved versions of prompt strings.",
+        "Appointment booking: the public-facing module where customers book a visit.",
+        "Token activation: activates an appointment at the branch and adds the token to the queue.",
+        "TV display: shows the queue and what each counter is serving, and announces each new turn.",
+        "Counter calling: used by staff at bank counters to call and attend customers.",
+        "Dashboards: branch statistics for branch managers and for district, zonal and central heads.",
+      ],
+      impactOrMetrics: [
+        "Live in 20,000+ branches",
+        "500,000+ daily footfall",
+        "Five applications, built from scratch",
+      ],
+    },
+    {
+      id: "gcp-billing",
+      title: "Google Cloud billing platform",
+      description:
+        "Built alone for a Google Cloud partner: customer onboarding and per-project billing. Serves the partner's 1,000+ customers.",
+      tags: ["Node.js", "React", "BigQuery", "Cloud SQL"],
+      stage: "cloud",
+      freeze: 0.66,
+      role: "Sole developer",
+      longDescription:
+        "Google Cloud partners need to onboard customers and bill them per project, which the Google Cloud console does not do for them. I built this platform from scratch as its only developer. It onboards customers, pulls their usage costs, applies the partner's margins and discounts, and creates invoices.",
+      techStackDetails: [
+        "Node.js and React",
+        "BigQuery and Cloud Billing (usage costs)",
+        "Cloud SQL (application data)",
+        "IAM (access)",
+      ],
+      keyFeatures: [
+        "Customer onboarding.",
+        "Per-project billing built from collected usage costs.",
+        "Partner margins and discounts applied to each bill.",
+        "Invoice generation.",
+      ],
+      impactOrMetrics: ["Serves a partner with 1,000+ customers", "Built from scratch by one developer"],
+    },
+    {
+      id: "drive-classification",
+      title: "Drive classification pipeline",
+      description:
+        "Built alone: classifies and labels Google Drive files by sensitivity, rolled out across the whole organization.",
+      tags: ["Python", "Cloud Run", "Cloud DLP", "BigQuery"],
+      stage: "cloud",
+      freeze: 0.92,
+      role: "Sole developer",
+      longDescription:
+        "A Google Cloud pipeline that finds sensitive files in Google Drive and labels them. Pattern and keyword rules run first, such as SSN formats and \"Confidential\" markers, then Cloud DLP, with confidence logic on top. The highest sensitivity found wins. Every decision is written to BigQuery for audit.",
+      techStackDetails: [
+        "Python (Flask / FastAPI) on Cloud Run",
+        "Cloud DLP, Drive API and Admin SDK",
+        "BigQuery (audit log)",
+        "Cloud Scheduler, Secret Manager and IAM",
+      ],
+      keyFeatures: [
+        "Classifies files with pattern rules first, then Cloud DLP; the highest sensitivity wins.",
+        "Reads Google-native documents, Office files and text PDFs.",
+        "Applies Drive labels and writes one BigQuery audit row per decision.",
+        "Lists users with the Admin SDK and acts on their behalf through a service account.",
+        "Scans new and changed files every five hours, and backfilled existing files.",
       ],
       challengesAndSolutions: [
         {
-          challenge:
-            "Managing database size and query times when caching massive LLM response outputs for testing suites.",
-          solution:
-            "Implemented an background job pipeline using Redis queues. Old test logs are automatically zipped and archived to S3, keeping PostgreSQL active table sizes optimized.",
+          challenge: "One unreadable file should not stop a whole scan.",
+          solution: "A bad file is logged and skipped, and the batch carries on.",
+        },
+        {
+          challenge: "Labeling a whole organization's files is risky to get wrong.",
+          solution: "It ran first on a small test group, with results reviewed by hand and the rules tuned, before rolling out to everyone.",
+        },
+        {
+          challenge: "A service that reads everyone's files has to be locked down.",
+          solution: "Secrets live in Secret Manager, IAM is least-privilege, and alerting and a budget alert watch the service.",
         },
       ],
       impactOrMetrics: [
-        "Utilized internally by 12 startup engineering teams.",
-        "Reduces average prompt evaluation and testing cycles from days to minutes.",
-        "Provides support for OpenAI, Anthropic, and Cohere providers.",
+        "Rolled out across the whole organization",
+        "Scans new and changed files every five hours",
+        "An audit row for every labeling decision",
       ],
     },
     {
-      id: "quicktag",
-      title: "QuickTag QR System",
+      id: "ooh-platform",
+      title: "Out-of-home advertising platform",
       description:
-        "A dynamic and static QR code generation tool. Track scans, configure redirect links dynamically, and style QR codes with custom frames and gradients.",
-      tags: ["React", "Vite", "Tailwind CSS", "MongoDB", "Express"],
-      githubUrl: "https://github.com/avi/quicktag",
-      liveUrl: "https://quicktag.example.com",
-      featured: false,
+        "A multi-tenant platform used daily by 200+ people across 4 companies. I added features, including geo-fenced photo capture, and fixed bugs.",
+      tags: ["React", "Node.js", "PostgreSQL", "Kafka"],
+      stage: "real-world",
+      freeze: 0.66,
+      role: "Developer, frontend and backend",
       longDescription:
-        "QuickTag QR System provides marketing and operations teams with flexible tools to generate, customize, and track QR codes. By creating dynamic QR codes, businesses can redirect destinations in real time without printing new codes. The system features detailed analytics, tracking geolocation, browser type, and scan counts.",
-      techStackDetails: [
-        "React (Interactive designer panel)",
-        "Vite (Frontend bundling tool)",
-        "Tailwind CSS (Dynamic styling)",
-        "Express (API backend)",
-        "MongoDB (Metadata and scan log database)",
-      ],
+        "My first project. A multi-tenant product used by out-of-home advertising companies, with four roles: operators manage their sites, support staff photograph sites and update them with geo-tags, sales manage their sites, and executives follow status on a dashboard. The product already existed; I added features and fixed bugs.",
+      techStackDetails: ["React", "Node.js", "PostgreSQL", "Kafka"],
       keyFeatures: [
-        "Real-Time Redirect Configurations bypassing static print setups.",
-        "QR Code Visual Designer modifying background gradients, overlay logos, and corner patterns.",
-        "Analytics Dashboard aggregating scan frequency, location maps, and active times.",
+        "Role-based access for operators, support, sales and executives.",
+        "Geo-fenced photo capture: site photos can only be taken and uploaded from inside the site's location.",
+        "Lazy loading to keep data-heavy screens responsive.",
+        "Introduced Kafka with the team to handle the high data volume.",
       ],
-      challengesAndSolutions: [
-        {
-          challenge:
-            "Redirect delays when resolving dynamic QR links, degrading user experiences.",
-          solution:
-            "Implemented Redis cache routing on redirects. The target destination is stored in memory and resolved under 15ms, with data syncing to MongoDB asynchronously.",
-        },
+      impactOrMetrics: ["200+ daily users", "Used by 4 companies"],
+    },
+    {
+      id: "artist-platform",
+      title: "Content platform for artists",
+      description:
+        "Built content uploads, live video streaming and event bookings, almost from scratch, on React, Node.js and AWS.",
+      tags: ["React", "Node.js", "AWS"],
+      stage: "real-world",
+      freeze: 0.92,
+      role: "Developer",
+      longDescription:
+        "A platform with logins for artists, audiences and organizations. Artists post content and stream video; there is a free tier and a paid tier for each artist at a rate the artist sets, and organizations can hire artists to perform at their events. I joined the existing product and built uploads, live streaming and bookings almost from scratch. It was also my first cloud work.",
+      techStackDetails: ["React", "Node.js", "AWS EC2 and RDS", "AWS storage"],
+      keyFeatures: [
+        "Live video streaming, built largely from scratch.",
+        "Content uploads for artists to publish their work.",
+        "A booking flow through which organizations hire artists for events.",
       ],
     },
     {
-      id: "omni-analytics",
-      title: "OmniAnalytics Dashboard",
+      id: "ai-agents",
+      title: "In-house AI agents",
       description:
-        "A drag-and-drop analytics dashboard with real-time web-socket updates. Visualizes server metrics, sales conversions, and geographic usage statistics.",
-      tags: ["React", "Tailwind CSS", "ChartJS", "Socket.io", "Redis"],
-      githubUrl: "https://github.com/avi/omni-analytics",
-      liveUrl: "https://omni-analytics.example.com",
-      featured: false,
+        "n8n workflows for routine operations, and Claude agents on Paperclip running complete sales and social media pipelines.",
+      tags: ["n8n", "Claude", "Paperclip"],
+      stage: "agentic-ai",
+      freeze: 0.92,
+      role: "Builder",
       longDescription:
-        "OmniAnalytics Dashboard is an administrative control board for managing infrastructure and operations. It features modular, customizable widgets that users can arrange using drag-and-drop mechanics. Integrated WebSockets deliver real-time data feeds, letting teams monitor load anomalies, purchase spikes, or security threats.",
-      techStackDetails: [
-        "React & React DnD (Grid customizations)",
-        "Tailwind CSS (Sleek dark themes)",
-        "Chart.js / React-Chartjs-2 (Visual graphs)",
-        "Socket.io (Real-time communications)",
-        "Redis Pub/Sub (Scalable backend message passing)",
-      ],
+        "AI agents built in-house for my company's own operations. Routine work runs through n8n workflows, and two complete pipelines run on Claude agents orchestrated with Paperclip.",
+      techStackDetails: ["n8n", "Claude agents", "Paperclip"],
       keyFeatures: [
-        "Drag-and-Drop Widget Layouts with responsive grid adjustments.",
-        "Real-Time WebSocket streams presenting metric tickers.",
-        "Granular Filters focusing calculations on selected geographic regions or times.",
-      ],
-      challengesAndSolutions: [
-        {
-          challenge:
-            "Page lag caused by excessive DOM re-renders during high-volume metric bursts.",
-          solution:
-            "Utilized RequestAnimationFrame throttle controllers and debounced state dispatches, updating visual charting matrices at a stable 60fps.",
-        },
+        "n8n workflows for invoice generation and document updates.",
+        "An end-to-end sales agent pipeline on Claude agents and Paperclip.",
+        "An end-to-end social media manager pipeline on Claude agents and Paperclip.",
       ],
     },
   ],
@@ -361,7 +361,7 @@ export const portfolioData: PortfolioData = {
       title: "The Future of AI Governance in Enterprise Software",
       summary:
         "As organizations adopt generative AI, building governance frameworks into the software layer is no longer optional. Let's look at audit trails, security filters, and data privacy engineering.",
-      publishDate: "June 15, 2026",
+      status: "Draft",
       readTime: "6 min read",
       tags: ["AI Governance", "Security", "Enterprise", "System Design"],
       category: "AI Engineering",
@@ -427,7 +427,7 @@ By designing these checkpoints natively, we enable organizations to deploy artif
       title: "Mastering Tailwind CSS v4 in React Applications",
       summary:
         "Tailwind CSS v4 introduces a new engine, CSS-first configuration, and native cascading support. Here is how to configure, utilize, and optimize it for your React portfolios.",
-      publishDate: "May 28, 2026",
+      status: "Draft",
       readTime: "5 min read",
       tags: ["CSS", "Tailwind CSS", "React", "Frontend"],
       category: "Frontend Dev",
@@ -486,7 +486,7 @@ This utility can immediately be used alongside default utility parameters inside
       title: "Building Privacy-First AI Applications",
       summary:
         "How to engineer intelligence without compromising user data. We talk about local models, secure vector embeddings, and zero-data-retention APIs.",
-      publishDate: "April 12, 2026",
+      status: "Draft",
       readTime: "8 min read",
       tags: ["AI", "Privacy", "Security", "Local Models"],
       category: "Security",
@@ -502,9 +502,9 @@ With recent advancements in WebGPU capabilities and lightweight model runtimes (
 
 \`\`\`javascript
 // Conceptual representation of local in-browser LLM initialization
-import { CreateWebWorkerEngine } from "@mlc-ai/web-token";
+import { CreateWebWorkerMLCEngine } from "@mlc-ai/web-llm";
 
-const engine = await CreateWebWorkerEngine(
+const engine = await CreateWebWorkerMLCEngine(
   new Worker(new URL("./worker.ts", import.meta.url), { type: "module" }),
   "Llama-3-8B-Instruct-q4f16_1-MLC"
 );

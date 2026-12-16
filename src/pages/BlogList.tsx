@@ -106,7 +106,7 @@ export default function BlogList() {
 
                     <div className="flex items-center justify-between pt-4 border-t border-dashed border-aurometalsaurus/15 text-xs font-mono opacity-80">
                       <div className="flex items-center gap-4">
-                        <span>{featuredPost.publishDate}</span>
+                        <span>{featuredPost.status}</span>
                         <span>•</span>
                         <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {featuredPost.readTime}</span>
                       </div>
