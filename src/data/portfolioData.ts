@@ -158,7 +158,7 @@ export const portfolioData: PortfolioData = {
         "GCP",
       ],
       longDescription:
-        "My first and current role. I started on existing products, adding features to an advertising platform and an artist platform, then helped build a bank-wide queue system from scratch and supported it in production. Since then I have built Google Cloud products, set up multi-agent systems for our own operations, and now build SecurePledge, the company's own product.",
+        "My first and current role. I started on existing products, adding features to an advertising platform and an artist platform, then helped build a bank-wide queue system from scratch and supported it in production. Since then I have built cloud products, set up multi-agent systems for our own operations, and now build SecurePledge, the company's own product.",
       projectIds: [
         "securepledge",
         "queue-management",
@@ -275,7 +275,7 @@ export const portfolioData: PortfolioData = {
         "Built for a Google Cloud partner: customer onboarding and per-project billing. Serves the partner's 1,000+ customers.",
       tags: ["Node.js", "React", "BigQuery", "Cloud SQL"],
       stage: "cloud",
-      freeze: 0.34,
+      freeze: 0.63,
       role: "Developer",
       longDescription:
         "Google Cloud partners need to onboard customers and bill them per project, which the Google Cloud console does not do for them. I built this platform from scratch. It onboards customers, pulls their usage costs, applies the partner's margins and discounts, and creates invoices.",
@@ -303,7 +303,7 @@ export const portfolioData: PortfolioData = {
         "Classifies and labels Google Drive files by sensitivity, rolled out across the whole organization.",
       tags: ["Python", "Cloud Run", "Cloud DLP", "BigQuery"],
       stage: "cloud",
-      freeze: 0.6,
+      freeze: 0.92,
       role: "Developer",
       longDescription:
         'A Google Cloud pipeline that finds sensitive files in Google Drive and labels them. Pattern and keyword rules run first, such as SSN formats and "Confidential" markers, then Cloud DLP, with confidence logic on top. The highest sensitivity found wins. Every decision is written to BigQuery for audit.',

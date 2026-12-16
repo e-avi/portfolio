@@ -497,78 +497,73 @@ RealWorld.frames = [0.3, 0.47, 0.66, 1];
 
 /** Stage 06 */
 export function Cloud({ p, wide }: SceneProps) {
-  // Beats (3): .13 .393 .657 .92
-  const billing = useSlot(p, 3, 0, 0.393, 0.657);
-  const drive = useSlot(p, 3, 1, 0.657, 0.92);
   return (
     <Svg wide={wide}>
-      <Panel
-        p={p}
-        wide={wide}
-        i={0}
-        n={3}
-        title="Google Cloud billing platform"
-      >
-        <Billing p={billing} />
+      <Panel p={p} wide={wide} i={0} n={3} title="AWS: artist platform">
+        <Aws p={p} />
       </Panel>
-      <Panel p={p} wide={wide} i={1} n={3} title="Drive classification on GCP">
-        <Drive p={drive} />
+      <Panel p={p} wide={wide} i={1} n={3} title="GCP: billing platform">
+        <Billing p={p} />
       </Panel>
-      <Panel p={p} wide={wide} i={2} n={3} title="my Google Cloud toolkit">
-        <Services p={p} />
+      <Panel p={p} wide={wide} i={2} n={3} title="GCP: Drive classification">
+        <Drive p={p} />
       </Panel>
     </Svg>
   );
 }
 Cloud.frames = [0.34, 0.6, 1];
 
-const GCP = [
-  "BigQuery",
-  "Cloud Billing",
-  "Cloud SQL",
-  "Cloud Run",
-  "Cloud DLP",
-  "Cloud Scheduler",
-  "Secret Manager",
-  "IAM",
-];
-function Services({ p }: { p: MotionValue<number> }) {
-  const before = fadeIn(p, 0.8);
+function Aws({ p }: { p: MotionValue<number> }) {
+  const topO = fadeIn(p, 0.15);
   return (
     <>
-      {GCP.map((name, i) => (
-        <Service key={name} p={p} i={i} name={name} />
-      ))}
-      <motion.g style={{ opacity: before }}>
-        <Label x={180} y={372} fs={12} anchor="middle">
-          earlier: first steps on AWS (EC2, RDS)
-        </Label>
+      <motion.g style={{ opacity: topO }}>
+        <Chip text="artist platform" x={180} y={84} fs={14} />
+        <path d="M180 100 V140" stroke={LINE_N} strokeWidth={1.5} />
       </motion.g>
+      {[
+        ["EC2", "compute"],
+        ["RDS", "database"],
+        ["AWS storage", "uploads"],
+      ].map(([name, sub], i) => (
+        <Block key={name} p={p} i={i} name={name} sub={sub} />
+      ))}
     </>
   );
 }
-function Service({
+function Block({
   p,
   i,
   name,
+  sub,
 }: {
   p: MotionValue<number>;
   i: number;
   name: string;
+  sub: string;
 }) {
-  const a = 0.66 + i * 0.015;
-  const o = fadeIn(p, a, 0.02);
-  const sc = useTransform(p, [a, a + 0.02], [0.7, 1]);
+  const a = 0.18 + i * 0.04;
+  const o = useTransform(p, [a, a + 0.03], [0, 1]);
+  const y = useTransform(p, [a, a + 0.03], [-24, 0]);
   return (
-    <Chip
-      text={name}
-      x={i % 2 ? 264 : 96}
-      y={90 + Math.floor(i / 2) * 68}
-      fs={13}
-      width={152}
-      opacity={o}
-      scale={sc}
-    />
+    <motion.g style={{ opacity: o, y }}>
+      <rect
+        x={50}
+        y={148 + i * 72}
+        width={260}
+        height={58}
+        rx={10}
+        fill="none"
+        stroke={SNOW}
+        strokeOpacity={0.7}
+      />
+      <Label x={72} y={183 + i * 72} fs={17} fill={SNOW} weight={600}>
+        {name}
+      </Label>
+      <Label x={290} y={182 + i * 72} fs={12} anchor="end">
+        {sub}
+      </Label>
+    </motion.g>
   );
 }
 
