@@ -15,9 +15,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
-import { timeline } from "../data/timeline";
 
-const stageNo = (id: string) => timeline.find((s) => s.id === id)?.n ?? "";
 const email = portfolioData.socials.email.replace("mailto:", "");
 
 const pill =
@@ -191,14 +189,9 @@ export default function Portfolio() {
               className={`group p-5 ${card} flex flex-col justify-between gap-4 hover:border-bronze/60 transition-colors`}
             >
               <div className="space-y-2">
-                <div className="flex items-baseline gap-2.5">
-                  <span className="mono text-xs text-aurometalsaurus dark:text-quicksilver">
-                    {stageNo(project.stage)}
-                  </span>
-                  <h3 className="font-semibold text-lg tracking-tight group-hover:text-bronze transition-colors">
-                    {project.title}
-                  </h3>
-                </div>
+                <h3 className="font-semibold text-lg tracking-tight group-hover:text-bronze transition-colors">
+                  {project.title}
+                </h3>
                 <p className="text-sm text-blackolive/80 dark:text-quicksilver leading-relaxed">
                   {project.description}
                 </p>
