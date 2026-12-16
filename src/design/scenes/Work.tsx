@@ -1,20 +1,62 @@
 import type { ReactNode } from "react";
 import { motion, useTransform, type MotionValue } from "framer-motion";
 import { beatWindow } from "../../data/timeline";
-import { AMBER, COBALT, Chip, Label, LINE_N, PANEL_N, SNOW, Svg, chipW, useCount, type SceneProps } from "../kit";
+import {
+  AMBER,
+  COBALT,
+  Chip,
+  Label,
+  LINE_N,
+  PANEL_N,
+  SNOW,
+  Svg,
+  chipW,
+  useCount,
+  type SceneProps,
+} from "../kit";
 
-const BIG = { fontFamily: "Archivo, sans-serif", fontStretch: "118%", fontWeight: 800 } as const;
+const BIG = {
+  fontFamily: "Archivo, sans-serif",
+  fontStretch: "118%",
+  fontWeight: 800,
+} as const;
 
 /**
  * One 360×400 panel per beat. Wide: all three side by side, each waking up in its beat.
  * Tall: one at a time, sliding through.
  */
-function Panel({ p, wide, i, n, title, children }: { p: MotionValue<number>; wide: boolean; i: number; n: number; title: string; children: ReactNode }) {
+function Panel({
+  p,
+  wide,
+  i,
+  n,
+  title,
+  children,
+}: {
+  p: MotionValue<number>;
+  wide: boolean;
+  i: number;
+  n: number;
+  title: string;
+  children: ReactNode;
+}) {
   const [a, b] = beatWindow(n, i);
   const last = i === n - 1;
   const wideO = useTransform(p, [a - 0.03, a + 0.01], [0.3, 1]);
-  const tallO = useTransform(p, last ? [a - 0.015, a + 0.015] : [a - 0.015, a + 0.015, b - 0.015, b + 0.005], last ? [0, 1] : [0, 1, 1, 0]);
-  const tallX = useTransform(p, last ? [a - 0.015, a + 0.015] : [a - 0.015, a + 0.015, b - 0.015, b + 0.005], last ? [40, 0] : [40, 0, 0, -40]);
+  const tallO = useTransform(
+    p,
+    last
+      ? [a - 0.015, a + 0.015]
+      : [a - 0.015, a + 0.015, b - 0.015, b + 0.005],
+    last ? [0, 1] : [0, 1, 1, 0],
+  );
+  const tallX = useTransform(
+    p,
+    last
+      ? [a - 0.015, a + 0.015]
+      : [a - 0.015, a + 0.015, b - 0.015, b + 0.005],
+    last ? [40, 0] : [40, 0, 0, -40],
+  );
   const frame = (
     <>
       <rect width={360} height={400} rx={16} fill={PANEL_N} stroke={LINE_N} />
@@ -40,7 +82,8 @@ function Panel({ p, wide, i, n, title, children }: { p: MotionValue<number>; wid
   );
 }
 
-const fadeIn = (p: MotionValue<number>, a: number, d = 0.03) => useTransform(p, [a, a + d], [0, 1]);
+const fadeIn = (p: MotionValue<number>, a: number, d = 0.03) =>
+  useTransform(p, [a, a + d], [0, 1]);
 
 /** Stage 03 */
 export function RealWorld({ p, wide }: SceneProps) {
@@ -85,7 +128,13 @@ function Matrix({ p }: { p: MotionValue<number> }) {
             </Label>
           </motion.g>
           {[0, 1, 2, 3].map((c) => (
-            <Cell key={c} p={p} x={180 + c * 46} y={129 + ri * 52} a={0.17 + (ri + c) * 0.012} />
+            <Cell
+              key={c}
+              p={p}
+              x={180 + c * 46}
+              y={129 + ri * 52}
+              a={0.17 + (ri + c) * 0.012}
+            />
           ))}
         </g>
       ))}
@@ -100,13 +149,40 @@ function Matrix({ p }: { p: MotionValue<number> }) {
     </>
   );
 }
-function Cell({ p, x, y, a }: { p: MotionValue<number>; x: number; y: number; a: number }) {
+function Cell({
+  p,
+  x,
+  y,
+  a,
+}: {
+  p: MotionValue<number>;
+  x: number;
+  y: number;
+  a: number;
+}) {
   const o = useTransform(p, [a, a + 0.02], [0, 1]);
   const s = useTransform(p, [a, a + 0.02], [0.4, 1]);
   return (
     <>
-      <rect x={x - 15} y={y - 15} width={30} height={30} rx={6} fill="none" stroke={LINE_N} />
-      <motion.rect x={x - 15} y={y - 15} width={30} height={30} rx={6} fill={SNOW} fillOpacity={0.85} style={{ opacity: o, scale: s }} />
+      <rect
+        x={x - 15}
+        y={y - 15}
+        width={30}
+        height={30}
+        rx={6}
+        fill="none"
+        stroke={LINE_N}
+      />
+      <motion.rect
+        x={x - 15}
+        y={y - 15}
+        width={30}
+        height={30}
+        rx={6}
+        fill={SNOW}
+        fillOpacity={0.85}
+        style={{ opacity: o, scale: s }}
+      />
     </>
   );
 }
@@ -128,21 +204,55 @@ function Geofence({ p }: { p: MotionValue<number> }) {
       <g stroke={LINE_N} strokeWidth={1} fill="none" opacity={0.7}>
         <path d="M0 140 H360 M0 262 H360 M110 50 V320 M262 50 V320" />
       </g>
-      <circle cx={180} cy={196} r={88} fill="rgba(91,140,255,0.07)" stroke={COBALT} strokeDasharray="6 6" strokeWidth={1.5} />
+      <circle
+        cx={180}
+        cy={196}
+        r={88}
+        fill="rgba(91,140,255,0.07)"
+        stroke={COBALT}
+        strokeDasharray="6 6"
+        strokeWidth={1.5}
+      />
       <rect x={173} y={189} width={14} height={14} rx={3} fill={COBALT} />
       <Label x={180} y={228} fs={11} anchor="middle" fill="#BFD0FF">
         site
       </Label>
-      <motion.circle cx={0} cy={0} fill={SNOW} style={{ x, y, r: flashR, opacity: flashO }} />
+      <motion.circle
+        cx={0}
+        cy={0}
+        fill={SNOW}
+        style={{ x, y, r: flashR, opacity: flashO }}
+      />
       <motion.g style={{ x, y }}>
-        <rect x={-17} y={-28} width={34} height={56} rx={6} fill={PANEL_N} stroke={SNOW} strokeWidth={1.5} />
+        <rect
+          x={-17}
+          y={-28}
+          width={34}
+          height={56}
+          rx={6}
+          fill={PANEL_N}
+          stroke={SNOW}
+          strokeWidth={1.5}
+        />
         <circle cx={0} cy={-2} r={7} fill="none" stroke={SNOW} />
         <g transform="translate(0 -46)">
           <rect x={-9} y={-6} width={18} height={14} rx={3} fill={SNOW} />
-          <motion.path d="M-5.5 -6 V-11 a5.5 5.5 0 0 1 11 0 V-6" fill="none" stroke={SNOW} strokeWidth={2} style={{ y: shackle }} />
+          <motion.path
+            d="M-5.5 -6 V-11 a5.5 5.5 0 0 1 11 0 V-6"
+            fill="none"
+            stroke={SNOW}
+            strokeWidth={2}
+            style={{ y: shackle }}
+          />
         </g>
         <motion.g style={{ y: upY, opacity: upO }}>
-          <path d="M28 -10 V-30 M21 -23 L28 -30 L35 -23" stroke={SNOW} strokeWidth={2} fill="none" strokeLinecap="round" />
+          <path
+            d="M28 -10 V-30 M21 -23 L28 -30 L35 -23"
+            stroke={SNOW}
+            strokeWidth={2}
+            fill="none"
+            strokeLinecap="round"
+          />
         </motion.g>
       </motion.g>
       <motion.g style={{ opacity: lockedO }}>
@@ -166,7 +276,10 @@ function Geofence({ p }: { p: MotionValue<number> }) {
 function Artist({ p }: { p: MotionValue<number> }) {
   const up = useTransform(p, [0.68, 0.75], [0, 1]);
   const liveO = fadeIn(p, 0.76);
-  const pulse = useTransform(p, (v) => 0.35 + 0.65 * Math.abs(Math.sin(v * 140)));
+  const pulse = useTransform(
+    p,
+    (v) => 0.35 + 0.65 * Math.abs(Math.sin(v * 140)),
+  );
   const stampO = useTransform(p, [0.82, 0.84], [0, 1]);
   const stampS = useTransform(p, [0.82, 0.85], [1.7, 1]);
   const bookO = fadeIn(p, 0.8);
@@ -176,12 +289,42 @@ function Artist({ p }: { p: MotionValue<number> }) {
         upload
       </Label>
       <rect x={20} y={88} width={320} height={8} rx={4} fill={LINE_N} />
-      <motion.rect x={20} y={88} width={320} height={8} rx={4} fill={SNOW} style={{ scaleX: up, originX: 0 }} />
-      <rect x={20} y={118} width={320} height={160} rx={10} fill="#060B14" stroke={LINE_N} />
+      <motion.rect
+        x={20}
+        y={88}
+        width={320}
+        height={8}
+        rx={4}
+        fill={SNOW}
+        style={{ scaleX: up, originX: 0 }}
+      />
+      <rect
+        x={20}
+        y={118}
+        width={320}
+        height={160}
+        rx={10}
+        fill="#060B14"
+        stroke={LINE_N}
+      />
       <path d="M170 182 L170 214 L196 198 Z" fill={LINE_N} />
       <motion.g style={{ opacity: liveO }}>
-        <rect x={34} y={132} width={64} height={24} rx={6} fill={PANEL_N} stroke={LINE_N} />
-        <motion.circle cx={48} cy={144} r={4.5} fill={AMBER} style={{ opacity: pulse }} />
+        <rect
+          x={34}
+          y={132}
+          width={64}
+          height={24}
+          rx={6}
+          fill={PANEL_N}
+          stroke={LINE_N}
+        />
+        <motion.circle
+          cx={48}
+          cy={144}
+          r={4.5}
+          fill={AMBER}
+          style={{ opacity: pulse }}
+        />
         <Label x={58} y={148.5} fs={12} fill={SNOW} weight={700}>
           LIVE
         </Label>
@@ -202,7 +345,16 @@ function Artist({ p }: { p: MotionValue<number> }) {
       </motion.g>
       <g transform="translate(258 338) rotate(-8)">
         <motion.g style={{ opacity: stampO, scale: stampS }}>
-          <rect x={-74} y={-26} width={148} height={52} rx={8} fill="none" stroke={SNOW} strokeWidth={2.5} />
+          <rect
+            x={-74}
+            y={-26}
+            width={148}
+            height={52}
+            rx={8}
+            fill="none"
+            stroke={SNOW}
+            strokeWidth={2.5}
+          />
           <Label x={0} y={8} fs={22} fill={SNOW} anchor="middle" weight={700}>
             BOOKED
           </Label>
@@ -219,10 +371,22 @@ export function Cloud({ p, wide }: SceneProps) {
       <Panel p={p} wide={wide} i={0} n={3} title="first cloud work: AWS">
         <Aws p={p} />
       </Panel>
-      <Panel p={p} wide={wide} i={1} n={3} title="billing platform, built alone">
+      <Panel
+        p={p}
+        wide={wide}
+        i={1}
+        n={3}
+        title="billing platform, built alone"
+      >
         <Billing p={p} />
       </Panel>
-      <Panel p={p} wide={wide} i={2} n={3} title="Drive classification, built alone">
+      <Panel
+        p={p}
+        wide={wide}
+        i={2}
+        n={3}
+        title="Drive classification, built alone"
+      >
         <Drive p={p} />
       </Panel>
     </Svg>
@@ -247,13 +411,32 @@ function Aws({ p }: { p: MotionValue<number> }) {
     </>
   );
 }
-function Block({ p, i, name, sub }: { p: MotionValue<number>; i: number; name: string; sub: string }) {
+function Block({
+  p,
+  i,
+  name,
+  sub,
+}: {
+  p: MotionValue<number>;
+  i: number;
+  name: string;
+  sub: string;
+}) {
   const a = 0.18 + i * 0.04;
   const o = useTransform(p, [a, a + 0.03], [0, 1]);
   const y = useTransform(p, [a, a + 0.03], [-24, 0]);
   return (
     <motion.g style={{ opacity: o, y }}>
-      <rect x={50} y={148 + i * 72} width={260} height={58} rx={10} fill="none" stroke={SNOW} strokeOpacity={0.7} />
+      <rect
+        x={50}
+        y={148 + i * 72}
+        width={260}
+        height={58}
+        rx={10}
+        fill="none"
+        stroke={SNOW}
+        strokeOpacity={0.7}
+      />
       <Label x={72} y={183 + i * 72} fs={17} fill={SNOW} weight={600}>
         {name}
       </Label>
@@ -275,10 +458,25 @@ function Billing({ p }: { p: MotionValue<number> }) {
         ["+ margin", 196],
         ["− discount", 294],
       ].map(([t, x], i) => (
-        <Fold key={t as string} p={p} i={i} text={t as string} x={x as number} />
+        <Fold
+          key={t as string}
+          p={p}
+          i={i}
+          text={t as string}
+          x={x as number}
+        />
       ))}
       <motion.g style={{ opacity: docO }}>
-        <rect x={92} y={120} width={176} height={196} rx={8} fill="rgba(232,238,247,0.05)" stroke={SNOW} strokeOpacity={0.8} />
+        <rect
+          x={92}
+          y={120}
+          width={176}
+          height={196}
+          rx={8}
+          fill="rgba(232,238,247,0.05)"
+          stroke={SNOW}
+          strokeOpacity={0.8}
+        />
         <Label x={110} y={150} fs={15} fill={SNOW} weight={600}>
           invoice
         </Label>
@@ -303,7 +501,17 @@ function Billing({ p }: { p: MotionValue<number> }) {
     </>
   );
 }
-function Fold({ p, i, text, x }: { p: MotionValue<number>; i: number; text: string; x: number }) {
+function Fold({
+  p,
+  i,
+  text,
+  x,
+}: {
+  p: MotionValue<number>;
+  i: number;
+  text: string;
+  x: number;
+}) {
   const a = 0.4 + i * 0.012;
   const o = useTransform(p, [a, a + 0.02, 0.47, 0.5], [0, 1, 1, 0]);
   const cx = useTransform(p, [0.46, 0.5], [x, 180]);
@@ -316,8 +524,26 @@ function Line({ p, k }: { p: MotionValue<number>; k: number }) {
   const s = useTransform(p, [a, a + 0.025], [0, 1]);
   return (
     <>
-      <motion.rect x={110} y={192 + k * 28} width={70} height={7} rx={3.5} fill={SNOW} fillOpacity={0.35} style={{ scaleX: s, originX: 0 }} />
-      <motion.rect x={204} y={192 + k * 28} width={46} height={7} rx={3.5} fill={SNOW} fillOpacity={0.6} style={{ scaleX: s, originX: 1 }} />
+      <motion.rect
+        x={110}
+        y={192 + k * 28}
+        width={70}
+        height={7}
+        rx={3.5}
+        fill={SNOW}
+        fillOpacity={0.35}
+        style={{ scaleX: s, originX: 0 }}
+      />
+      <motion.rect
+        x={204}
+        y={192 + k * 28}
+        width={46}
+        height={7}
+        rx={3.5}
+        fill={SNOW}
+        fillOpacity={0.6}
+        style={{ scaleX: s, originX: 1 }}
+      />
     </>
   );
 }
@@ -336,11 +562,29 @@ function Drive({ p }: { p: MotionValue<number> }) {
         <File key={i} p={p} i={i} y={f.y} label={f.label} />
       ))}
       <motion.g style={{ opacity: gateO }}>
-        <rect x={136} y={64} width={92} height={62} rx={8} fill={PANEL_N} stroke={SNOW} strokeOpacity={0.8} />
+        <rect
+          x={136}
+          y={64}
+          width={92}
+          height={62}
+          rx={8}
+          fill={PANEL_N}
+          stroke={SNOW}
+          strokeOpacity={0.8}
+        />
         <Label x={182} y={100} fs={13} fill={SNOW} anchor="middle">
           rules
         </Label>
-        <rect x={136} y={140} width={92} height={62} rx={8} fill={PANEL_N} stroke={SNOW} strokeOpacity={0.8} />
+        <rect
+          x={136}
+          y={140}
+          width={92}
+          height={62}
+          rx={8}
+          fill={PANEL_N}
+          stroke={SNOW}
+          strokeOpacity={0.8}
+        />
         <Label x={182} y={176} fs={13} fill={SNOW} anchor="middle">
           Cloud DLP
         </Label>
@@ -362,21 +606,50 @@ function Drive({ p }: { p: MotionValue<number> }) {
     </>
   );
 }
-function File({ p, i, y, label }: { p: MotionValue<number>; i: number; y: number; label: string }) {
+function File({
+  p,
+  i,
+  y,
+  label,
+}: {
+  p: MotionValue<number>;
+  i: number;
+  y: number;
+  label: string;
+}) {
   const a = 0.7 + i * 0.04;
   const x = useTransform(p, [a, a + 0.04], [52, 290]);
   const o = useTransform(p, [0.67, 0.69], [0, 1]);
   const tagO = useTransform(p, [a + 0.035, a + 0.045], [0, 1]);
   return (
     <motion.g style={{ x, opacity: o }}>
-      <path d={`M-14 ${y - 18} h20 l8 8 v28 h-28 Z`} fill={PANEL_N} stroke={SNOW} strokeWidth={1.4} />
+      <path
+        d={`M-14 ${y - 18} h20 l8 8 v28 h-28 Z`}
+        fill={PANEL_N}
+        stroke={SNOW}
+        strokeWidth={1.4}
+      />
       <motion.g style={{ opacity: tagO }}>
-        <Chip text={label} x={0} y={y + 16} fs={10} tone={label === "high" ? "amber" : "line"} />
+        <Chip
+          text={label}
+          x={0}
+          y={y + 16}
+          fs={10}
+          tone={label === "high" ? "amber" : "line"}
+        />
       </motion.g>
     </motion.g>
   );
 }
-function AuditRow({ p, i, text }: { p: MotionValue<number>; i: number; text: string }) {
+function AuditRow({
+  p,
+  i,
+  text,
+}: {
+  p: MotionValue<number>;
+  i: number;
+  text: string;
+}) {
   const a = 0.75 + i * 0.04;
   const o = useTransform(p, [a, a + 0.02], [0, 1]);
   return (
@@ -412,8 +685,22 @@ export function Agentic({ p, wide }: SceneProps) {
   const dots = wide ? [600, 740, 880, 1020, 1160] : [200, 240, 280, 320];
   const lane = (y: number, h: number, title: string, sub: string) => (
     <>
-      <rect x={0} y={y} width={wide ? 1200 : 360} height={h} rx={16} fill={PANEL_N} stroke={LINE_N} />
-      <Label x={left} y={y + (wide ? 44 : 26)} fs={wide ? 17 : 13} fill={SNOW} weight={600}>
+      <rect
+        x={0}
+        y={y}
+        width={wide ? 1200 : 360}
+        height={h}
+        rx={16}
+        fill={PANEL_N}
+        stroke={LINE_N}
+      />
+      <Label
+        x={left}
+        y={y + (wide ? 44 : 26)}
+        fs={wide ? 17 : 13}
+        fill={SNOW}
+        weight={600}
+      >
         {title}
       </Label>
       <Label x={left} y={y + (wide ? 68 : 44)} fs={wide ? 13 : 11}>
@@ -423,16 +710,32 @@ export function Agentic({ p, wide }: SceneProps) {
   );
   return (
     <Svg wide={wide}>
-      <motion.g style={{ opacity: l1 }}>{lane(lane1.y, lane1.h, "n8n workflows", "routine operations")}</motion.g>
+      <motion.g style={{ opacity: l1 }}>
+        {lane(lane1.y, lane1.h, "n8n workflows", "routine operations")}
+      </motion.g>
       <motion.g style={{ opacity: act1 }}>
         {wide ? (
           <>
             <path d={`M${left} 140 H1160`} stroke={LINE_N} strokeWidth={2} />
             {[0, 0.5].map((off) => (
-              <Pulse key={off} p={p} from={[left, 140]} to={[1160, 140]} off={off} start={0.4} />
+              <Pulse
+                key={off}
+                p={p}
+                from={[left, 140]}
+                to={[1160, 140]}
+                off={off}
+                start={0.4}
+              />
             ))}
             {nodes.map((t, k) => (
-              <Chip key={t} text={t} x={[380, 720, 1040][k]} y={140} fs={fs} tone={k === 2 ? "ghost" : "line"} />
+              <Chip
+                key={t}
+                text={t}
+                x={[380, 720, 1040][k]}
+                y={140}
+                fs={fs}
+                tone={k === 2 ? "ghost" : "line"}
+              />
             ))}
           </>
         ) : (
@@ -440,28 +743,71 @@ export function Agentic({ p, wide }: SceneProps) {
             <path d="M34 62 V166" stroke={LINE_N} strokeWidth={2} />
             {nodes.map((t, k) => (
               <g key={t}>
-                <path d={`M34 ${76 + k * 40} H60`} stroke={LINE_N} strokeWidth={2} />
-                <Chip text={t} x={60 + 64} y={76 + k * 40} fs={fs} tone={k === 2 ? "ghost" : "line"} width={128} />
+                <path
+                  d={`M34 ${76 + k * 40} H60`}
+                  stroke={LINE_N}
+                  strokeWidth={2}
+                />
+                <Chip
+                  text={t}
+                  x={60 + 64}
+                  y={76 + k * 40}
+                  fs={fs}
+                  tone={k === 2 ? "ghost" : "line"}
+                  width={128}
+                />
               </g>
             ))}
             {[0, 0.5].map((off) => (
-              <Pulse key={off} p={p} from={[34, 62]} to={[34, 166]} off={off} start={0.4} />
+              <Pulse
+                key={off}
+                p={p}
+                from={[34, 62]}
+                to={[34, 166]}
+                off={off}
+                start={0.4}
+              />
             ))}
           </>
         )}
       </motion.g>
 
-      <motion.g style={{ opacity: l2 }}>{lane(lane2.y, lane2.h, "Claude agents on Paperclip", "end-to-end pipelines")}</motion.g>
+      <motion.g style={{ opacity: l2 }}>
+        {lane(
+          lane2.y,
+          lane2.h,
+          "Claude agents on Paperclip",
+          "end-to-end pipelines",
+        )}
+      </motion.g>
       <motion.g style={{ opacity: act2 }}>
         {rows.map((r, k) => {
           const w = chipW(r.name, fs);
           const end = dots[dots.length - 1];
           return (
             <g key={r.name}>
-              <path d={`M${left + w} ${r.y} H${end}`} stroke={LINE_N} strokeWidth={2} />
-              <Pulse p={p} from={[left + w, r.y]} to={[end, r.y]} off={k * 0.33} start={0.66} />
+              <path
+                d={`M${left + w} ${r.y} H${end}`}
+                stroke={LINE_N}
+                strokeWidth={2}
+              />
+              <Pulse
+                p={p}
+                from={[left + w, r.y]}
+                to={[end, r.y]}
+                off={k * 0.33}
+                start={0.66}
+              />
               {dots.map((x) => (
-                <circle key={x} cx={x} cy={r.y} r={wide ? 7 : 5} fill={PANEL_N} stroke={SNOW} strokeWidth={1.5} />
+                <circle
+                  key={x}
+                  cx={x}
+                  cy={r.y}
+                  r={wide ? 7 : 5}
+                  fill={PANEL_N}
+                  stroke={SNOW}
+                  strokeWidth={1.5}
+                />
               ))}
               <Chip text={r.name} x={left + w / 2} y={r.y} fs={fs} />
             </g>
@@ -473,11 +819,24 @@ export function Agentic({ p, wide }: SceneProps) {
 }
 
 /** A token that runs along a lane as you scroll (both directions). */
-function Pulse({ p, from, to, off, start }: { p: MotionValue<number>; from: number[]; to: number[]; off: number; start: number }) {
-  const f = useTransform(p, (v) => (v < start ? 0 : ((v - start) * 7 + off) % 1));
+function Pulse({
+  p,
+  from,
+  to,
+  off,
+  start,
+}: {
+  p: MotionValue<number>;
+  from: number[];
+  to: number[];
+  off: number;
+  start: number;
+}) {
+  const f = useTransform(p, (v) =>
+    v < start ? 0 : ((v - start) * 7 + off) % 1,
+  );
   const x = useTransform(f, [0, 1], [from[0], to[0]]);
   const y = useTransform(f, [0, 1], [from[1], to[1]]);
   const o = useTransform(p, [start, start + 0.02], [0, 1]);
   return <motion.circle r={6} fill={AMBER} style={{ x, y, opacity: o }} />;
 }
-

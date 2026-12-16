@@ -16,7 +16,8 @@ export type SceneProps = { p: MotionValue<number>; wide: boolean };
 
 /** JetBrains Mono advance is 0.6em, so text width is known without measuring. */
 export const cw = (fs: number) => fs * 0.6;
-export const chipW = (text: string, fs: number) => text.length * cw(fs) + fs * 1.3;
+export const chipW = (text: string, fs: number) =>
+  text.length * cw(fs) + fs * 1.3;
 
 export function useMedia(query: string) {
   const [match, setMatch] = useState(() => window.matchMedia(query).matches);
@@ -32,11 +33,21 @@ export function useMedia(query: string) {
 export const useWide = () => useMedia("(min-width: 1024px)");
 
 /** 0 to 1 while p moves through [a, b]. */
-export const useSeg = (p: MotionValue<number>, a: number, b: number) => useTransform(p, [a, b], [0, 1]);
+export const useSeg = (p: MotionValue<number>, a: number, b: number) =>
+  useTransform(p, [a, b], [0, 1]);
 
 /** Opacity that is 0 before a, 1 from a+fade, and (if `out`) back to 0 from out. */
-export function useShow(p: MotionValue<number>, a: number, out = 2, fade = 0.03) {
-  return useTransform(p, out > 1 ? [a, a + fade] : [a, a + fade, out - fade, out], out > 1 ? [0, 1] : [0, 1, 1, 0]);
+export function useShow(
+  p: MotionValue<number>,
+  a: number,
+  out = 2,
+  fade = 0.03,
+) {
+  return useTransform(
+    p,
+    out > 1 ? [a, a + fade] : [a, a + fade, out - fade, out],
+    out > 1 ? [0, 1] : [0, 1, 1, 0],
+  );
 }
 
 type Num = number | MotionValue<number>;
@@ -66,9 +77,17 @@ export function Chip({
   const h = fs * 2;
   const fg = dark ? SNOW : INK;
   const look = {
-    line: { fill: dark ? PANEL_N : "#FFFFFF", stroke: dark ? LINE_N : LINE_P, color: fg },
+    line: {
+      fill: dark ? PANEL_N : "#FFFFFF",
+      stroke: dark ? LINE_N : LINE_P,
+      color: fg,
+    },
     amber: { fill: AMBER, stroke: AMBER, color: INK },
-    cobalt: { fill: "rgba(91,140,255,0.16)", stroke: COBALT, color: dark ? "#BFD0FF" : "#2447B8" },
+    cobalt: {
+      fill: "rgba(91,140,255,0.16)",
+      stroke: COBALT,
+      color: dark ? "#BFD0FF" : "#2447B8",
+    },
     solid: { fill: fg, stroke: fg, color: dark ? INK : PAPER },
     ghost: { fill: "none", stroke: dark ? LINE_N : LINE_P, color: MUTED },
   }[tone];
@@ -128,18 +147,38 @@ export function Typed({
   const co = useTransform(p, [a - 0.01, a, b + 0.04, b + 0.06], [0, 1, 1, 0]);
   return (
     <>
-      <motion.text className="mono" x={x} y={y} fontSize={fs} fill={fill} fontWeight={weight} style={{ whiteSpace: "pre" }}>
+      <motion.text
+        className="mono"
+        x={x}
+        y={y}
+        fontSize={fs}
+        fill={fill}
+        fontWeight={weight}
+        style={{ whiteSpace: "pre" }}
+      >
         {shown}
       </motion.text>
       {caret && (
-        <motion.rect y={y - fs * 0.85} width={fs * 0.55} height={fs * 1.05} fill={AMBER} style={{ x: cx, opacity: co }} />
+        <motion.rect
+          y={y - fs * 0.85}
+          width={fs * 0.55}
+          height={fs * 1.05}
+          fill={AMBER}
+          style={{ x: cx, opacity: co }}
+        />
       )}
     </>
   );
 }
 
 /** A number that counts up with p. Rendered as a MotionValue, so no React re-render per frame. */
-export function useCount(p: MotionValue<number>, a: number, b: number, to: number, suffix = "+") {
+export function useCount(
+  p: MotionValue<number>,
+  a: number,
+  b: number,
+  to: number,
+  suffix = "+",
+) {
   const v = useTransform(p, [a, b], [0, to]);
   return useTransform(v, (n) => Math.round(n).toLocaleString("en-US") + suffix);
 }
@@ -213,7 +252,21 @@ export function Label({
   );
 }
 
-export function Svg({ wide, children, w = 1200, h = 520, tw = 360, th = 420 }: { wide: boolean; children: ReactNode; w?: number; h?: number; tw?: number; th?: number }) {
+export function Svg({
+  wide,
+  children,
+  w = 1200,
+  h = 520,
+  tw = 360,
+  th = 420,
+}: {
+  wide: boolean;
+  children: ReactNode;
+  w?: number;
+  h?: number;
+  tw?: number;
+  th?: number;
+}) {
   return (
     <svg
       viewBox={wide ? `0 0 ${w} ${h}` : `0 0 ${tw} ${th}`}

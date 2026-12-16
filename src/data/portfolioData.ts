@@ -98,15 +98,41 @@ export const portfolioData: PortfolioData = {
     },
     {
       category: "Data & messaging",
-      skills: ["PostgreSQL", "Oracle", "MongoDB", "Redis", "BullMQ", "Kafka", "WebSockets", "MinIO"],
+      skills: [
+        "PostgreSQL",
+        "Oracle",
+        "MongoDB",
+        "Redis",
+        "BullMQ",
+        "Kafka",
+        "WebSockets",
+        "MinIO",
+      ],
     },
     {
       category: "Cloud",
-      skills: ["BigQuery", "Cloud Run", "Cloud DLP", "Cloud SQL", "Cloud Billing", "IAM", "Secret Manager", "AWS EC2", "AWS RDS"],
+      skills: [
+        "BigQuery",
+        "Cloud Run",
+        "Cloud DLP",
+        "Cloud SQL",
+        "Cloud Billing",
+        "IAM",
+        "Secret Manager",
+        "AWS EC2",
+        "AWS RDS",
+      ],
     },
     {
       category: "AI & security",
-      skills: ["Microsoft Presidio", "spaCy", "PII detection", "Claude agents", "Paperclip", "n8n"],
+      skills: [
+        "Microsoft Presidio",
+        "spaCy",
+        "PII detection",
+        "Claude agents",
+        "Paperclip",
+        "n8n",
+      ],
     },
   ],
   experience: [
@@ -121,7 +147,15 @@ export const portfolioData: PortfolioData = {
         "Built a queue management system from scratch in a team of 6–7 for India's largest bank, now live in 20,000+ branches.",
         "Built, as sole developer, a Google Cloud billing platform and an organization-wide Drive classification pipeline.",
       ],
-      skills: ["Node.js", "React", "Go", "Spring Boot", "Kafka", "Python", "GCP"],
+      skills: [
+        "Node.js",
+        "React",
+        "Go",
+        "Spring Boot",
+        "Kafka",
+        "Python",
+        "GCP",
+      ],
       longDescription:
         "My first and current role. I started on existing products, adding features to an advertising platform and an artist platform, then helped build a bank-wide queue system from scratch and supported it in production. Since then I have built cloud products alone, set up AI agents for our own operations, and now build SecurePledge, the company's own product.",
       projectIds: [
@@ -184,12 +218,16 @@ export const portfolioData: PortfolioData = {
       ],
       challengesAndSolutions: [
         {
-          challenge: "A prompt must never slip through unchecked when detection is unavailable.",
-          solution: "The gateway refuses prompts while the detection engine is down instead of passing them through.",
+          challenge:
+            "A prompt must never slip through unchecked when detection is unavailable.",
+          solution:
+            "The gateway refuses prompts while the detection engine is down instead of passing them through.",
         },
         {
-          challenge: "A reply full of placeholders is useless to the person who asked.",
-          solution: "Values are swapped for placeholders such as <PERSON_1> before the prompt leaves, and put back into the model's reply on the way in.",
+          challenge:
+            "A reply full of placeholders is useless to the person who asked.",
+          solution:
+            "Values are swapped for placeholders such as <PERSON_1> before the prompt leaves, and put back into the model's reply on the way in.",
         },
       ],
       impactOrMetrics: [
@@ -252,7 +290,10 @@ export const portfolioData: PortfolioData = {
         "Partner margins and discounts applied to each bill.",
         "Invoice generation.",
       ],
-      impactOrMetrics: ["Serves a partner with 1,000+ customers", "Built from scratch by one developer"],
+      impactOrMetrics: [
+        "Serves a partner with 1,000+ customers",
+        "Built from scratch by one developer",
+      ],
     },
     {
       id: "drive-classification",
@@ -264,7 +305,7 @@ export const portfolioData: PortfolioData = {
       freeze: 0.92,
       role: "Sole developer",
       longDescription:
-        "A Google Cloud pipeline that finds sensitive files in Google Drive and labels them. Pattern and keyword rules run first, such as SSN formats and \"Confidential\" markers, then Cloud DLP, with confidence logic on top. The highest sensitivity found wins. Every decision is written to BigQuery for audit.",
+        'A Google Cloud pipeline that finds sensitive files in Google Drive and labels them. Pattern and keyword rules run first, such as SSN formats and "Confidential" markers, then Cloud DLP, with confidence logic on top. The highest sensitivity found wins. Every decision is written to BigQuery for audit.',
       techStackDetails: [
         "Python (Flask / FastAPI) on Cloud Run",
         "Cloud DLP, Drive API and Admin SDK",
@@ -281,15 +322,20 @@ export const portfolioData: PortfolioData = {
       challengesAndSolutions: [
         {
           challenge: "One unreadable file should not stop a whole scan.",
-          solution: "A bad file is logged and skipped, and the batch carries on.",
+          solution:
+            "A bad file is logged and skipped, and the batch carries on.",
         },
         {
-          challenge: "Labeling a whole organization's files is risky to get wrong.",
-          solution: "It ran first on a small test group, with results reviewed by hand and the rules tuned, before rolling out to everyone.",
+          challenge:
+            "Labeling a whole organization's files is risky to get wrong.",
+          solution:
+            "It ran first on a small test group, with results reviewed by hand and the rules tuned, before rolling out to everyone.",
         },
         {
-          challenge: "A service that reads everyone's files has to be locked down.",
-          solution: "Secrets live in Secret Manager, IAM is least-privilege, and alerting and a budget alert watch the service.",
+          challenge:
+            "A service that reads everyone's files has to be locked down.",
+          solution:
+            "Secrets live in Secret Manager, IAM is least-privilege, and alerting and a budget alert watch the service.",
         },
       ],
       impactOrMetrics: [

@@ -9,9 +9,21 @@ interface LayoutProps {
 
 const NAV = [
   { to: "/", label: "Home", match: (p: string) => p === "/" },
-  { to: "/career", label: "Career", match: (p: string) => p.startsWith("/career") },
-  { to: "/projects", label: "Projects", match: (p: string) => p.startsWith("/projects") },
-  { to: "/blogs", label: "Writing", match: (p: string) => p.startsWith("/blogs") },
+  {
+    to: "/career",
+    label: "Career",
+    match: (p: string) => p.startsWith("/career"),
+  },
+  {
+    to: "/projects",
+    label: "Projects",
+    match: (p: string) => p.startsWith("/projects"),
+  },
+  {
+    to: "/blogs",
+    label: "Writing",
+    match: (p: string) => p.startsWith("/blogs"),
+  },
 ];
 
 export default function Layout({ children }: LayoutProps) {
@@ -40,7 +52,10 @@ export default function Layout({ children }: LayoutProps) {
     if (location.hash) {
       const element = document.getElementById(location.hash.slice(1));
       if (element) {
-        const timer = setTimeout(() => element.scrollIntoView({ behavior: "smooth" }), 100);
+        const timer = setTimeout(
+          () => element.scrollIntoView({ behavior: "smooth" }),
+          100,
+        );
         return () => clearTimeout(timer);
       }
     } else {
@@ -70,23 +85,34 @@ export default function Layout({ children }: LayoutProps) {
       to="/design"
       className="min-h-11 inline-flex items-center gap-1.5 px-1 text-sm font-medium text-blackolive dark:text-isabelline hover:text-bronze transition-colors"
     >
-      <Sparkles className="w-4 h-4 text-[#C98A1B] dark:text-amber" aria-hidden="true" /> Design mode
+      <Sparkles
+        className="w-4 h-4 text-[#C98A1B] dark:text-amber"
+        aria-hidden="true"
+      />{" "}
+      Design mode
     </Link>
   );
 
   return (
     <div
       className={`min-h-screen overflow-x-clip transition-colors duration-200 ${
-        darkMode ? "bg-blackolive text-isabelline" : "bg-isabelline text-blackolive"
+        darkMode
+          ? "bg-blackolive text-isabelline"
+          : "bg-isabelline text-blackolive"
       } font-sans flex flex-col justify-between`}
     >
       <header
         className={`sticky top-0 z-50 backdrop-blur-md border-b transition-colors duration-200 ${
-          darkMode ? "bg-blackolive/80 border-aurometalsaurus/25" : "bg-isabelline/85 border-lightgray"
+          darkMode
+            ? "bg-blackolive/80 border-aurometalsaurus/25"
+            : "bg-isabelline/85 border-lightgray"
         }`}
       >
         <div className="max-w-4xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
-          <Link to="/" className="min-h-11 inline-flex items-center font-semibold text-lg tracking-tight hover:text-bronze transition-colors">
+          <Link
+            to="/"
+            className="min-h-11 inline-flex items-center font-semibold text-lg tracking-tight hover:text-bronze transition-colors"
+          >
             {portfolioData.name}
           </Link>
 
@@ -98,13 +124,18 @@ export default function Layout({ children }: LayoutProps) {
                 to={n.to}
                 aria-current={n.match(location.pathname) ? "page" : undefined}
                 className={`min-h-11 inline-flex items-center text-sm transition-colors hover:text-bronze ${
-                  n.match(location.pathname) ? "text-bronze font-medium" : "text-aurometalsaurus dark:text-quicksilver"
+                  n.match(location.pathname)
+                    ? "text-bronze font-medium"
+                    : "text-aurometalsaurus dark:text-quicksilver"
                 }`}
               >
                 {n.label}
               </Link>
             ))}
-            <span className={`h-4 w-px ${darkMode ? "bg-aurometalsaurus/40" : "bg-lightgray"}`} aria-hidden="true" />
+            <span
+              className={`h-4 w-px ${darkMode ? "bg-aurometalsaurus/40" : "bg-lightgray"}`}
+              aria-hidden="true"
+            />
             {designLink}
             {themeButton}
             <a
@@ -126,7 +157,11 @@ export default function Layout({ children }: LayoutProps) {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
             </button>
           </div>
         </div>
@@ -137,7 +172,9 @@ export default function Layout({ children }: LayoutProps) {
             id="mobile-menu"
             aria-label="Main"
             className={`lg:hidden border-t px-5 py-2 flex flex-col text-[15px] ${
-              darkMode ? "bg-blackolive border-aurometalsaurus/25" : "bg-isabelline border-lightgray"
+              darkMode
+                ? "bg-blackolive border-aurometalsaurus/25"
+                : "bg-isabelline border-lightgray"
             }`}
           >
             {NAV.map((n) => (
@@ -151,35 +188,60 @@ export default function Layout({ children }: LayoutProps) {
               </Link>
             ))}
             {designLink}
-            <a href="/#contact" onClick={() => setMobileMenuOpen(false)} className="min-h-11 flex items-center gap-2 text-bronze font-medium">
+            <a
+              href="/#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="min-h-11 flex items-center gap-2 text-bronze font-medium"
+            >
               <Mail className="w-4 h-4" aria-hidden="true" /> Contact
             </a>
           </nav>
         )}
       </header>
 
-      <main className="max-w-4xl mx-auto px-5 sm:px-6 w-full flex-grow flex flex-col">{children}</main>
+      <main className="max-w-4xl mx-auto px-5 sm:px-6 w-full flex-grow flex flex-col">
+        {children}
+      </main>
 
       <footer
         className={`border-t py-8 transition-colors duration-200 w-full ${
-          darkMode ? "border-aurometalsaurus/25 text-quicksilver" : "border-lightgray text-aurometalsaurus"
+          darkMode
+            ? "border-aurometalsaurus/25 text-quicksilver"
+            : "border-lightgray text-aurometalsaurus"
         }`}
       >
         <div className="max-w-4xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
           <p className="mono text-xs">
-            © {new Date().getFullYear()} {portfolioData.name} · {portfolioData.location}
+            © {new Date().getFullYear()} {portfolioData.name} ·{" "}
+            {portfolioData.location}
           </p>
           <div className="flex items-center gap-5">
-            <a href={portfolioData.socials.github} target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center hover:text-bronze transition-colors">
+            <a
+              href={portfolioData.socials.github}
+              target="_blank"
+              rel="noreferrer"
+              className="min-h-11 inline-flex items-center hover:text-bronze transition-colors"
+            >
               GitHub
             </a>
-            <a href={portfolioData.socials.linkedin} target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center hover:text-bronze transition-colors">
+            <a
+              href={portfolioData.socials.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="min-h-11 inline-flex items-center hover:text-bronze transition-colors"
+            >
               LinkedIn
             </a>
-            <a href={portfolioData.socials.email} className="min-h-11 inline-flex items-center hover:text-bronze transition-colors">
+            <a
+              href={portfolioData.socials.email}
+              className="min-h-11 inline-flex items-center hover:text-bronze transition-colors"
+            >
               Email
             </a>
-            <Link to="/design" className="min-h-11 inline-flex items-center hover:text-bronze transition-colors">
+            <Link
+              to="/design"
+              className="min-h-11 inline-flex items-center hover:text-bronze transition-colors"
+            >
               Design mode
             </Link>
           </div>

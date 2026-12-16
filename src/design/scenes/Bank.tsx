@@ -1,6 +1,24 @@
 import type { ReactNode } from "react";
-import { motion, useMotionTemplate, useTransform, type MotionValue } from "framer-motion";
-import { AMBER, Chip, Label, LINE_N, MUTED, PANEL_N, SNOW, Svg, Wire, useCount, useSeg, type SceneProps } from "../kit";
+import {
+  motion,
+  useMotionTemplate,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
+import {
+  AMBER,
+  Chip,
+  Label,
+  LINE_N,
+  MUTED,
+  PANEL_N,
+  SNOW,
+  Svg,
+  Wire,
+  useCount,
+  useSeg,
+  type SceneProps,
+} from "../kit";
 
 const APPS = ["Booking", "Activation", "TV display", "Counter", "Dashboards"];
 
@@ -29,7 +47,15 @@ function Card({
     <motion.g style={{ opacity: show }}>
       <g transform={`translate(${x} ${y})`}>
         <rect width={w} height={h} rx={10} fill={PANEL_N} stroke={LINE_N} />
-        <motion.rect width={w} height={h} rx={10} fill="none" stroke={SNOW} strokeWidth={1.5} style={{ opacity: lit }} />
+        <motion.rect
+          width={w}
+          height={h}
+          rx={10}
+          fill="none"
+          stroke={SNOW}
+          strokeWidth={1.5}
+          style={{ opacity: lit }}
+        />
         <Label x={fs} y={fs * 1.75} fs={fs} fill={SNOW}>
           {name}
         </Label>
@@ -42,25 +68,93 @@ function Card({
 /** Stage 04: a token's trip through the five apps, then the branch becomes one of 20,000. */
 export function Architecture({ p, wide }: SceneProps) {
   // Beat windows (4 beats): .13 .3275 .525 .7225 .92
-  const show = [0, 1, 2, 3, 4].map((i) => useTransform(p, [0.15 + i * 0.03, 0.18 + i * 0.03], [0, 1]));
+  const show = [0, 1, 2, 3, 4].map((i) =>
+    useTransform(p, [0.15 + i * 0.03, 0.18 + i * 0.03], [0, 1]),
+  );
   const bus = useSeg(p, 0.2, 0.32);
 
   // Where the token rests in each app.
   const W = wide
-    ? { card: { w: 200, h: 150 }, xs: [30, 265, 500, 735, 970], y: 80, rest: [[172, 165], [407, 182], [600, 184], [900, 175], [1070, 192]] as [number, number][] }
-    : { card: { w: 300, h: 62 }, xs: [14, 14, 14, 14, 14], y: 0, rest: [[284, 47], [284, 127], [284, 207], [284, 287], [284, 367]] as [number, number][] };
+    ? {
+        card: { w: 200, h: 150 },
+        xs: [30, 265, 500, 735, 970],
+        y: 80,
+        rest: [
+          [172, 165],
+          [407, 182],
+          [600, 184],
+          [900, 175],
+          [1070, 192],
+        ] as [number, number][],
+      }
+    : {
+        card: { w: 300, h: 62 },
+        xs: [14, 14, 14, 14, 14],
+        y: 0,
+        rest: [
+          [284, 47],
+          [284, 127],
+          [284, 207],
+          [284, 287],
+          [284, 367],
+        ] as [number, number][],
+      };
   const busY = wide ? 370 : 420;
   const busX = 348;
 
   // Token keyframes: appear in Booking, hop app to app (wide: via the event bus; tall: drops straight down).
-  const T = [0.34, 0.37, 0.39, 0.42, 0.44, 0.53, 0.55, 0.58, 0.6, 0.64, 0.66, 0.68, 0.7];
+  const T = [
+    0.34, 0.37, 0.39, 0.42, 0.44, 0.53, 0.55, 0.58, 0.6, 0.64, 0.66, 0.68, 0.7,
+  ];
   const r = W.rest;
   const kx = wide
-    ? [r[0][0], r[0][0], r[0][0], r[1][0], r[1][0], r[1][0], r[1][0], r[2][0], r[2][0], r[2][0], r[2][0], r[3][0], r[3][0]]
+    ? [
+        r[0][0],
+        r[0][0],
+        r[0][0],
+        r[1][0],
+        r[1][0],
+        r[1][0],
+        r[1][0],
+        r[2][0],
+        r[2][0],
+        r[2][0],
+        r[2][0],
+        r[3][0],
+        r[3][0],
+      ]
     : T.map(() => r[0][0]);
   const ky = wide
-    ? [r[0][1], r[0][1], busY, busY, r[1][1], r[1][1], busY, busY, r[2][1], r[2][1], busY, busY, r[3][1]]
-    : [r[0][1], r[0][1], (r[0][1] + r[1][1]) / 2, r[1][1], r[1][1], r[1][1], (r[1][1] + r[2][1]) / 2, r[2][1], r[2][1], r[2][1], (r[2][1] + r[3][1]) / 2, r[3][1], r[3][1]];
+    ? [
+        r[0][1],
+        r[0][1],
+        busY,
+        busY,
+        r[1][1],
+        r[1][1],
+        busY,
+        busY,
+        r[2][1],
+        r[2][1],
+        busY,
+        busY,
+        r[3][1],
+      ]
+    : [
+        r[0][1],
+        r[0][1],
+        (r[0][1] + r[1][1]) / 2,
+        r[1][1],
+        r[1][1],
+        r[1][1],
+        (r[1][1] + r[2][1]) / 2,
+        r[2][1],
+        r[2][1],
+        r[2][1],
+        (r[2][1] + r[3][1]) / 2,
+        r[3][1],
+        r[3][1],
+      ];
   const tx = useTransform(p, T, kx);
   const ty = useTransform(p, T, ky);
   const tO = useTransform(
@@ -108,8 +202,21 @@ export function Architecture({ p, wide }: SceneProps) {
           <>
             {["10:00", "10:30", "11:00"].map((t, k) => (
               <g key={t}>
-                <rect x={14} y={44 + k * 30} width={70} height={22} rx={5} fill="none" stroke={k === 1 ? SNOW : LINE_N} />
-                <Label x={24} y={59 + k * 30} fs={12} fill={k === 1 ? SNOW : MUTED}>
+                <rect
+                  x={14}
+                  y={44 + k * 30}
+                  width={70}
+                  height={22}
+                  rx={5}
+                  fill="none"
+                  stroke={k === 1 ? SNOW : LINE_N}
+                />
+                <Label
+                  x={24}
+                  y={59 + k * 30}
+                  fs={12}
+                  fill={k === 1 ? SNOW : MUTED}
+                >
                   {t}
                 </Label>
               </g>
@@ -125,28 +232,58 @@ export function Architecture({ p, wide }: SceneProps) {
             <Chip text="A-040" x={50} y={86} fs={11} />
             <Chip text="A-041" x={50} y={116} fs={11} />
             <motion.g style={{ opacity: queued }}>
-              <rect x={100} y={74} width={84} height={56} rx={8} fill="none" stroke={LINE_N} strokeDasharray="3 4" />
+              <rect
+                x={100}
+                y={74}
+                width={84}
+                height={56}
+                rx={8}
+                fill="none"
+                stroke={LINE_N}
+                strokeDasharray="3 4"
+              />
             </motion.g>
           </>
         );
       if (i === 2)
         return (
           <>
-            <rect x={14} y={40} width={172} height={84} rx={6} fill="#060B14" stroke={LINE_N} />
+            <rect
+              x={14}
+              y={40}
+              width={172}
+              height={84}
+              rx={6}
+              fill="#060B14"
+              stroke={LINE_N}
+            />
             <motion.g style={{ opacity: tvOld }}>
               <Label x={100} y={88} fs={15} fill={MUTED} anchor="middle">
                 A-041 → Counter 1
               </Label>
             </motion.g>
             <motion.g style={{ opacity: tvNew }}>
-              <Label x={100} y={78} fs={22} fill={AMBER} anchor="middle" weight={700}>
+              <Label
+                x={100}
+                y={78}
+                fs={22}
+                fill={AMBER}
+                anchor="middle"
+                weight={700}
+              >
                 A-042
               </Label>
               <Label x={100} y={104} fs={14} fill={SNOW} anchor="middle">
                 → Counter 3
               </Label>
             </motion.g>
-            <motion.g style={{ opacity: wave }} stroke={SNOW} fill="none" strokeWidth={1.5} strokeLinecap="round">
+            <motion.g
+              style={{ opacity: wave }}
+              stroke={SNOW}
+              fill="none"
+              strokeWidth={1.5}
+              strokeLinecap="round"
+            >
               <path d="M178 136 q6 -6 0 -12" />
               <path d="M185 140 q10 -10 0 -20" />
             </motion.g>
@@ -161,9 +298,32 @@ export function Architecture({ p, wide }: SceneProps) {
             <Label x={14} y={60} fs={12}>
               Counter 3
             </Label>
-            <rect x={14} y={78} width={110} height={34} rx={8} fill="none" stroke={SNOW} />
-            <motion.rect x={14} y={78} width={110} height={34} rx={8} fill={SNOW} style={{ opacity: press }} />
-            <Label x={69} y={100} fs={13} fill={SNOW} anchor="middle" weight={600}>
+            <rect
+              x={14}
+              y={78}
+              width={110}
+              height={34}
+              rx={8}
+              fill="none"
+              stroke={SNOW}
+            />
+            <motion.rect
+              x={14}
+              y={78}
+              width={110}
+              height={34}
+              rx={8}
+              fill={SNOW}
+              style={{ opacity: press }}
+            />
+            <Label
+              x={69}
+              y={100}
+              fs={13}
+              fill={SNOW}
+              anchor="middle"
+              weight={600}
+            >
               Call next
             </Label>
           </>
@@ -171,9 +331,25 @@ export function Architecture({ p, wide }: SceneProps) {
       return (
         <>
           {[0.5, 0.75, 0.4, 0.62].map((h, k) => (
-            <rect key={k} x={16 + k * 30} y={132 - h * 80} width={18} height={h * 80} rx={3} fill={LINE_N} />
+            <rect
+              key={k}
+              x={16 + k * 30}
+              y={132 - h * 80}
+              width={18}
+              height={h * 80}
+              rx={3}
+              fill={LINE_N}
+            />
           ))}
-          <motion.rect x={136} y={52} width={18} height={80} rx={3} fill={SNOW} style={{ scaleY: bar, originY: 1 }} />
+          <motion.rect
+            x={136}
+            y={52}
+            width={18}
+            height={80}
+            rx={3}
+            fill={SNOW}
+            style={{ scaleY: bar, originY: 1 }}
+          />
           <Label x={14} y={146} fs={11}>
             branch · district · zone
           </Label>
@@ -197,14 +373,29 @@ export function Architecture({ p, wide }: SceneProps) {
     if (i === 2)
       return (
         <>
-          <rect x={110} y={14} width={140} height={36} rx={5} fill="#060B14" stroke={LINE_N} />
+          <rect
+            x={110}
+            y={14}
+            width={140}
+            height={36}
+            rx={5}
+            fill="#060B14"
+            stroke={LINE_N}
+          />
           <motion.g style={{ opacity: tvOld }}>
             <Label x={180} y={37} fs={11} fill={MUTED} anchor="middle">
               A-041 → C1
             </Label>
           </motion.g>
           <motion.g style={{ opacity: tvNew }}>
-            <Label x={180} y={37} fs={12} fill={SNOW} anchor="middle" weight={600}>
+            <Label
+              x={180}
+              y={37}
+              fs={12}
+              fill={SNOW}
+              anchor="middle"
+              weight={600}
+            >
               → Counter 3
             </Label>
           </motion.g>
@@ -213,9 +404,32 @@ export function Architecture({ p, wide }: SceneProps) {
     if (i === 3)
       return (
         <>
-          <rect x={120} y={18} width={86} height={28} rx={7} fill="none" stroke={SNOW} />
-          <motion.rect x={120} y={18} width={86} height={28} rx={7} fill={SNOW} style={{ opacity: press }} />
-          <Label x={163} y={36} fs={11} fill={SNOW} anchor="middle" weight={600}>
+          <rect
+            x={120}
+            y={18}
+            width={86}
+            height={28}
+            rx={7}
+            fill="none"
+            stroke={SNOW}
+          />
+          <motion.rect
+            x={120}
+            y={18}
+            width={86}
+            height={28}
+            rx={7}
+            fill={SNOW}
+            style={{ opacity: press }}
+          />
+          <Label
+            x={163}
+            y={36}
+            fs={11}
+            fill={SNOW}
+            anchor="middle"
+            weight={600}
+          >
             Call next
           </Label>
         </>
@@ -223,9 +437,25 @@ export function Architecture({ p, wide }: SceneProps) {
     return (
       <>
         {[0.45, 0.8, 0.55].map((h, k) => (
-          <rect key={k} x={130 + k * 16} y={48 - h * 30} width={10} height={h * 30} rx={2} fill={LINE_N} />
+          <rect
+            key={k}
+            x={130 + k * 16}
+            y={48 - h * 30}
+            width={10}
+            height={h * 30}
+            rx={2}
+            fill={LINE_N}
+          />
         ))}
-        <motion.rect x={178} y={18} width={10} height={30} rx={2} fill={SNOW} style={{ scaleY: bar, originY: 1 }} />
+        <motion.rect
+          x={178}
+          y={18}
+          width={10}
+          height={30}
+          rx={2}
+          fill={SNOW}
+          style={{ scaleY: bar, originY: 1 }}
+        />
       </>
     );
   };
@@ -237,18 +467,36 @@ export function Architecture({ p, wide }: SceneProps) {
         className="absolute inset-0"
         style={{
           clipPath: clip,
-          backgroundImage: "radial-gradient(rgba(232,238,247,0.5) 1.1px, transparent 1.5px)",
+          backgroundImage:
+            "radial-gradient(rgba(232,238,247,0.5) 1.1px, transparent 1.5px)",
           backgroundSize: wide ? "11px 11px" : "9px 9px",
           backgroundPosition: "center",
         }}
       />
-      <motion.div className="absolute inset-0" style={{ scale: mapS, opacity: mapO }}>
+      <motion.div
+        className="absolute inset-0"
+        style={{ scale: mapS, opacity: mapO }}
+      >
         <Svg wide={wide}>
           {wide ? (
             <>
-              <Wire p={p} a={0.2} b={0.32} d={`M40 ${busY} H1160`} stroke={LINE_N} width={2} />
+              <Wire
+                p={p}
+                a={0.2}
+                b={0.32}
+                d={`M40 ${busY} H1160`}
+                stroke={LINE_N}
+                width={2}
+              />
               {r.map(([x], i) => (
-                <Wire key={x} p={p} a={0.24 + i * 0.015} b={0.3 + i * 0.015} d={`M${x} 230 V${busY}`} stroke={LINE_N} />
+                <Wire
+                  key={x}
+                  p={p}
+                  a={0.24 + i * 0.015}
+                  b={0.3 + i * 0.015}
+                  d={`M${x} 230 V${busY}`}
+                  stroke={LINE_N}
+                />
               ))}
               <motion.path
                 d={`M40 ${busY} H1160`}
@@ -270,7 +518,14 @@ export function Architecture({ p, wide }: SceneProps) {
             </>
           ) : (
             <>
-              <Wire p={p} a={0.2} b={0.32} d={`M${busX} 20 V400`} stroke={LINE_N} width={2} />
+              <Wire
+                p={p}
+                a={0.2}
+                b={0.32}
+                d={`M${busX} 20 V400`}
+                stroke={LINE_N}
+                width={2}
+              />
               <motion.path
                 d={`M${busX} 20 V400`}
                 stroke={SNOW}
@@ -295,10 +550,29 @@ export function Architecture({ p, wide }: SceneProps) {
               fs={wide ? 14 : 12}
             >
               {ui(i)}
-              {!wide && <rect x={244} y={12} width={52} height={38} rx={6} fill="none" stroke={LINE_N} strokeDasharray="3 4" />}
+              {!wide && (
+                <rect
+                  x={244}
+                  y={12}
+                  width={52}
+                  height={38}
+                  rx={6}
+                  fill="none"
+                  stroke={LINE_N}
+                  strokeDasharray="3 4"
+                />
+              )}
             </Card>
           ))}
-          <Chip text="A-042" x={tx} y={ty} fs={fs} tone="amber" opacity={tO} scale={tS} />
+          <Chip
+            text="A-042"
+            x={tx}
+            y={ty}
+            fs={fs}
+            tone="amber"
+            opacity={tO}
+            scale={tS}
+          />
         </Svg>
       </motion.div>
       <motion.div
@@ -306,7 +580,11 @@ export function Architecture({ p, wide }: SceneProps) {
         className="absolute left-1/2 top-1/2 -ml-[6px] -mt-[6px] w-3 h-3 rounded-full bg-amber shadow-[0_0_0_6px_rgba(255,181,71,0.2)]"
         style={{ opacity: dotO }}
       />
-      <motion.div aria-hidden="true" className="absolute left-1/2 top-1/2 ml-4 -mt-[9px] mono text-[12px] text-amber bg-night/80 px-1.5 rounded" style={{ opacity: dotO }}>
+      <motion.div
+        aria-hidden="true"
+        className="absolute left-1/2 top-1/2 ml-4 -mt-[9px] mono text-[12px] text-amber bg-night/80 px-1.5 rounded"
+        style={{ opacity: dotO }}
+      >
         one branch
       </motion.div>
       <motion.div
@@ -321,7 +599,9 @@ export function Architecture({ p, wide }: SceneProps) {
             <motion.div className="font-display wide-cut font-extrabold text-[40px] sm:text-[52px] lg:text-[clamp(48px,5.2vw,96px)] leading-none tracking-[-0.03em]">
               {v as MotionValue<string>}
             </motion.div>
-            <div className="mono text-[12px] lg:text-[13px] text-muted mt-2">{label as string}</div>
+            <div className="mono text-[12px] lg:text-[13px] text-muted mt-2">
+              {label as string}
+            </div>
           </div>
         ))}
       </motion.div>
@@ -349,26 +629,74 @@ export function DevOps({ p, wide }: SceneProps) {
     <Svg wide={wide}>
       <motion.g style={{ opacity: headO }}>
         {["build", "deploy", "live"].map((t, k) => (
-          <Label key={t} x={cols[k]} y={wide ? 70 : 48} fs={wide ? 14 : 12} anchor="middle" fill={k === 2 ? SNOW : MUTED}>
+          <Label
+            key={t}
+            x={cols[k]}
+            y={wide ? 70 : 48}
+            fs={wide ? 14 : 12}
+            anchor="middle"
+            fill={k === 2 ? SNOW : MUTED}
+          >
             {t}
           </Label>
         ))}
       </motion.g>
       <motion.g style={{ opacity: gridO }}>
         {cols.map((x) => (
-          <line key={x} x1={x} x2={x} y1={wide ? 90 : 62} y2={wide ? 490 : 400} stroke={LINE_N} strokeDasharray="2 6" />
+          <line
+            key={x}
+            x1={x}
+            x2={x}
+            y1={wide ? 90 : 62}
+            y2={wide ? 490 : 400}
+            stroke={LINE_N}
+            strokeDasharray="2 6"
+          />
         ))}
       </motion.g>
       {APPS.map((name, i) => (
-        <DevRow key={name} p={p} i={i} name={name} y={rowY(i)} cols={cols} wide={wide} path={beatPath(rowY(i) + (wide ? 0 : 0), wide ? 820 : 110, wide ? 1170 : 350)} />
+        <DevRow
+          key={name}
+          p={p}
+          i={i}
+          name={name}
+          y={rowY(i)}
+          cols={cols}
+          wide={wide}
+          path={beatPath(
+            rowY(i) + (wide ? 0 : 0),
+            wide ? 820 : 110,
+            wide ? 1170 : 350,
+          )}
+        />
       ))}
     </Svg>
   );
 }
 
-function DevRow({ p, i, name, y, cols, wide, path }: { p: MotionValue<number>; i: number; name: string; y: number; cols: number[]; wide: boolean; path: string }) {
+function DevRow({
+  p,
+  i,
+  name,
+  y,
+  cols,
+  wide,
+  path,
+}: {
+  p: MotionValue<number>;
+  i: number;
+  name: string;
+  y: number;
+  cols: number[];
+  wide: boolean;
+  path: string;
+}) {
   const a = 0.2 + i * 0.045;
-  const x = useTransform(p, [a, a + 0.06, a + 0.1, a + 0.16], [cols[0], cols[1], cols[1], cols[2]]);
+  const x = useTransform(
+    p,
+    [a, a + 0.06, a + 0.1, a + 0.16],
+    [cols[0], cols[1], cols[1], cols[2]],
+  );
   const o = useTransform(p, [a - 0.03, a], [0, 1]);
   const live = useTransform(p, [a + 0.15, a + 0.17], [0, 1]);
   const chipO = useTransform(p, wide ? [2, 3] : [0.6, 0.66], [1, 0]);
@@ -376,17 +704,41 @@ function DevRow({ p, i, name, y, cols, wide, path }: { p: MotionValue<number>; i
   const fs = wide ? 13 : 11;
   return (
     <motion.g style={{ opacity: o }}>
-      <Label x={wide ? 40 : 10} y={y + fs * 0.35} fs={wide ? 15 : 12} fill={SNOW}>
+      <Label
+        x={wide ? 40 : 10}
+        y={y + fs * 0.35}
+        fs={wide ? 15 : 12}
+        fill={SNOW}
+      >
         {name}
       </Label>
       <motion.g style={{ opacity: chipO }}>
         {cols.map((cx) => (
           <circle key={cx} cx={cx} cy={y} r={3} fill={LINE_N} />
         ))}
-        <motion.rect x={cols[0]} y={y - 1} width={cols[2] - cols[0]} height={2} fill={SNOW} style={{ scaleX: trail, originX: 0 }} />
-        <Chip text={wide ? "release" : "●"} x={x} y={y} fs={fs} width={wide ? 110 : 26} />
+        <motion.rect
+          x={cols[0]}
+          y={y - 1}
+          width={cols[2] - cols[0]}
+          height={2}
+          fill={SNOW}
+          style={{ scaleX: trail, originX: 0 }}
+        />
+        <Chip
+          text={wide ? "release" : "●"}
+          x={x}
+          y={y}
+          fs={fs}
+          width={wide ? 110 : 26}
+        />
       </motion.g>
-      <motion.circle cx={wide ? 800 : 104} cy={y} r={4} fill={AMBER} style={{ opacity: live }} />
+      <motion.circle
+        cx={wide ? 800 : 104}
+        cy={y}
+        r={4}
+        fill={AMBER}
+        style={{ opacity: live }}
+      />
       <Wire p={p} a={a + 0.17} b={0.86} d={path} stroke={SNOW} width={1.6} />
     </motion.g>
   );
