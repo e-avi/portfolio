@@ -1,259 +1,257 @@
-import { useRef } from "react";
-import { Link } from "react-router-dom";
-import { motion, useScroll, useTransform } from "framer-motion";
-import {
-  ArrowLeft,
-  ArrowDown,
-  Github,
-  Linkedin,
-  Mail,
-  Sparkles,
-  Heart,
-} from "lucide-react";
+import { createRef, useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { motion, MotionConfig, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowLeft, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
+import { eras, timeline } from "../data/timeline";
+import StageFrame from "../design/StageFrame";
+import Nav from "../design/Nav";
+import { scenes } from "../design/scenes";
+import { useWide } from "../design/kit";
 
 export default function DesignMode() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const journeyRef = useRef<HTMLDivElement>(null);
+  const refs = useMemo(() => Array.from({ length: 9 }, () => createRef<HTMLElement>()), []);
+  const [active, setActive] = useState(-1);
+  const wide = useWide();
+  const reduced = !!useReducedMotion();
+  const { hash } = useLocation();
 
-  const { scrollYProgress } = useScroll({ target: containerRef });
-  const blobA = useTransform(scrollYProgress, [0, 1], [0, -200]);
-  const blobB = useTransform(scrollYProgress, [0, 1], [0, 260]);
-  const blobC = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const jump = useCallback(
+    (i: number) => {
+      const el = refs[i].current;
+      if (!el) return;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: reduced ? "auto" : "smooth" });
+    },
+    [refs, reduced],
+  );
 
-  const { scrollYProgress: journeyProgress } = useScroll({
-    target: journeyRef,
-    offset: ["start center", "end center"],
-  });
-  const lineScale = useTransform(journeyProgress, [0, 1], [0, 1]);
+  // Start at the top, or at a stage named in the URL hash.
+  useEffect(() => {
+    const i = [...timeline.map((s) => s.id), "next"].findIndex((id) => `#${id}` === hash);
+    if (i >= 0) refs[i].current?.scrollIntoView();
+    else window.scrollTo(0, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Which section holds the middle of the screen.
+  useEffect(() => {
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const mid = window.innerHeight / 2;
+      let a = -1;
+      refs.forEach((r, i) => {
+        const b = r.current?.getBoundingClientRect();
+        if (b && b.top <= mid && b.bottom > mid) a = i;
+      });
+      setActive(a);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [refs]);
 
   return (
-    <div
-      ref={containerRef}
-      className="relative bg-nova-ink text-white font-sans overflow-x-hidden"
+    <MotionConfig reducedMotion="user">
+      <div className="relative font-sans overflow-x-clip bg-night">
+        <Nav active={active} refs={refs} jump={jump} wide={wide} />
+        <main>
+          <Opening jump={jump} />
+          {timeline.map((stage, i) => (
+            <StageFrame key={stage.id} stage={stage} Scene={scenes[stage.id]} sectionRef={refs[i]} wide={wide} reduced={reduced} />
+          ))}
+          <Ending sectionRef={refs[8]} />
+        </main>
+      </div>
+    </MotionConfig>
+  );
+}
+
+function Opening({ jump }: { jump: (i: number) => void }) {
+  const fade = (d: number) => ({
+    initial: { opacity: 0, y: 14 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.7, delay: d, ease: [0.2, 0.7, 0.1, 1] as const },
+  });
+  return (
+    <section
+      aria-labelledby="name"
+      className="ground-paper relative min-h-svh flex flex-col justify-between gap-12 px-5 sm:px-8 pt-24 pb-8 lg:pl-[164px] lg:pr-14 lg:pt-[12vh] lg:pb-12"
     >
-      <Link
-        to="/"
-        className="fixed top-5 left-5 z-50 inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 hover:bg-white/20 transition-colors"
-      >
-        <ArrowLeft className="w-3.5 h-3.5" /> Exit Design Mode
-      </Link>
-
-      {/* INTRO */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 overflow-hidden">
-        <motion.div
-          style={{ y: blobA }}
-          className="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-nova-violet/40 blur-3xl animate-drift"
-        />
-        <motion.div
-          style={{ y: blobB }}
-          className="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-nova-pink/35 blur-3xl animate-drift"
-        />
-        <motion.div
-          style={{ y: blobC }}
-          className="absolute bottom-0 left-1/4 w-72 h-72 rounded-full bg-nova-cyan/30 blur-3xl animate-drift"
-        />
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="relative z-10 space-y-5 max-w-2xl"
+      <div>
+        <h1
+          id="name"
+          className="name-in font-display font-extrabold text-[clamp(64px,19vw,120px)] lg:text-[min(11vw,22vh)] leading-[0.84] tracking-[-0.045em]"
+          style={{ fontStretch: "112%" }}
         >
-          <span className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-full border border-white/20 text-white/70">
-            <Sparkles className="w-3.5 h-3.5" /> Design Mode
+          Vidit <br className="sm:hidden" />
+          <span className="whitespace-nowrap">
+            Saxena.
+            <span
+              aria-hidden="true"
+              className="caret-blink inline-block align-baseline ml-[0.08em] w-[0.28em] h-[0.6em] rounded-[0.05em] bg-amber"
+            />
           </span>
-          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight bg-gradient-to-r from-nova-violet via-nova-pink to-nova-amber bg-clip-text text-transparent">
-            {portfolioData.name}
-          </h1>
-          <p className="text-base sm:text-lg font-mono text-nova-cyan">
-            {portfolioData.subtitle}
-          </p>
-          <p className="text-white/70 leading-relaxed">{portfolioData.bio}</p>
-        </motion.div>
-
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity }}
-          className="absolute bottom-10 text-white/50"
+        </h1>
+        <motion.p
+          {...fade(0.45)}
+          className="mt-6 lg:mt-8 font-display text-[clamp(22px,5.6vw,30px)] lg:text-[clamp(26px,2.5vw,42px)] font-semibold tracking-[-0.02em] leading-[1.1]"
         >
-          <ArrowDown className="w-5 h-5" />
-        </motion.div>
-      </section>
+          Software engineer, now in AI security.
+        </motion.p>
+        <motion.p {...fade(0.6)} className="mt-4 max-w-[34ch] lg:max-w-[44ch] text-[17px] lg:text-[clamp(18px,1.4vw,22px)] leading-[1.45] text-ink/70">
+          Eight stages, from a compiler I wrote in college to a product that keeps sensitive data out of AI.
+        </motion.p>
+      </div>
 
-      {/* JOURNEY */}
-      <div ref={journeyRef} className="relative px-6 py-28 max-w-3xl mx-auto">
-        <h2 className="text-2xl sm:text-3xl font-bold mb-16 text-center">
-          The Journey
-        </h2>
-        <div className="relative pl-8">
-          <div className="absolute left-0 top-0 bottom-0 w-px bg-white/10" />
-          <motion.div
-            style={{ scaleY: lineScale }}
-            className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-nova-violet via-nova-pink to-nova-amber origin-top"
-          />
-          <div className="space-y-20">
-            {portfolioData.experience.map((exp) => (
-              <motion.div
-                key={exp.id}
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.6 }}
-                className="relative"
-              >
-                <span className="absolute -left-[33px] top-1.5 w-2.5 h-2.5 rounded-full bg-nova-pink" />
-                <span className="text-xs font-mono text-nova-cyan">
-                  {exp.duration}
-                </span>
-                <h3 className="text-xl font-semibold mt-1">{exp.role}</h3>
-                <p className="text-sm font-mono text-white/60 mb-3">
-                  {exp.company}
-                </p>
-                <ul className="space-y-1 text-sm text-white/70 leading-relaxed list-disc list-inside">
-                  {exp.description.map((d, dIdx) => (
-                    <li key={dIdx}>{d}</li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-1.5 mt-3">
-                  {exp.skills.map((skill, sIdx) => (
-                    <span
-                      key={sIdx}
-                      className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-white/70"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+      <motion.nav {...fade(0.8)} aria-label="Stages">
+        <div className="grid grid-cols-2 lg:grid-cols-8 gap-x-4 lg:gap-x-0">
+          {eras.map((era) => {
+            const stages = timeline.filter((s) => s.era === era.name);
+            const college = era.name === "College";
+            return (
+              <div key={era.name} className={`col-span-2 ${college ? "lg:col-span-2" : "lg:col-span-6"} lg:pr-6`}>
+                <div className="flex items-center gap-3 mono text-[12px] text-ink/60 mt-4 lg:mt-0">
+                  <span className="whitespace-nowrap">
+                    {era.name}, {era.years}
+                  </span>
+                  <span className="h-px flex-1 bg-ink/20" aria-hidden="true" />
                 </div>
-              </motion.div>
+                <ol className={`grid grid-cols-2 ${college ? "lg:grid-cols-2" : "lg:grid-cols-6"} gap-x-4 lg:gap-x-6`}>
+                  {stages.map((s) => (
+                    <li key={s.id}>
+                      <button
+                        type="button"
+                        onClick={() => jump(timeline.indexOf(s))}
+                        className="group w-full min-h-11 py-2.5 lg:pt-4 text-left flex lg:flex-col items-baseline lg:items-start gap-2 lg:gap-1.5 border-b lg:border-b-0 border-ink/10"
+                      >
+                        <span className="mono text-[12px] text-ink/50 group-hover:text-ink">{s.n}</span>
+                        <span className="text-[15px] lg:text-[clamp(14px,1.1vw,17px)] font-medium leading-tight group-hover:underline underline-offset-4">
+                          {s.title}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            );
+          })}
+        </div>
+      </motion.nav>
+    </section>
+  );
+}
+
+function Ending({ sectionRef }: { sectionRef: RefObject<HTMLElement | null> }) {
+  const email = portfolioData.socials.email.replace("mailto:", "");
+  const link = "min-h-11 inline-flex items-center gap-3 text-[17px] lg:text-[19px] text-[#9DB8FF] hover:text-snow";
+  return (
+    <section
+      ref={sectionRef}
+      id="next"
+      aria-labelledby="next-title"
+      className="ground-night px-5 sm:px-8 pt-24 pb-10 lg:pl-[164px] lg:pr-14 lg:pt-32"
+    >
+      <div className="lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-20">
+        <div>
+          <p className="mono text-[12px] text-muted mb-5">Eight stages, stacked</p>
+          <ol className="flex flex-col gap-2.5">
+            {timeline.map((s, i) => (
+              <StackRow key={s.id} i={i} />
             ))}
-          </div>
+            <li className="rounded-xl border border-dashed border-snow/30 px-4 py-4 lg:px-5 flex items-center gap-4">
+              <span className="mono text-[13px] w-9 text-center py-1 rounded-md border border-dashed border-snow/40">09</span>
+              <span className="font-display text-[18px] lg:text-[20px] font-semibold">Next</span>
+              <span aria-hidden="true" className="caret-blink inline-block w-[9px] h-[18px] rounded-[2px] bg-amber" />
+            </li>
+          </ol>
+        </div>
+
+        <div className="mt-16 lg:mt-9 lg:sticky lg:top-28 self-start">
+          <h2 id="next-title" className="font-display text-[clamp(32px,8vw,44px)] lg:text-[clamp(36px,3.4vw,58px)] font-semibold tracking-[-0.025em] leading-[1.04]">
+            Open to conversations about software and AI security.
+          </h2>
+          <ul className="mt-8 flex flex-col gap-1">
+            <li>
+              <a href={portfolioData.socials.email} className={`${link} break-all`}>
+                <Mail className="w-5 h-5 shrink-0" aria-hidden="true" /> {email}
+              </a>
+            </li>
+            <li>
+              <a href={portfolioData.socials.github} target="_blank" rel="noreferrer" className={link}>
+                <Github className="w-5 h-5" aria-hidden="true" /> GitHub
+              </a>
+            </li>
+            <li>
+              <a href={portfolioData.socials.linkedin} target="_blank" rel="noreferrer" className={link}>
+                <Linkedin className="w-5 h-5" aria-hidden="true" /> LinkedIn
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
 
-      {/* PASSIONS */}
-      <section className="relative px-6 py-28 max-w-5xl mx-auto">
-        <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-center">
-          What I Love Building
-        </h2>
-        <p className="text-center text-white/60 max-w-xl mx-auto mb-16">
-          <Heart className="inline w-4 h-4 text-nova-pink mr-1.5 -mt-0.5" />
-          The tools and crafts I keep coming back to.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {portfolioData.skills.map((cat, idx) => (
-            <motion.div
-              key={cat.category}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, delay: (idx % 4) * 0.1 }}
-              className="p-5 rounded-2xl bg-gradient-to-br from-white/10 to-white/0 border border-white/10 space-y-3"
-            >
-              <h3 className="text-sm font-mono uppercase tracking-wider text-nova-cyan">
-                {cat.category}
-              </h3>
-              <div className="flex flex-wrap gap-1.5">
-                {cat.skills.map((skill, sIdx) => (
-                  <span
-                    key={sIdx}
-                    className="text-xs font-mono px-2 py-1 rounded-full bg-white/10 text-white/80"
-                  >
-                    {skill}
+      <div className="mt-24 lg:mt-36">
+        <h2 className="font-display text-[26px] lg:text-[34px] font-semibold tracking-[-0.02em]">Seven projects along the way</h2>
+        <ul className="mt-6 grid lg:grid-cols-2 border-t border-snow/12">
+          {portfolioData.projects.map((p) => {
+            const stage = timeline.find((s) => s.id === p.stage)!;
+            return (
+              <li key={p.id} className="border-b border-snow/12 lg:odd:border-r lg:odd:pr-8 lg:even:pl-8">
+                <Link to={`/projects/${p.id}`} className="group grid grid-cols-[2.25rem_minmax(0,1fr)_auto] gap-x-3 py-5 items-baseline">
+                  <span className="mono text-[12px] text-muted">{stage.n}</span>
+                  <span>
+                    <span className="block font-display text-[19px] lg:text-[21px] font-semibold tracking-[-0.01em] group-hover:underline underline-offset-4">
+                      {p.title}
+                    </span>
+                    <span className="block mt-1.5 text-[15px] leading-[1.45] text-snow/65">{p.description}</span>
                   </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
+                  <ArrowUpRight className="w-5 h-5 text-muted group-hover:text-snow transition-colors" aria-hidden="true" />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
 
-      {/* PROJECTS */}
-      <section className="relative px-6 py-28 max-w-4xl mx-auto">
-        <h2 className="text-2xl sm:text-3xl font-bold mb-16 text-center">
-          Things I've Shipped
-        </h2>
-        <div className="space-y-14">
-          {portfolioData.projects.map((project, idx) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, x: idx % 2 === 0 ? -40 : 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6 }}
-              className={`max-w-lg ${
-                idx % 2 === 0 ? "mr-auto text-left" : "ml-auto text-right"
-              }`}
-            >
-              <h3 className="text-xl font-semibold">{project.title}</h3>
-              <p className="text-white/70 text-sm leading-relaxed mt-2">
-                {project.description}
-              </p>
-              <div
-                className={`flex flex-wrap gap-1.5 mt-3 ${
-                  idx % 2 === 0 ? "" : "justify-end"
-                }`}
-              >
-                {project.tags.slice(0, 4).map((tag, tIdx) => (
-                  <span
-                    key={tIdx}
-                    className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-nova-cyan"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-              <Link
-                to={`/projects/${project.id}`}
-                className="inline-block mt-3 text-xs font-mono text-nova-pink hover:underline"
-              >
-                View details →
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* CLOSING */}
-      <section className="relative px-6 py-28 max-w-2xl mx-auto text-center space-y-6">
-        <h2 className="text-3xl sm:text-4xl font-bold">
-          Let's build something.
-        </h2>
-        <p className="text-white/70 leading-relaxed">{portfolioData.bio}</p>
-        <div className="flex items-center justify-center gap-5 pt-2">
-          <a
-            href={portfolioData.socials.email}
-            className="p-3 rounded-full bg-white/10 hover:bg-nova-pink/30 transition-colors"
-            aria-label="Email"
-          >
-            <Mail className="w-5 h-5" />
-          </a>
-          <a
-            href={portfolioData.socials.github}
-            target="_blank"
-            rel="noreferrer"
-            className="p-3 rounded-full bg-white/10 hover:bg-nova-violet/30 transition-colors"
-            aria-label="GitHub"
-          >
-            <Github className="w-5 h-5" />
-          </a>
-          <a
-            href={portfolioData.socials.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            className="p-3 rounded-full bg-white/10 hover:bg-nova-cyan/30 transition-colors"
-            aria-label="LinkedIn"
-          >
-            <Linkedin className="w-5 h-5" />
-          </a>
-        </div>
-        <Link
-          to="/"
-          className="inline-flex items-center gap-1.5 text-xs font-mono text-white/50 hover:text-white pt-6"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" /> Back to the normal site
+      <footer className="mt-20 flex flex-wrap items-center justify-between gap-4 text-[13px] text-muted">
+        <Link to="/" className="min-h-11 inline-flex items-center gap-2 text-snow hover:underline underline-offset-4">
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Back to the simple site
         </Link>
-      </section>
-    </div>
+        <span className="mono">
+          © {new Date().getFullYear()} {portfolioData.name}
+        </span>
+      </footer>
+    </section>
+  );
+}
+
+/** One stage chip settling onto the stack as it scrolls in (scrubs both ways). */
+function StackRow({ i }: { i: number }) {
+  const s = timeline[i];
+  const ref = useRef<HTMLLIElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 72%"] });
+  const x = useTransform(scrollYProgress, [0, 1], [i % 2 ? 56 : -56, 0]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [i % 2 ? 2.5 : -2.5, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.15, 1]);
+  const now = i === timeline.length - 1;
+  return (
+    <motion.li
+      ref={ref}
+      style={{ x, rotate, opacity }}
+      className="rounded-xl bg-[#111D31] border border-snow/10 px-4 py-3.5 lg:px-5 lg:py-4 grid grid-cols-[2.25rem_minmax(0,1fr)] lg:grid-cols-[2.25rem_11rem_minmax(0,1fr)] gap-x-4 gap-y-1 items-baseline"
+    >
+      <span className={`mono text-[13px] w-9 text-center py-1 rounded-md ${now ? "bg-amber text-ink font-semibold" : "border border-snow/25"}`}>{s.n}</span>
+      <span className="font-display text-[18px] lg:text-[19px] font-semibold leading-tight">{s.title}</span>
+      <span className="col-start-2 lg:col-start-3 mono text-[12px] lg:text-[12.5px] leading-[1.6] text-snow/60">{s.tools.join("  ·  ")}</span>
+    </motion.li>
   );
 }

@@ -1,0 +1,169 @@
+import { useMemo, type ComponentType, type RefObject } from "react";
+import { motion, motionValue, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { beatWindow, type Stage } from "../data/timeline";
+import type { SceneProps } from "./kit";
+
+type Props = {
+  stage: Stage;
+  Scene: ComponentType<SceneProps>;
+  sectionRef: RefObject<HTMLElement | null>;
+  wide: boolean;
+  reduced: boolean;
+};
+
+const eraLine = (s: Stage) => (s.years ? `${s.era}, ${s.years}` : s.era);
+
+export default function StageFrame({ stage, Scene, sectionRef, wide, reduced }: Props) {
+  const { scrollYProgress: p } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
+  const ground = stage.theme === "night" ? "ground-night" : "ground-paper";
+
+  if (reduced) return <StaticStage stage={stage} Scene={Scene} sectionRef={sectionRef} wide={wide} ground={ground} />;
+
+  return (
+    <section
+      ref={sectionRef}
+      id={stage.id}
+      aria-labelledby={`${stage.id}-title`}
+      className={`relative ${ground}`}
+      style={{ height: `${stage.screens * 100}svh` }}
+    >
+      <div className="sticky top-0 h-svh overflow-hidden">
+        <TitleCard p={p} stage={stage} wide={wide} />
+        <Frame p={p} stage={stage} Scene={Scene} wide={wide} />
+      </div>
+    </section>
+  );
+}
+
+/** Huge number and title while the section slides in; shrinks toward the corner as the scene starts. */
+function TitleCard({ p, stage, wide }: { p: MotionValue<number>; stage: Stage; wide: boolean }) {
+  const scale = useTransform(p, [0, 0.12], [1, 0.12]);
+  const x = useTransform(p, [0, 0.12], ["0vw", wide ? "-36vw" : "-40vw"]);
+  const y = useTransform(p, [0, 0.12], ["0vh", "-45vh"]);
+  const o = useTransform(p, [0.07, 0.12], [1, 0]);
+  const subO = useTransform(p, [0, 0.04], [1, 0]);
+  const subY = useTransform(p, [0, 0.04], [0, 24]);
+  return (
+    <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none lg:pl-[120px]" aria-hidden="true">
+      <motion.div
+        style={{ scale, x, y, opacity: o }}
+        className="font-display wide-cut font-extrabold leading-[0.8] tracking-[-0.04em] text-[44vw] sm:text-[38vw] lg:text-[min(30vw,58vh)]"
+      >
+        {stage.n}
+      </motion.div>
+      <motion.div style={{ opacity: subO, y: subY }} className="mt-6 lg:mt-8 flex flex-col items-center gap-3 px-6 text-center">
+        <span className="font-display text-[clamp(28px,7vw,64px)] font-semibold tracking-[-0.02em] leading-none">{stage.title}</span>
+        <span className="mono text-[13px] lg:text-[14px] text-muted">{eraLine(stage)}</span>
+      </motion.div>
+    </div>
+  );
+}
+
+function Frame({ p, stage, Scene, wide }: { p: MotionValue<number>; stage: Stage; Scene: ComponentType<SceneProps>; wide: boolean }) {
+  const o = useTransform(p, [0.08, 0.14, 0.95, 1], [0, 1, 1, 0.35]);
+  const s = useTransform(p, [0.95, 1], [1, 0.965]);
+  const headO = useTransform(p, [0.1, 0.14], [0, 1]);
+  const headX = useTransform(p, [0.1, 0.14], [-12, 0]);
+  return (
+    <motion.div
+      style={{ opacity: o, scale: s }}
+      className="absolute inset-0 flex flex-col pt-[60px] pb-4 px-5 sm:px-8 lg:pt-9 lg:pb-9 lg:pl-[164px] lg:pr-14"
+    >
+      <motion.header style={{ opacity: headO, x: headX }} className="flex items-baseline gap-3 lg:gap-5 shrink-0">
+        <span className="font-display wide-cut font-extrabold text-[30px] lg:text-[44px] leading-none tracking-[-0.03em]">{stage.n}</span>
+        <h2 id={`${stage.id}-title`} className="font-display text-[20px] lg:text-[30px] font-semibold tracking-[-0.015em] leading-none">
+          {stage.title}
+        </h2>
+        <span className="mono ml-auto text-[12px] lg:text-[13px] text-muted whitespace-nowrap">{eraLine(stage)}</span>
+      </motion.header>
+
+      <div className="relative flex-1 min-h-0 mt-3 lg:mt-6">
+        <Scene p={p} wide={wide} />
+      </div>
+
+      <div className="relative shrink-0 h-[34svh] max-h-[240px] min-h-[168px] lg:h-[24svh] lg:max-h-[230px] lg:min-h-[150px] mt-3 lg:mt-6 lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:items-start">
+        <div className="relative h-full">
+          {stage.beats.map((text, i) => (
+            <Beat key={i} p={p} i={i} n={stage.beats.length} text={text} />
+          ))}
+        </div>
+        {wide && (
+          <div className="flex flex-col items-end gap-4 h-full">
+            {stage.image && <img src={stage.image.src} alt={stage.image.alt} className="h-28 rounded-md object-cover" />}
+            <ul className="flex flex-wrap justify-end gap-2" aria-label="Tools">
+              {stage.tools.map((t) => (
+                <li key={t} className="mono text-[12px] px-2.5 py-1 rounded-[5px] border border-current/15 text-muted">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
+function Beat({ p, i, n, text }: { p: MotionValue<number>; i: number; n: number; text: string }) {
+  const [a, b] = beatWindow(n, i);
+  const last = i === n - 1;
+  const o = useTransform(p, last ? [a - 0.02, a + 0.02] : [a - 0.02, a + 0.02, b - 0.02, b + 0.015], last ? [0, 1] : [0, 1, 1, 0]);
+  const y = useTransform(p, last ? [a - 0.02, a + 0.02] : [a - 0.02, a + 0.02, b - 0.02, b + 0.015], last ? [28, 0] : [28, 0, 0, -28]);
+  return (
+    <motion.p
+      style={{ opacity: o, y }}
+      className="absolute inset-x-0 top-0 font-display text-[17px] sm:text-[20px] lg:text-[clamp(19px,1.55vw,26px)] leading-[1.42] font-[450] tracking-[-0.005em] max-w-[40ch]"
+    >
+      <span className="mono text-[11px] lg:text-[12px] text-muted align-[0.25em] mr-2.5">
+        {i + 1}/{n}
+      </span>
+      {text}
+    </motion.p>
+  );
+}
+
+/** Reduced motion: nothing pinned; one finished frame per beat, like a storyboard. */
+function StaticStage({
+  stage,
+  Scene,
+  sectionRef,
+  wide,
+  ground,
+}: {
+  stage: Stage;
+  Scene: ComponentType<SceneProps>;
+  sectionRef: RefObject<HTMLElement | null>;
+  wide: boolean;
+  ground: string;
+}) {
+  const frames = useMemo(
+    () => stage.beats.map((_, i) => motionValue(i === stage.beats.length - 1 ? 1 : beatWindow(stage.beats.length, i)[1] - 0.01)),
+    [stage],
+  );
+  return (
+    <section ref={sectionRef} id={stage.id} aria-labelledby={`${stage.id}-title`} className={`${ground} px-5 sm:px-8 pt-24 pb-20 lg:pl-[164px] lg:pr-14`}>
+      <header className="flex items-baseline gap-4">
+        <span className="font-display wide-cut font-extrabold text-[56px] lg:text-[96px] leading-none tracking-[-0.04em]">{stage.n}</span>
+        <h2 id={`${stage.id}-title`} className="font-display text-[26px] lg:text-[44px] font-semibold tracking-[-0.02em]">
+          {stage.title}
+        </h2>
+        <span className="mono ml-auto text-[13px] text-muted">{eraLine(stage)}</span>
+      </header>
+      {stage.beats.map((text, i) => (
+        <div key={i} className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-14 items-center">
+          <p className="font-display text-[18px] lg:text-[22px] leading-[1.45] max-w-[40ch]">{text}</p>
+          <div className={wide ? "aspect-[2/1]" : "aspect-[6/7] max-h-[70svh] mx-auto w-full"}>
+            <Scene p={frames[i]} wide={wide} />
+          </div>
+        </div>
+      ))}
+      <ul className="mt-10 flex flex-wrap gap-2" aria-label="Tools">
+        {stage.tools.map((t) => (
+          <li key={t} className="mono text-[12px] px-2.5 py-1 rounded-[5px] border border-current/15 text-muted">
+            {t}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

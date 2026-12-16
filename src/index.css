@@ -1,47 +1,111 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --color-accent: #2563eb;
+  --color-accent: #2f5bd8;
 }
 
 .dark {
-  --color-accent: #60a5fa;
+  --color-accent: #7aa2ff;
 }
 
 @theme {
-  --color-isabelline: #fafafa;
-  --color-quicksilver: #a1a1aa;
-  --color-aurometalsaurus: #71717a;
-  --color-lightgray: #e4e4e7;
-  --color-blackolive: #09090b;
+  /* Simple mode (names kept from the original theme) */
+  --color-isabelline: #f5f7fa;
+  --color-quicksilver: #8b97ab;
+  --color-aurometalsaurus: #5e6b80;
+  --color-lightgray: #dce2ea;
+  --color-blackolive: #0c1524;
   --color-bronze: var(--color-accent);
   --color-bronze-dark: color-mix(in srgb, var(--color-accent) 80%, black);
 
-  /* Design Mode palette */
-  --color-nova-ink: #0b0414;
-  --color-nova-violet: #7c3aed;
-  --color-nova-pink: #ec4899;
-  --color-nova-cyan: #22d3ee;
-  --color-nova-amber: #f59e0b;
+  /* Design mode: "the token" */
+  --color-paper: #eef1f5;
+  --color-night: #0c1524;
+  --color-ink: #0c1524;
+  --color-snow: #e8eef7;
+  --color-muted: #8b97ab;
+  --color-amber: #ffb547;
+  --color-cobalt: #5b8cff;
 
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-
-  --animate-drift: drift 18s ease-in-out infinite;
-  @keyframes drift {
-    0%,
-    100% {
-      transform: translate(0, 0) scale(1);
-    }
-    50% {
-      transform: translate(30px, -40px) scale(1.15);
-    }
-  }
+  --font-sans: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 @utility font-display {
   font-family: var(--font-display);
+}
+
+/* Variable-width Archivo: expanded display cuts */
+@utility wide-cut {
+  font-stretch: 118%;
+}
+@utility condensed-cut {
+  font-stretch: 78%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+/* Drafting paper (college) and night (work) grounds */
+.ground-paper {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(rgb(12 21 36 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(12 21 36 / 0.07) 1px, transparent 1px),
+    linear-gradient(rgb(12 21 36 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(12 21 36 / 0.035) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  color: var(--color-ink);
+}
+.ground-night {
+  background-color: var(--color-night);
+  background-image: radial-gradient(rgb(232 238 247 / 0.075) 1px, transparent 1.3px);
+  background-size: 24px 24px;
+  color: var(--color-snow);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret-blink {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes name-in {
+  from {
+    font-stretch: 62%;
+    letter-spacing: -0.06em;
+    opacity: 0;
+    transform: translateY(0.18em);
+  }
+}
+.name-in {
+  animation: name-in 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret-blink,
+  .name-in {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
