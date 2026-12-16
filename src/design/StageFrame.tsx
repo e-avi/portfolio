@@ -3,6 +3,7 @@ import {
   motion,
   motionValue,
   useScroll,
+  useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
@@ -20,6 +21,7 @@ type Props = {
 /** A scene may name the moments its reduced-motion storyboard should freeze at. */
 type StoryboardScene = ComponentType<SceneProps> & { frames?: number[] };
 
+const GLIDE = { stiffness: 70, damping: 24, restDelta: 0.0005 };
 const eraLine = (s: Stage) => (s.years ? `${s.era}, ${s.years}` : s.era);
 
 export default function StageFrame({
@@ -29,10 +31,12 @@ export default function StageFrame({
   wide,
   reduced,
 }: Props) {
-  const { scrollYProgress: p } = useScroll({
+  const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
+  // Glide between scroll steps, so a mouse wheel does not make the scenes jump.
+  const p = useSpring(scrollYProgress, GLIDE);
   const ground = stage.theme === "night" ? "ground-night" : "ground-paper";
 
   if (reduced)
@@ -75,10 +79,11 @@ function TitleCard({
   sectionRef: RefObject<HTMLElement | null>;
 }) {
   // While the section rises into view the number widens (Archivo's width axis) and lags behind it a little.
-  const { scrollYProgress: enter } = useScroll({
+  const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "start start"],
   });
+  const enter = useSpring(scrollYProgress, GLIDE);
   const stretch = useTransform(enter, [0.25, 1], ["64%", "120%"]);
   const scale = useTransform(p, [0, 0.1], [1, 0.12]);
   const x = useTransform(p, [0, 0.1], ["0vw", wide ? "-36vw" : "-40vw"]);
@@ -152,7 +157,7 @@ function Frame({
           {stage.title}
         </h2>
         <span className="mono ml-auto min-w-0 truncate text-[11px] sm:text-[12px] lg:text-[13px] text-muted">
-          {eraLine(stage)}
+          {wide ? eraLine(stage) : stage.years || stage.era}
         </span>
       </motion.header>
 

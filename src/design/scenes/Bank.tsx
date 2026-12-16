@@ -189,8 +189,8 @@ export function Architecture({ p, wide }: SceneProps) {
   const clip = useMotionTemplate`circle(${field}% at 50% 50%)`;
   const statO = useTransform(p, [0.83, 0.87], [0, 1]);
   const statY = useTransform(p, [0.83, 0.87], [24, 0]);
-  const branches = useCount(p, 0.83, 0.9, 20000);
-  const footfall = useCount(p, 0.84, 0.91, 500000);
+  const branches = useCount(p, 0.83, 20000);
+  const footfall = useCount(p, 0.84, 500000);
 
   const fs = wide ? 14 : 12;
   const c = W.card;
@@ -609,9 +609,12 @@ export function Architecture({ p, wide }: SceneProps) {
   );
 }
 
-/** Stage 05: the five apps move build → deploy → live, then each keeps a heartbeat. */
-export function DevOps({ p, wide }: SceneProps) {
-  // Beats (2): .13–.525, .525–.92
+/** Stage 05: the queue apps move build → deploy → live, then shipping and staged rollout on GCP. */
+export function DevOps({ p: scroll, wide }: SceneProps) {
+  // Beats (4): .13 .3275 .525 .7225 .92. The first two belong to the queue rows.
+  const p = useTransform(scroll, [0.13, 0.5], [0.13, 0.92]);
+  const rowsO = useTransform(scroll, [0.5, 0.525], [1, 0]);
+  const shipO = useTransform(scroll, [0.515, 0.54], [0, 1]);
   const cols = wide ? [300, 520, 740] : [150, 222, 294];
   const rowY = (i: number) => (wide ? 130 + i * 82 : 92 + i * 66);
   const headO = useTransform(p, [0.14, 0.18], [0, 1]);
@@ -627,50 +630,181 @@ export function DevOps({ p, wide }: SceneProps) {
   const gridO = useTransform(p, wide ? [2, 3] : [0.6, 0.66], [1, 0.12]);
   return (
     <Svg wide={wide}>
-      <motion.g style={{ opacity: headO }}>
-        {["build", "deploy", "live"].map((t, k) => (
-          <Label
-            key={t}
-            x={cols[k]}
-            y={wide ? 70 : 48}
-            fs={wide ? 14 : 12}
-            anchor="middle"
-            fill={k === 2 ? SNOW : MUTED}
-          >
-            {t}
-          </Label>
-        ))}
-      </motion.g>
-      <motion.g style={{ opacity: gridO }}>
-        {cols.map((x) => (
-          <line
-            key={x}
-            x1={x}
-            x2={x}
-            y1={wide ? 90 : 62}
-            y2={wide ? 490 : 400}
-            stroke={LINE_N}
-            strokeDasharray="2 6"
+      <motion.g style={{ opacity: rowsO }}>
+        <motion.g style={{ opacity: headO }}>
+          {["build", "deploy", "live"].map((t, k) => (
+            <Label
+              key={t}
+              x={cols[k]}
+              y={wide ? 70 : 48}
+              fs={wide ? 14 : 12}
+              anchor="middle"
+              fill={k === 2 ? SNOW : MUTED}
+            >
+              {t}
+            </Label>
+          ))}
+        </motion.g>
+        <motion.g style={{ opacity: gridO }}>
+          {cols.map((x) => (
+            <line
+              key={x}
+              x1={x}
+              x2={x}
+              y1={wide ? 90 : 62}
+              y2={wide ? 490 : 400}
+              stroke={LINE_N}
+              strokeDasharray="2 6"
+            />
+          ))}
+        </motion.g>
+        {APPS.map((name, i) => (
+          <DevRow
+            key={name}
+            p={p}
+            i={i}
+            name={name}
+            y={rowY(i)}
+            cols={cols}
+            wide={wide}
+            path={beatPath(
+              rowY(i) + (wide ? 0 : 0),
+              wide ? 820 : 110,
+              wide ? 1170 : 350,
+            )}
           />
         ))}
       </motion.g>
-      {APPS.map((name, i) => (
-        <DevRow
-          key={name}
-          p={p}
-          i={i}
-          name={name}
-          y={rowY(i)}
-          cols={cols}
-          wide={wide}
-          path={beatPath(
-            rowY(i) + (wide ? 0 : 0),
-            wide ? 820 : 110,
-            wide ? 1170 : 350,
-          )}
+      <motion.g style={{ opacity: shipO }}>
+        <Ship p={scroll} wide={wide} />
+      </motion.g>
+    </Svg>
+  );
+}
+DevOps.frames = [0.3, 0.5, 0.72, 1];
+
+function Ship({ p, wide }: SceneProps) {
+  const harden = useTransform(p, [0.62, 0.66], [0, 1]);
+  const stages = useTransform(p, [0.73, 0.75], [0, 1]);
+  const fs = wide ? 15 : 11;
+  const steps: [string, number, number][] = [
+    "code",
+    "container",
+    "Cloud Run",
+    "live",
+  ].map((t, i) => (wide ? [t, 130 + i * 300, 150] : [t, 92, 46 + i * 56]));
+  const guards: [string, number, number][] = [
+    "Secret Manager",
+    "least-privilege IAM",
+    "error alerts",
+  ].map((t, i) => (wide ? [t, 430 + i * 300, 250] : [t, 262, 102 + i * 56]));
+  const rings: [string, number, number][] = wide
+    ? [
+        ["one test group", 220, 22],
+        ["check and tune", 580, 36],
+        ["whole organization", 960, 54],
+      ]
+    : [
+        ["test group", 62, 16],
+        ["check, tune", 172, 26],
+        ["everyone", 292, 38],
+      ];
+  const ry = wide ? 410 : 330;
+  return (
+    <>
+      <Label x={wide ? 40 : 12} y={wide ? 70 : 14} fs={wide ? 14 : 11}>
+        shipping on Google Cloud
+      </Label>
+      <Wire
+        p={p}
+        a={0.54}
+        b={0.63}
+        d={wide ? "M130 150 H1030" : "M92 46 V214"}
+        stroke={LINE_N}
+        width={2}
+      />
+      {steps.map(([t, x, y], i) => (
+        <Chip
+          key={t}
+          text={t}
+          x={x}
+          y={y}
+          fs={fs}
+          width={wide ? 150 : 100}
+          tone={i === 3 ? "solid" : "line"}
         />
       ))}
-    </Svg>
+      <motion.g style={{ opacity: harden }}>
+        {guards.map(([t, x, y]) => (
+          <Chip key={t} text={t} x={x} y={y} fs={fs} tone="cobalt" />
+        ))}
+      </motion.g>
+      <motion.g style={{ opacity: stages }}>
+        <Label x={wide ? 40 : 12} y={wide ? 330 : 268} fs={wide ? 14 : 11}>
+          staged rollout
+        </Label>
+      </motion.g>
+      <Wire
+        p={p}
+        a={0.75}
+        b={0.86}
+        d={`M${rings[0][1]} ${ry} H${rings[2][1]}`}
+        stroke={LINE_N}
+        width={2}
+      />
+      {rings.map(([t, x, r], i) => (
+        <Ring
+          key={t}
+          p={p}
+          a={0.74 + i * 0.05}
+          x={x}
+          y={ry}
+          r={r}
+          text={t}
+          fs={wide ? 14 : 11}
+          below={wide ? 82 : 58}
+        />
+      ))}
+    </>
+  );
+}
+function Ring({
+  p,
+  a,
+  x,
+  y,
+  r,
+  text,
+  fs,
+  below,
+}: {
+  p: MotionValue<number>;
+  a: number;
+  x: number;
+  y: number;
+  r: number;
+  text: string;
+  fs: number;
+  below: number;
+}) {
+  const o = useTransform(p, [a, a + 0.03], [0, 1]);
+  const sc = useTransform(p, [a, a + 0.04], [0.4, 1]);
+  return (
+    <motion.g style={{ opacity: o }}>
+      <g transform={`translate(${x} ${y})`}>
+        <motion.circle
+          r={r}
+          fill={PANEL_N}
+          stroke={SNOW}
+          strokeWidth={1.6}
+          style={{ scale: sc }}
+        />
+        <circle r={5} fill={AMBER} />
+      </g>
+      <Label x={x} y={y + below} fs={fs} anchor="middle" fill={SNOW}>
+        {text}
+      </Label>
+    </motion.g>
   );
 }
 

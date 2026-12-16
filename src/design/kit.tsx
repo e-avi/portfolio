@@ -1,5 +1,12 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { motion, useTransform, type MotionValue } from "framer-motion";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
 
 export const AMBER = "#FFB547";
 export const COBALT = "#5B8CFF";
@@ -171,15 +178,24 @@ export function Typed({
   );
 }
 
-/** A number that counts up with p. Rendered as a MotionValue, so no React re-render per frame. */
+/**
+ * Counts up over about two seconds once p passes `at`, and resets if you scroll back.
+ * Timed, not scroll-linked: one mouse-wheel notch would otherwise jump the whole count.
+ */
 export function useCount(
   p: MotionValue<number>,
-  a: number,
-  b: number,
+  at: number,
   to: number,
   suffix = "+",
 ) {
-  const v = useTransform(p, [a, b], [0, to]);
+  const v = useMotionValue(p.get() >= at ? to : 0);
+  const goal = useRef(v.get());
+  useMotionValueEvent(p, "change", (t) => {
+    const next = t >= at ? to : 0;
+    if (next === goal.current) return;
+    goal.current = next;
+    animate(v, next, { duration: next ? 2.2 : 0.4, ease: "easeOut" });
+  });
   return useTransform(v, (n) => Math.round(n).toLocaleString("en-US") + suffix);
 }
 

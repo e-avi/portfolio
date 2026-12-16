@@ -37,9 +37,9 @@ export default function Projects() {
             Projects
           </h1>
           <p className="text-lg text-blackolive/80 dark:text-quicksilver max-w-2xl leading-relaxed">
-            Seven projects from my first role: products I built alone, systems I
-            built with a team, and features I added to products that already
-            existed.
+            Seven projects from my first role: products I built from scratch,
+            systems I built with a team, and features I added to products that
+            already existed.
           </p>
         </div>
 

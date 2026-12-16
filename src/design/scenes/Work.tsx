@@ -10,6 +10,7 @@ import {
   PANEL_N,
   SNOW,
   Svg,
+  Wire,
   chipW,
   useCount,
   type SceneProps,
@@ -43,10 +44,8 @@ function Panel({
   const [a, b] = beatWindow(n, i);
   const last = i === n - 1;
   const wideO = useTransform(p, [a - 0.03, a + 0.01], [0.3, 1]);
-  // Tall: panels swap just before the beat text does, so one of the two is always fully on screen.
-  const t = last
-    ? [a - 0.03, a - 0.01]
-    : [a - 0.03, a - 0.01, b - 0.05, b - 0.03];
+  // Tall: neighbours crossfade on the beat boundary, so a panel stays up while its sentence is read.
+  const t = last ? [a - 0.015, a] : [a - 0.015, a, b - 0.015, b];
   const tallO = useTransform(p, t, last ? [0, 1] : [0, 1, 1, 0]);
   const tallX = useTransform(p, t, last ? [40, 0] : [40, 0, 0, -40]);
   const frame = (
@@ -77,27 +76,164 @@ function Panel({
 const fadeIn = (p: MotionValue<number>, a: number, d = 0.03) =>
   useTransform(p, [a, a + d], [0, 1]);
 
+/** Plays a panel's animation (written for [from, to]) inside beat i of n, done before a phone swaps it out. */
+function useSlot(
+  p: MotionValue<number>,
+  n: number,
+  i: number,
+  from: number,
+  to: number,
+) {
+  const [a, b] = beatWindow(n, i);
+  return useTransform(p, [a, b - 0.06], [from, to]);
+}
+
 /** Stage 03 */
 export function RealWorld({ p, wide }: SceneProps) {
-  // Beats (3): .13 .393 .657 .92
+  // Beats (4): .13 .3275 .525 .7225 .92
+  const matrix = useSlot(p, 4, 1, 0.13, 0.393);
+  const fence = useSlot(p, 4, 2, 0.393, 0.657);
+  const artist = useSlot(p, 4, 3, 0.657, 0.92);
+  // Wide shows three panels at a time: the row moves along one place for the fourth.
+  const shift = useTransform(p, [0.71, 0.75], [0, -420]);
+  const incoming = useTransform(p, [0.71, 0.75], [0, 1]);
+  const outgoing = useTransform(incoming, (v) => 1 - v);
   return (
     <Svg wide={wide} h={wide ? 520 : undefined}>
-      <Panel p={p} wide={wide} i={0} n={3} title="multi-tenant ad platform">
-        <Matrix p={p} />
-      </Panel>
-      <Panel p={p} wide={wide} i={1} n={3} title="geo-fenced photo capture">
-        <Geofence p={p} />
-      </Panel>
-      <Panel p={p} wide={wide} i={2} n={3} title="content platform for artists">
-        <Artist p={p} />
-      </Panel>
+      <motion.g style={{ x: wide ? shift : 0 }}>
+        <motion.g style={{ opacity: wide ? outgoing : 1 }}>
+          <Panel
+            p={p}
+            wide={wide}
+            i={0}
+            n={4}
+            title="working as a team, with Git"
+          >
+            <GitFlow p={p} />
+          </Panel>
+        </motion.g>
+        <Panel p={p} wide={wide} i={1} n={4} title="multi-tenant ad platform">
+          <Matrix p={matrix} />
+        </Panel>
+        <Panel p={p} wide={wide} i={2} n={4} title="geo-fenced photo capture">
+          <Geofence p={fence} />
+        </Panel>
+        <motion.g style={{ opacity: wide ? incoming : 1 }}>
+          <Panel
+            p={p}
+            wide={wide}
+            i={3}
+            n={4}
+            title="content platform for artists"
+          >
+            <Artist p={artist} />
+          </Panel>
+        </motion.g>
+      </motion.g>
     </Svg>
+  );
+}
+
+/** Two branches leave main and merge back: mine and a teammate's. */
+function GitFlow({ p }: { p: MotionValue<number> }) {
+  const mine = fadeIn(p, 0.2);
+  const theirs = fadeIn(p, 0.23);
+  const merged = fadeIn(p, 0.28);
+  return (
+    <>
+      <Wire
+        p={p}
+        a={0.14}
+        b={0.19}
+        d="M28 210 H332"
+        stroke={SNOW}
+        width={2.5}
+      />
+      <Wire
+        p={p}
+        a={0.18}
+        b={0.27}
+        d="M64 210 C94 210 94 128 124 128 H226 C256 128 256 210 286 210"
+        stroke={COBALT}
+        width={2.5}
+      />
+      <Wire
+        p={p}
+        a={0.21}
+        b={0.29}
+        d="M110 210 C140 210 140 292 170 292 H262 C292 292 292 210 316 210"
+        stroke={AMBER}
+        width={2.5}
+      />
+      {[40, 64].map((x, i) => (
+        <Commit key={x} p={p} a={0.15 + i * 0.012} x={x} y={210} fill={SNOW} />
+      ))}
+      {[138, 176, 214].map((x, i) => (
+        <Commit
+          key={x}
+          p={p}
+          a={0.215 + i * 0.015}
+          x={x}
+          y={128}
+          fill={COBALT}
+        />
+      ))}
+      {[188, 244].map((x, i) => (
+        <Commit
+          key={x}
+          p={p}
+          a={0.245 + i * 0.015}
+          x={x}
+          y={292}
+          fill={AMBER}
+        />
+      ))}
+      {[286, 316].map((x, i) => (
+        <Commit key={x} p={p} a={0.27 + i * 0.012} x={x} y={210} fill={SNOW} />
+      ))}
+      <Label x={28} y={238} fs={12}>
+        main
+      </Label>
+      <motion.g style={{ opacity: mine }}>
+        <Label x={175} y={106} fs={12} anchor="middle" fill="#BFD0FF">
+          my feature branch
+        </Label>
+      </motion.g>
+      <motion.g style={{ opacity: theirs }}>
+        <Label x={216} y={320} fs={12} anchor="middle" fill={AMBER}>
+          a teammate's branch
+        </Label>
+      </motion.g>
+      <motion.g style={{ opacity: merged }}>
+        <Chip text="branch" x={80} y={366} fs={12} />
+        <Chip text="commit" x={180} y={366} fs={12} />
+        <Chip text="merge" x={274} y={366} fs={12} />
+      </motion.g>
+    </>
+  );
+}
+function Commit({
+  p,
+  a,
+  x,
+  y,
+  fill,
+}: {
+  p: MotionValue<number>;
+  a: number;
+  x: number;
+  y: number;
+  fill: string;
+}) {
+  const o = fadeIn(p, a, 0.012);
+  return (
+    <motion.circle cx={x} cy={y} r={7} fill={fill} style={{ opacity: o }} />
   );
 }
 
 const ROLES = ["Operators", "Support", "Sales", "Executives"];
 function Matrix({ p }: { p: MotionValue<number> }) {
-  const users = useCount(p, 0.26, 0.33, 200);
+  const users = useCount(p, 0.26, 200);
   const usersO = fadeIn(p, 0.25);
   const headO = fadeIn(p, 0.15);
   return (
@@ -357,96 +493,89 @@ function Artist({ p }: { p: MotionValue<number> }) {
 }
 
 // Phone panels leave just before their beat ends, so freeze each storyboard frame while its panel is up.
-RealWorld.frames = [0.34, 0.6, 1];
+RealWorld.frames = [0.3, 0.47, 0.66, 1];
 
 /** Stage 06 */
 export function Cloud({ p, wide }: SceneProps) {
+  // Beats (3): .13 .393 .657 .92
+  const billing = useSlot(p, 3, 0, 0.393, 0.657);
+  const drive = useSlot(p, 3, 1, 0.657, 0.92);
   return (
     <Svg wide={wide}>
-      <Panel p={p} wide={wide} i={0} n={3} title="first cloud work: AWS">
-        <Aws p={p} />
-      </Panel>
       <Panel
         p={p}
         wide={wide}
-        i={1}
+        i={0}
         n={3}
-        title="billing platform, built alone"
+        title="Google Cloud billing platform"
       >
-        <Billing p={p} />
+        <Billing p={billing} />
       </Panel>
-      <Panel
-        p={p}
-        wide={wide}
-        i={2}
-        n={3}
-        title="Drive classification, built alone"
-      >
-        <Drive p={p} />
+      <Panel p={p} wide={wide} i={1} n={3} title="Drive classification on GCP">
+        <Drive p={drive} />
+      </Panel>
+      <Panel p={p} wide={wide} i={2} n={3} title="my Google Cloud toolkit">
+        <Services p={p} />
       </Panel>
     </Svg>
   );
 }
 Cloud.frames = [0.34, 0.6, 1];
 
-function Aws({ p }: { p: MotionValue<number> }) {
-  const topO = fadeIn(p, 0.15);
+const GCP = [
+  "BigQuery",
+  "Cloud Billing",
+  "Cloud SQL",
+  "Cloud Run",
+  "Cloud DLP",
+  "Cloud Scheduler",
+  "Secret Manager",
+  "IAM",
+];
+function Services({ p }: { p: MotionValue<number> }) {
+  const before = fadeIn(p, 0.8);
   return (
     <>
-      <motion.g style={{ opacity: topO }}>
-        <Chip text="artist platform" x={180} y={84} fs={14} />
-        <path d="M180 100 V140" stroke={LINE_N} strokeWidth={1.5} />
-      </motion.g>
-      {[
-        ["EC2", "compute"],
-        ["RDS", "database"],
-        ["storage", "uploads"],
-      ].map(([name, sub], i) => (
-        <Block key={name} p={p} i={i} name={name} sub={sub} />
+      {GCP.map((name, i) => (
+        <Service key={name} p={p} i={i} name={name} />
       ))}
+      <motion.g style={{ opacity: before }}>
+        <Label x={180} y={372} fs={12} anchor="middle">
+          earlier: first steps on AWS (EC2, RDS)
+        </Label>
+      </motion.g>
     </>
   );
 }
-function Block({
+function Service({
   p,
   i,
   name,
-  sub,
 }: {
   p: MotionValue<number>;
   i: number;
   name: string;
-  sub: string;
 }) {
-  const a = 0.18 + i * 0.04;
-  const o = useTransform(p, [a, a + 0.03], [0, 1]);
-  const y = useTransform(p, [a, a + 0.03], [-24, 0]);
+  const a = 0.66 + i * 0.015;
+  const o = fadeIn(p, a, 0.02);
+  const sc = useTransform(p, [a, a + 0.02], [0.7, 1]);
   return (
-    <motion.g style={{ opacity: o, y }}>
-      <rect
-        x={50}
-        y={148 + i * 72}
-        width={260}
-        height={58}
-        rx={10}
-        fill="none"
-        stroke={SNOW}
-        strokeOpacity={0.7}
-      />
-      <Label x={72} y={183 + i * 72} fs={17} fill={SNOW} weight={600}>
-        {name}
-      </Label>
-      <Label x={290} y={182 + i * 72} fs={12} anchor="end">
-        {sub}
-      </Label>
-    </motion.g>
+    <Chip
+      text={name}
+      x={i % 2 ? 264 : 96}
+      y={90 + Math.floor(i / 2) * 68}
+      fs={13}
+      width={152}
+      opacity={o}
+      scale={sc}
+    />
   );
 }
 
 function Billing({ p }: { p: MotionValue<number> }) {
   const docO = fadeIn(p, 0.41);
   const custO = fadeIn(p, 0.53);
-  const cust = useCount(p, 0.53, 0.6, 1000);
+  const cust = useCount(p, 0.53, 1000);
   return (
     <>
       {[
@@ -657,182 +786,254 @@ function AuditRow({
   );
 }
 
-/** Stage 07: two separate lanes, n8n and Claude agents on Paperclip. */
-export function Agentic({ p, wide }: SceneProps) {
-  // Beats (3): .13 .393 .657 .92
-  const l1 = fadeIn(p, 0.13);
-  const l2 = fadeIn(p, 0.14);
-  const act1 = useTransform(p, [0.38, 0.42], [0.35, 1]);
-  const act2 = useTransform(p, [0.64, 0.68], [0.35, 1]);
-  const fs = wide ? 15 : 11;
-  const left = wide ? 28 : 16;
-  const lane1 = wide ? { y: 20, h: 200 } : { y: 0, h: 186 };
-  const lane2 = wide ? { y: 250, h: 250 } : { y: 204, h: 216 };
-  const nodes = ["invoice generation", "document updates", "and more"];
-  const rows = wide
-    ? [
-        { name: "sales agent", y: 370 },
-        { name: "social media manager", y: 446 },
-      ]
-    : [
-        { name: "sales agent", y: 296 },
-        { name: "social media manager", y: 376 },
-      ];
-  const dots = wide ? [600, 740, 880, 1020, 1160] : [200, 240, 280, 320];
-  const lane = (y: number, h: number, title: string, sub: string) => (
-    <>
-      <rect
-        x={0}
-        y={y}
-        width={wide ? 1200 : 360}
-        height={h}
-        rx={16}
-        fill={PANEL_N}
-        stroke={LINE_N}
-      />
-      <Label
-        x={left}
-        y={y + (wide ? 44 : 26)}
-        fs={wide ? 17 : 13}
-        fill={SNOW}
-        weight={600}
-      >
-        {title}
-      </Label>
-      <Label x={left} y={y + (wide ? 68 : 44)} fs={wide ? 13 : 11}>
-        {sub}
-      </Label>
-    </>
+/** A dot that travels a route between scroll points a and b (and back, if you scroll up). */
+function Hop({
+  p,
+  a,
+  b,
+  pts,
+}: {
+  p: MotionValue<number>;
+  a: number;
+  b: number;
+  pts: number[][];
+}) {
+  const times = pts.map((_, i) => a + ((b - a) * i) / (pts.length - 1));
+  const x = useTransform(
+    p,
+    times,
+    pts.map((q) => q[0]),
   );
-  return (
-    <Svg wide={wide}>
-      <motion.g style={{ opacity: l1 }}>
-        {lane(lane1.y, lane1.h, "n8n workflows", "routine operations")}
-      </motion.g>
-      <motion.g style={{ opacity: act1 }}>
-        {wide ? (
-          <>
-            <path d={`M${left} 140 H1160`} stroke={LINE_N} strokeWidth={2} />
-            {[0, 0.5].map((off) => (
-              <Pulse
-                key={off}
-                p={p}
-                from={[left, 140]}
-                to={[1160, 140]}
-                off={off}
-                start={0.4}
-              />
-            ))}
-            {nodes.map((t, k) => (
-              <Chip
-                key={t}
-                text={t}
-                x={[380, 720, 1040][k]}
-                y={140}
-                fs={fs}
-                tone={k === 2 ? "ghost" : "line"}
-              />
-            ))}
-          </>
-        ) : (
-          <>
-            <path d="M34 62 V166" stroke={LINE_N} strokeWidth={2} />
-            {nodes.map((t, k) => (
-              <g key={t}>
-                <path
-                  d={`M34 ${76 + k * 40} H60`}
-                  stroke={LINE_N}
-                  strokeWidth={2}
-                />
-                <Chip
-                  text={t}
-                  x={60 + 64}
-                  y={76 + k * 40}
-                  fs={fs}
-                  tone={k === 2 ? "ghost" : "line"}
-                  width={128}
-                />
-              </g>
-            ))}
-            {[0, 0.5].map((off) => (
-              <Pulse
-                key={off}
-                p={p}
-                from={[34, 62]}
-                to={[34, 166]}
-                off={off}
-                start={0.4}
-              />
-            ))}
-          </>
-        )}
-      </motion.g>
+  const y = useTransform(
+    p,
+    times,
+    pts.map((q) => q[1]),
+  );
+  const o = useTransform(p, [a - 0.01, a, b, b + 0.01], [0, 1, 1, 0]);
+  return <motion.circle r={8} fill={AMBER} style={{ x, y, opacity: o }} />;
+}
 
-      <motion.g style={{ opacity: l2 }}>
-        {lane(
-          lane2.y,
-          lane2.h,
-          "Claude agents on Paperclip",
-          "end-to-end pipelines",
-        )}
-      </motion.g>
-      <motion.g style={{ opacity: act2 }}>
-        {rows.map((r, k) => {
-          const w = chipW(r.name, fs);
-          const end = dots[dots.length - 1];
-          return (
-            <g key={r.name}>
-              <path
-                d={`M${left + w} ${r.y} H${end}`}
-                stroke={LINE_N}
-                strokeWidth={2}
-              />
-              <Pulse
-                p={p}
-                from={[left + w, r.y]}
-                to={[end, r.y]}
-                off={k * 0.33}
-                start={0.66}
-              />
-              {dots.map((x) => (
-                <circle
-                  key={x}
-                  cx={x}
-                  cy={r.y}
-                  r={wide ? 7 : 5}
-                  fill={PANEL_N}
-                  stroke={SNOW}
-                  strokeWidth={1.5}
-                />
-              ))}
-              <Chip text={r.name} x={left + w / 2} y={r.y} fs={fs} />
-            </g>
-          );
-        })}
-      </motion.g>
-    </Svg>
+/** An agent (or its outcome) that lights up once the work reaches it. */
+function Node({
+  p,
+  at,
+  text,
+  x,
+  y,
+  fs,
+  done = false,
+}: {
+  p: MotionValue<number>;
+  at: number;
+  text: string;
+  x: number;
+  y: number;
+  fs: number;
+  done?: boolean;
+}) {
+  const lit = fadeIn(p, at, 0.02);
+  const w = chipW(text, fs);
+  return (
+    <>
+      <Chip text={text} x={x} y={y} fs={fs} tone={done ? "ghost" : "line"} />
+      {done && (
+        <Chip text={text} x={x} y={y} fs={fs} tone="cobalt" opacity={lit} />
+      )}
+      <motion.rect
+        x={x - w / 2 - 3}
+        y={y - fs - 3}
+        width={w + 6}
+        height={fs * 2 + 6}
+        rx={fs * 0.5}
+        fill="none"
+        stroke={done ? COBALT : AMBER}
+        strokeWidth={2}
+        style={{ opacity: lit }}
+      />
+    </>
   );
 }
 
-/** A token that runs along a lane as you scroll (both directions). */
-function Pulse({
-  p,
-  from,
-  to,
-  off,
-  start,
-}: {
-  p: MotionValue<number>;
-  from: number[];
-  to: number[];
-  off: number;
-  start: number;
-}) {
-  const f = useTransform(p, (v) =>
-    v < start ? 0 : ((v - start) * 7 + off) % 1,
+/** Stage 07: agents on Paperclip collaborating towards an outcome, with n8n beside them. */
+export function Agentic({ p, wide }: SceneProps) {
+  // Beats (4): .13 .3275 .525 .7225 .92
+  const net = fadeIn(p, 0.14);
+  const n8n = useTransform(p, [0.71, 0.74], [0.3, 1]);
+  const fs = wide ? 15 : 11;
+
+  // [label, x, y] for each agent; the last entry of a row is its outcome.
+  const hub: [number, number] = wide ? [90, 200] : [180, 30];
+  const sales: [string, number, number][] = wide
+    ? [
+        ["research agent", 320, 110],
+        ["outreach agent", 550, 110],
+        ["follow-up agent", 790, 110],
+        ["sales outcome", 1080, 110],
+      ]
+    : [
+        ["research", 92, 100],
+        ["outreach", 92, 158],
+        ["follow-up", 92, 216],
+        ["sales done", 92, 306],
+      ];
+  const social: [string, number, number][] = wide
+    ? [
+        ["planner", 290, 270],
+        ["writer", 460, 270],
+        ["designer", 640, 270],
+        ["publisher", 830, 270],
+        ["posts live", 1080, 270],
+      ]
+    : [
+        ["planner", 268, 90],
+        ["writer", 268, 140],
+        ["designer", 268, 190],
+        ["publisher", 268, 240],
+        ["posts live", 268, 306],
+      ];
+  const route = (row: [string, number, number][]) => [
+    hub,
+    ...row.map(([, x, y]) => [x, y]),
+  ];
+  const path = (row: [string, number, number][]) =>
+    "M" +
+    route(row)
+      .map((q) => q.join(" "))
+      .join(" L");
+  // the loop that sends a rejected draft back to the writer
+  const loop = wide
+    ? "M830 290 C830 345 460 345 460 290"
+    : "M314 240 C352 230 352 150 314 140";
+
+  return (
+    <Svg wide={wide}>
+      <motion.g style={{ opacity: net }}>
+        <path d={path(sales)} fill="none" stroke={LINE_N} strokeWidth={2} />
+        <path d={path(social)} fill="none" stroke={LINE_N} strokeWidth={2} />
+        <path
+          d={loop}
+          fill="none"
+          stroke={LINE_N}
+          strokeWidth={1.5}
+          strokeDasharray="4 5"
+        />
+        <Label
+          x={wide ? 320 : 62}
+          y={wide ? 68 : 34}
+          fs={wide ? 13 : 11}
+          anchor="middle"
+        >
+          sales pipeline
+        </Label>
+        <Label
+          x={wide ? 290 : 296}
+          y={wide ? 232 : 34}
+          fs={wide ? 13 : 11}
+          anchor="middle"
+        >
+          {wide ? "social media pipeline" : "social pipeline"}
+        </Label>
+        <Label
+          x={wide ? 645 : 180}
+          y={wide ? 356 : 340}
+          fs={11}
+          anchor="middle"
+        >
+          rejected drafts loop back
+        </Label>
+        <Chip text="Paperclip" x={hub[0]} y={hub[1]} fs={fs} tone="solid" />
+        {wide && (
+          <Label x={hub[0]} y={hub[1] + 36} fs={11} anchor="middle">
+            orchestrator
+          </Label>
+        )}
+      </motion.g>
+
+      <Hop p={p} a={0.34} b={0.5} pts={route(sales)} />
+      <Hop p={p} a={0.54} b={0.7} pts={route(social)} />
+
+      <motion.g style={{ opacity: net }}>
+        {sales.map(([text, x, y], i) => (
+          <Node
+            key={text}
+            p={p}
+            at={0.34 + 0.04 * (i + 1) - 0.01}
+            text={text}
+            x={x}
+            y={y}
+            fs={fs}
+            done={i === 3}
+          />
+        ))}
+        {social.map(([text, x, y], i) => (
+          <Node
+            key={text}
+            p={p}
+            at={0.54 + 0.032 * (i + 1) - 0.01}
+            text={text}
+            x={x}
+            y={y}
+            fs={fs}
+            done={i === 4}
+          />
+        ))}
+      </motion.g>
+
+      <motion.g style={{ opacity: n8n }}>
+        <rect
+          x={0}
+          y={wide ? 396 : 356}
+          width={wide ? 1200 : 360}
+          height={wide ? 110 : 62}
+          rx={14}
+          fill={PANEL_N}
+          stroke={LINE_N}
+        />
+        <Label
+          x={wide ? 28 : 14}
+          y={wide ? 458 : 391}
+          fs={wide ? 17 : 12}
+          fill={SNOW}
+          weight={600}
+        >
+          n8n
+        </Label>
+        <path
+          d={wide ? "M110 451 H1160" : "M48 387 H346"}
+          stroke={LINE_N}
+          strokeWidth={2}
+        />
+      </motion.g>
+      <Hop
+        p={p}
+        a={0.74}
+        b={0.9}
+        pts={
+          wide
+            ? [
+                [110, 451],
+                [1160, 451],
+              ]
+            : [
+                [48, 387],
+                [346, 387],
+              ]
+        }
+      />
+      <motion.g style={{ opacity: n8n }}>
+        <Chip
+          text="invoices"
+          x={wide ? 420 : 122}
+          y={wide ? 451 : 387}
+          fs={fs}
+        />
+        <Chip
+          text="document updates"
+          x={wide ? 800 : 256}
+          y={wide ? 451 : 387}
+          fs={fs}
+        />
+      </motion.g>
+    </Svg>
   );
-  const x = useTransform(f, [0, 1], [from[0], to[0]]);
-  const y = useTransform(f, [0, 1], [from[1], to[1]]);
-  const o = useTransform(p, [start, start + 0.02], [0, 1]);
-  return <motion.circle r={6} fill={AMBER} style={{ x, y, opacity: o }} />;
 }

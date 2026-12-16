@@ -146,7 +146,7 @@ export const portfolioData: PortfolioData = {
       description: [
         "Building SecurePledge, the company's AI data-security suite, as its primary developer.",
         "Built a queue management system from scratch in a team of 6–7 for India's largest bank, now live in 20,000+ branches.",
-        "Built, as sole developer, a Google Cloud billing platform and an organization-wide Drive classification pipeline.",
+        "Built a Google Cloud billing platform and an organization-wide Drive classification pipeline.",
       ],
       skills: [
         "Node.js",
@@ -158,7 +158,7 @@ export const portfolioData: PortfolioData = {
         "GCP",
       ],
       longDescription:
-        "My first and current role. I started on existing products, adding features to an advertising platform and an artist platform, then helped build a bank-wide queue system from scratch and supported it in production. Since then I have built cloud products alone, set up AI agents for our own operations, and now build SecurePledge, the company's own product.",
+        "My first and current role. I started on existing products, adding features to an advertising platform and an artist platform, then helped build a bank-wide queue system from scratch and supported it in production. Since then I have built Google Cloud products, set up multi-agent systems for our own operations, and now build SecurePledge, the company's own product.",
       projectIds: [
         "securepledge",
         "queue-management",
@@ -173,8 +173,8 @@ export const portfolioData: PortfolioData = {
         "Built its PII detection engine on Microsoft Presidio and spaCy, adding 59 ID recognizers covering 18 countries, custom patterns and risk scoring.",
         "Built a queue management system from scratch in a team of 6–7 for India's largest bank, now live in 20,000+ branches handling 500,000+ daily footfall.",
         "Built real-time token updates to counters and branch displays using Kafka and WebSockets, and deployed and supported the system in production.",
-        "Built a Google Cloud billing platform from scratch as its sole developer, now used to serve a partner's 1,000+ customers.",
-        "Built, as sole developer, a GCP pipeline that classifies and labels Google Drive files by sensitivity, rolled out across the whole organization.",
+        "Built a Google Cloud billing platform from scratch, now used to serve a partner's 1,000+ customers.",
+        "Built a GCP pipeline that classifies and labels Google Drive files by sensitivity, rolled out across the whole organization.",
         "Automated routine operations with n8n, and built end-to-end sales and social media pipelines with Claude agents orchestrated by Paperclip.",
       ],
     },
@@ -199,7 +199,7 @@ export const portfolioData: PortfolioData = {
       role: "Primary developer",
       featured: true,
       longDescription:
-        "SecurePledge is my company's product, and I built it almost alone. It sits between people and AI tools: it finds sensitive values in prompts and files, masks or blocks them before they reach a model, and gives administrators the policy controls, inventory and evidence they need to govern how AI is used.",
+        "SecurePledge is my company's product, and I am its primary developer. It sits between people and AI tools: it finds sensitive values in prompts and files, masks or blocks them before they reach a model, and gives administrators the policy controls, inventory and evidence they need to govern how AI is used.",
       techStackDetails: [
         "Node.js and React (services and consoles)",
         "Go (macOS and Windows desktop agent)",
@@ -272,13 +272,13 @@ export const portfolioData: PortfolioData = {
       id: "gcp-billing",
       title: "Google Cloud billing platform",
       description:
-        "Built alone for a Google Cloud partner: customer onboarding and per-project billing. Serves the partner's 1,000+ customers.",
+        "Built for a Google Cloud partner: customer onboarding and per-project billing. Serves the partner's 1,000+ customers.",
       tags: ["Node.js", "React", "BigQuery", "Cloud SQL"],
       stage: "cloud",
-      freeze: 0.63,
-      role: "Sole developer",
+      freeze: 0.34,
+      role: "Developer",
       longDescription:
-        "Google Cloud partners need to onboard customers and bill them per project, which the Google Cloud console does not do for them. I built this platform from scratch as its only developer. It onboards customers, pulls their usage costs, applies the partner's margins and discounts, and creates invoices.",
+        "Google Cloud partners need to onboard customers and bill them per project, which the Google Cloud console does not do for them. I built this platform from scratch. It onboards customers, pulls their usage costs, applies the partner's margins and discounts, and creates invoices.",
       techStackDetails: [
         "Node.js and React",
         "BigQuery and Cloud Billing (usage costs)",
@@ -293,18 +293,18 @@ export const portfolioData: PortfolioData = {
       ],
       impactOrMetrics: [
         "Serves a partner with 1,000+ customers",
-        "Built from scratch by one developer",
+        "Built from scratch",
       ],
     },
     {
       id: "drive-classification",
       title: "Drive classification pipeline",
       description:
-        "Built alone: classifies and labels Google Drive files by sensitivity, rolled out across the whole organization.",
+        "Classifies and labels Google Drive files by sensitivity, rolled out across the whole organization.",
       tags: ["Python", "Cloud Run", "Cloud DLP", "BigQuery"],
       stage: "cloud",
-      freeze: 0.92,
-      role: "Sole developer",
+      freeze: 0.6,
+      role: "Developer",
       longDescription:
         'A Google Cloud pipeline that finds sensitive files in Google Drive and labels them. Pattern and keyword rules run first, such as SSN formats and "Confidential" markers, then Cloud DLP, with confidence logic on top. The highest sensitivity found wins. Every decision is written to BigQuery for audit.',
       techStackDetails: [
@@ -352,7 +352,7 @@ export const portfolioData: PortfolioData = {
         "A multi-tenant platform used daily by 200+ people across 4 companies. I added features, including geo-fenced photo capture, and fixed bugs.",
       tags: ["React", "Node.js", "PostgreSQL", "Kafka"],
       stage: "real-world",
-      freeze: 0.63,
+      freeze: 0.66,
       role: "Developer, frontend and backend",
       longDescription:
         "My first project. A multi-tenant product used by out-of-home advertising companies, with four roles: operators manage their sites, support staff photograph sites and update them with geo-tags, sales manage their sites, and executives follow status on a dashboard. The product already existed; I added features and fixed bugs.",
@@ -387,14 +387,20 @@ export const portfolioData: PortfolioData = {
       id: "ai-agents",
       title: "In-house AI agents",
       description:
-        "n8n workflows for routine operations, and Claude agents on Paperclip running complete sales and social media pipelines.",
+        "Multi-agent systems: Claude agents on Paperclip collaborating on sales and social media, plus n8n workflows for routine operations.",
       tags: ["n8n", "Claude", "Paperclip"],
       stage: "agentic-ai",
       freeze: 0.92,
       role: "Builder",
       longDescription:
-        "AI agents built in-house for my company's own operations. Routine work runs through n8n workflows, and two complete pipelines run on Claude agents orchestrated with Paperclip.",
-      techStackDetails: ["n8n", "Claude agents", "Paperclip"],
+        "Multi-agent systems built in-house for my company's own operations. Claude agents, orchestrated with Paperclip, each take one job and hand work to each other until the outcome is done, in a sales pipeline and a social media pipeline. Routine work runs through n8n workflows.",
+      techStackDetails: [
+        "Claude agents and Paperclip (orchestration)",
+        "n8n and webhooks (workflows)",
+        "MCP (connecting agents to tools)",
+        "DALL·E and Stability AI (images)",
+        "WordPress (publishing)",
+      ],
       keyFeatures: [
         "n8n workflows for invoice generation and document updates.",
         "An end-to-end sales agent pipeline on Claude agents and Paperclip.",
