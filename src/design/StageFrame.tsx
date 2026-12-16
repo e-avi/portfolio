@@ -28,7 +28,7 @@ export default function StageFrame({ stage, Scene, sectionRef, wide, reduced }: 
       style={{ height: `${stage.screens * 100}svh` }}
     >
       <div className="sticky top-0 h-svh overflow-hidden">
-        <TitleCard p={p} stage={stage} wide={wide} />
+        <TitleCard p={p} stage={stage} wide={wide} sectionRef={sectionRef} />
         <Frame p={p} stage={stage} Scene={Scene} wide={wide} />
       </div>
     </section>
@@ -36,18 +36,21 @@ export default function StageFrame({ stage, Scene, sectionRef, wide, reduced }: 
 }
 
 /** Huge number and title while the section slides in; shrinks toward the corner as the scene starts. */
-function TitleCard({ p, stage, wide }: { p: MotionValue<number>; stage: Stage; wide: boolean }) {
+function TitleCard({ p, stage, wide, sectionRef }: { p: MotionValue<number>; stage: Stage; wide: boolean; sectionRef: RefObject<HTMLElement | null> }) {
+  // While the section rises into view the number widens (Archivo's width axis) and lags behind it a little.
+  const { scrollYProgress: enter } = useScroll({ target: sectionRef, offset: ["start end", "start start"] });
+  const stretch = useTransform(enter, [0.25, 1], ["64%", "120%"]);
   const scale = useTransform(p, [0, 0.12], [1, 0.12]);
   const x = useTransform(p, [0, 0.12], ["0vw", wide ? "-36vw" : "-40vw"]);
-  const y = useTransform(p, [0, 0.12], ["0vh", "-45vh"]);
+  const y = useTransform([enter, p], ([e, q]: number[]) => `${(1 - e) * -22 - Math.min(q / 0.12, 1) * 45}vh`);
   const o = useTransform(p, [0.07, 0.12], [1, 0]);
   const subO = useTransform(p, [0, 0.04], [1, 0]);
   const subY = useTransform(p, [0, 0.04], [0, 24]);
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none lg:pl-[120px]" aria-hidden="true">
       <motion.div
-        style={{ scale, x, y, opacity: o }}
-        className="font-display wide-cut font-extrabold leading-[0.8] tracking-[-0.04em] text-[44vw] sm:text-[38vw] lg:text-[min(30vw,58vh)]"
+        style={{ scale, x, y, opacity: o, fontStretch: stretch }}
+        className="font-display font-extrabold leading-[0.8] tracking-[-0.04em] text-[44vw] sm:text-[38vw] lg:text-[min(30vw,58vh)]"
       >
         {stage.n}
       </motion.div>

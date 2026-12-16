@@ -131,10 +131,16 @@ function Opening({ jump }: { jump: (i: number) => void }) {
                       <button
                         type="button"
                         onClick={() => jump(timeline.indexOf(s))}
-                        className="group w-full min-h-11 py-2.5 lg:pt-4 text-left flex lg:flex-col items-baseline lg:items-start gap-2 lg:gap-1.5 border-b lg:border-b-0 border-ink/10"
+                        className="group w-full min-h-11 py-2.5 lg:pt-5 lg:pb-1 text-left flex lg:flex-col items-baseline lg:items-start gap-2 lg:gap-2 border-b lg:border-b-0 border-ink/10"
                       >
-                        <span className="mono text-[12px] text-ink/50 group-hover:text-ink">{s.n}</span>
-                        <span className="text-[15px] lg:text-[clamp(14px,1.1vw,17px)] font-medium leading-tight group-hover:underline underline-offset-4">
+                        <span className="mono text-[12px] text-ink/50 lg:hidden">{s.n}</span>
+                        <span
+                          aria-hidden="true"
+                          className="hidden lg:block font-display font-extrabold text-[clamp(30px,3.6vw,64px)] leading-[0.8] tracking-[-0.04em] text-ink/85 [font-stretch:100%] group-hover:[font-stretch:125%] group-focus-visible:[font-stretch:125%] group-hover:text-[#2447B8] transition-[font-stretch,color] duration-300"
+                        >
+                          {s.n}
+                        </span>
+                        <span className="text-[15px] lg:text-[clamp(14px,1.05vw,17px)] font-medium leading-tight group-hover:underline underline-offset-4">
                           {s.title}
                         </span>
                       </button>
@@ -162,7 +168,8 @@ function Ending({ sectionRef }: { sectionRef: RefObject<HTMLElement | null> }) {
     >
       <div className="lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-20">
         <div>
-          <p className="mono text-[12px] text-muted mb-5">Eight stages, stacked</p>
+          <h2 className="font-display text-[clamp(28px,7vw,36px)] lg:text-[clamp(30px,2.6vw,44px)] font-semibold tracking-[-0.02em] leading-none">The stack so far</h2>
+          <p className="mono text-[12px] lg:text-[13px] text-muted mt-3 mb-7">Each stage and the tools it added</p>
           <ol className="flex flex-col gap-2.5">
             {timeline.map((s, i) => (
               <StackRow key={s.id} i={i} />
