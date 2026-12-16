@@ -71,10 +71,10 @@ function Frame({ p, stage, Scene, wide }: { p: MotionValue<number>; stage: Stage
     >
       <motion.header style={{ opacity: headO, x: headX }} className="flex items-baseline gap-3 lg:gap-5 shrink-0">
         <span className="font-display wide-cut font-extrabold text-[30px] lg:text-[44px] leading-none tracking-[-0.03em]">{stage.n}</span>
-        <h2 id={`${stage.id}-title`} className="font-display text-[20px] lg:text-[30px] font-semibold tracking-[-0.015em] leading-none">
+        <h2 id={`${stage.id}-title`} className="font-display text-[20px] lg:text-[30px] font-semibold tracking-[-0.015em] leading-none whitespace-nowrap">
           {stage.title}
         </h2>
-        <span className="mono ml-auto text-[12px] lg:text-[13px] text-muted whitespace-nowrap">{eraLine(stage)}</span>
+        <span className="mono ml-auto min-w-0 truncate text-[11px] sm:text-[12px] lg:text-[13px] text-muted">{eraLine(stage)}</span>
       </motion.header>
 
       <div className="relative flex-1 min-h-0 mt-3 lg:mt-6">
