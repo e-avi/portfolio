@@ -42,8 +42,8 @@ export default function BlogList() {
           Writing
         </h1>
         <p className="text-lg text-blackolive/80 dark:text-quicksilver max-w-2xl leading-relaxed">
-          Notes on AI governance, privacy and the tools I build with. These are
-          drafts and will be published soon.
+          Notes on LLM, agent and MCP security. These are drafts and will be
+          published soon.
         </p>
       </div>
 

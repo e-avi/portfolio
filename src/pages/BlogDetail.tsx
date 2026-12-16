@@ -214,6 +214,23 @@ export default function BlogDetail() {
             {blog.title}
           </h1>
 
+          {blog.links && (
+            <p className="text-sm">
+              Also published on{" "}
+              {blog.links.map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mr-3 text-bronze underline underline-offset-2"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </p>
+          )}
+
           <div className="flex flex-wrap gap-2 pt-2">
             {blog.tags.map((tag, idx) => (
               <span
