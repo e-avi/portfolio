@@ -213,7 +213,7 @@ export function Label({
   );
 }
 
-export function Svg({ wide, children, w = 1200, h = 600, tw = 360, th = 420 }: { wide: boolean; children: ReactNode; w?: number; h?: number; tw?: number; th?: number }) {
+export function Svg({ wide, children, w = 1200, h = 520, tw = 360, th = 420 }: { wide: boolean; children: ReactNode; w?: number; h?: number; tw?: number; th?: number }) {
   return (
     <svg
       viewBox={wide ? `0 0 ${w} ${h}` : `0 0 ${tw} ${th}`}

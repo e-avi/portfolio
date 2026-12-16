@@ -1,6 +1,8 @@
 import type { ComponentType } from "react";
 import { motion, useTransform } from "framer-motion";
 import { AMBER, Svg, type SceneProps } from "../kit";
+import { Architecture, DevOps } from "./Bank";
+import { AISecurity } from "./Security";
 
 // Stand-in until each stage's scene lands.
 function Placeholder({ p, wide }: SceneProps) {
@@ -16,9 +18,9 @@ export const scenes: Record<string, ComponentType<SceneProps>> = {
   foundation: Placeholder,
   "machine-learning": Placeholder,
   "real-world": Placeholder,
-  architecture: Placeholder,
-  devops: Placeholder,
+  architecture: Architecture,
+  devops: DevOps,
   cloud: Placeholder,
   "agentic-ai": Placeholder,
-  "ai-security": Placeholder,
+  "ai-security": AISecurity,
 };

@@ -81,7 +81,7 @@ function Frame({ p, stage, Scene, wide }: { p: MotionValue<number>; stage: Stage
         <Scene p={p} wide={wide} />
       </div>
 
-      <div className="relative shrink-0 h-[34svh] max-h-[240px] min-h-[168px] lg:h-[24svh] lg:max-h-[230px] lg:min-h-[150px] mt-3 lg:mt-6 lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:items-start">
+      <div className="relative shrink-0 h-[30svh] max-h-[220px] min-h-[160px] lg:h-[24svh] lg:max-h-[230px] lg:min-h-[150px] mt-3 lg:mt-6 lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:items-start">
         <div className="relative h-full">
           {stage.beats.map((text, i) => (
             <Beat key={i} p={p} i={i} n={stage.beats.length} text={text} />
@@ -107,8 +107,10 @@ function Frame({ p, stage, Scene, wide }: { p: MotionValue<number>; stage: Stage
 function Beat({ p, i, n, text }: { p: MotionValue<number>; i: number; n: number; text: string }) {
   const [a, b] = beatWindow(n, i);
   const last = i === n - 1;
-  const o = useTransform(p, last ? [a - 0.02, a + 0.02] : [a - 0.02, a + 0.02, b - 0.02, b + 0.015], last ? [0, 1] : [0, 1, 1, 0]);
-  const y = useTransform(p, last ? [a - 0.02, a + 0.02] : [a - 0.02, a + 0.02, b - 0.02, b + 0.015], last ? [28, 0] : [28, 0, 0, -28]);
+  // Hand-offs do not overlap: the outgoing beat is gone at b, the next one starts at b.
+  const t = last ? [a, a + 0.025] : [a, a + 0.025, b - 0.025, b];
+  const o = useTransform(p, t, last ? [0, 1] : [0, 1, 1, 0]);
+  const y = useTransform(p, t, last ? [24, 0] : [24, 0, 0, -24]);
   return (
     <motion.p
       style={{ opacity: o, y }}
