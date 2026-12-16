@@ -213,7 +213,7 @@ function Ending({ sectionRef }: { sectionRef: RefObject<HTMLElement | null> }) {
             The stack so far
           </h2>
           <p className="mono text-[12px] lg:text-[13px] text-muted mt-3 mb-7">
-            Each stage and the tools it added
+            Each stage and the new skills it added
           </p>
           <ol className="flex flex-col gap-2.5">
             {timeline.map((s, i) => (
