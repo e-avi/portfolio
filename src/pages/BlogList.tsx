@@ -6,14 +6,6 @@ import { portfolioData } from "../data/portfolioData";
 const box =
   "rounded-lg border border-lightgray dark:border-aurometalsaurus/30 bg-white/60 dark:bg-white/[0.03]";
 
-function Draft() {
-  return (
-    <span className="mono text-xs px-1.5 py-0.5 rounded border border-current/40 text-aurometalsaurus dark:text-quicksilver">
-      Draft
-    </span>
-  );
-}
-
 export default function BlogList() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const blogs = portfolioData.blogs;
@@ -42,8 +34,7 @@ export default function BlogList() {
           Writing
         </h1>
         <p className="text-lg text-blackolive/80 dark:text-quicksilver max-w-2xl leading-relaxed">
-          Notes on LLM, agent and MCP security. These are drafts and will be
-          published soon.
+          Notes on LLM, agent and MCP security. Also published on DEV Community.
         </p>
       </div>
 
@@ -78,7 +69,6 @@ export default function BlogList() {
               <span className="text-bronze font-semibold">
                 {featuredPost.category}
               </span>
-              <Draft />
             </div>
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight leading-tight group-hover:text-bronze transition-colors">
               <Link to={`/blogs/${featuredPost.id}`}>{featuredPost.title}</Link>
@@ -95,7 +85,7 @@ export default function BlogList() {
                 to={`/blogs/${featuredPost.id}`}
                 className="min-h-11 inline-flex items-center gap-1 font-medium text-bronze hover:underline"
               >
-                Read the draft{" "}
+                Read the article{" "}
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
@@ -112,7 +102,6 @@ export default function BlogList() {
                     <span className="text-bronze font-semibold">
                       {post.category}
                     </span>
-                    <Draft />
                     <span className="flex items-center gap-1 text-aurometalsaurus dark:text-quicksilver ml-auto">
                       <Clock className="w-3.5 h-3.5" aria-hidden="true" />{" "}
                       {post.readTime}
@@ -138,7 +127,7 @@ export default function BlogList() {
                     to={`/blogs/${post.id}`}
                     className="min-h-11 inline-flex items-center gap-1 text-sm font-medium text-bronze hover:underline self-start"
                   >
-                    Read the draft{" "}
+                    Read the article{" "}
                     <ChevronRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                 </article>

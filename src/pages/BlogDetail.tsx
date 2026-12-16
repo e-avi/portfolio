@@ -202,9 +202,6 @@ export default function BlogDetail() {
         <div className="p-6 md:p-10 space-y-4">
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
             <span className="text-bronze font-semibold">{blog.category}</span>
-            <span className="px-1.5 py-0.5 rounded border border-current/40 opacity-80">
-              {blog.status}, not yet published
-            </span>
             <span className="flex items-center gap-1.5 opacity-70">
               <Clock className="w-3.5 h-3.5" /> {blog.readTime}
             </span>
@@ -257,7 +254,7 @@ export default function BlogDetail() {
             <div className="p-6 border border-quicksilver/30 dark:border-aurometalsaurus/15 bg-white/5 space-y-6">
               <div className="flex items-center gap-2 pb-3 border-b border-dashed border-aurometalsaurus/20 text-bronze">
                 <BookOpen className="w-5 h-5" />
-                <h3 className="text-sm font-semibold">More drafts</h3>
+                <h3 className="text-sm font-semibold">More writing</h3>
               </div>
               <div className="space-y-6">
                 {relatedBlogs.map((post) => (
@@ -275,7 +272,7 @@ export default function BlogDetail() {
                       to={`/blogs/${post.id}`}
                       className="min-h-11 text-sm font-medium text-bronze hover:underline inline-flex items-center"
                     >
-                      Read the draft
+                      Read the article
                     </Link>
                   </div>
                 ))}

@@ -52,7 +52,6 @@ export interface BlogPost {
   id: string;
   title: string;
   summary: string;
-  status: "Draft";
   readTime: string;
   tags: string[];
   category: string;
@@ -85,7 +84,6 @@ export interface PortfolioData {
 const article = (raw: string) => ({
   content: raw.replace(/^# .*\n+/, "").trim(),
   readTime: `${Math.round(raw.split(/\s+/).length / 220)} min read`,
-  status: "Draft" as const,
 });
 
 export const portfolioData: PortfolioData = {
@@ -423,6 +421,12 @@ export const portfolioData: PortfolioData = {
   blogs: [
     {
       id: "owasp-top-10-llm-attacks",
+      links: [
+        {
+          label: "DEV Community",
+          url: "https://dev.to/avi_dit/owasp-top-10-for-llm-applications-2026-attacks-examples-and-defenses-3gb3",
+        },
+      ],
       title:
         "OWASP Top 10 for LLM Applications 2026: Attacks, Examples and Defenses",
       summary:
@@ -433,6 +437,12 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: "agentic-ai-attacks",
+      links: [
+        {
+          label: "DEV Community",
+          url: "https://dev.to/avi_dit/agentic-ai-attacks-the-owasp-top-10-for-agentic-applications-2026-explained-222f",
+        },
+      ],
       title:
         "Agentic AI Attacks: The OWASP Top 10 for Agentic Applications (2026) Explained",
       summary:
@@ -443,6 +453,12 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: "mcp-attacks",
+      links: [
+        {
+          label: "DEV Community",
+          url: "https://dev.to/avi_dit/mcp-security-model-context-protocol-attacks-and-how-to-stop-them-7i8",
+        },
+      ],
       title:
         "MCP Security: Model Context Protocol Attacks and How to Stop Them",
       summary:

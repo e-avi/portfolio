@@ -330,7 +330,7 @@ export default function Portfolio() {
             to="/blogs"
             className="min-h-11 inline-flex items-center gap-1 text-sm font-medium text-bronze hover:underline"
           >
-            All drafts <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            All writing <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
         <div className="space-y-3">
@@ -345,9 +345,6 @@ export default function Portfolio() {
                   {post.title}
                 </h3>
                 <span className="mono text-xs text-aurometalsaurus dark:text-quicksilver shrink-0">
-                  <span className="px-1.5 py-0.5 rounded border border-current/40 mr-2">
-                    {post.status}
-                  </span>
                   {post.readTime}
                 </span>
               </div>
