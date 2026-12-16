@@ -90,7 +90,7 @@ export const portfolioData: PortfolioData = {
   skills: [
     {
       category: "Languages",
-      skills: ["JavaScript", "Java", "Python", "Go", "SQL"],
+      skills: ["JavaScript", "TypeScript", "Java", "Python", "Go", "SQL"],
     },
     {
       category: "Frameworks",
@@ -110,8 +110,9 @@ export const portfolioData: PortfolioData = {
       ],
     },
     {
-      category: "Cloud",
+      category: "Cloud & DevOps",
       skills: [
+        "Docker",
         "BigQuery",
         "Cloud Run",
         "Cloud DLP",
